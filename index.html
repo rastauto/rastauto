@@ -93,6 +93,8 @@ nav a:hover{background:var(--soft)}
 .cprice{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline}
 .cprice b{font-size:24px;font-weight:800;white-space:nowrap}
 .cprice small{color:var(--mute);font-size:13px}
+.soldnote{margin:0 0 4px;color:var(--mute)}.soldnote a{color:var(--redink)}
+#soldgrid .card{cursor:default}#soldgrid .card:hover{transform:none;box-shadow:none}
 .empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--mute)}
 
 /* services */
@@ -281,6 +283,12 @@ table.params{width:100%;border-collapse:collapse}
   <div class="wrap" id="automobiliai">
    <div class="meta"><h2>Automobiliai</h2><div><span class="count" id="count"></span> <button class="reset" id="reset" hidden>Išvalyti filtrus</button></div></div>
    <div class="grid" id="grid"></div>
+   <div id="sold-sec" hidden>
+    <div class="meta"><h2>Jau parduoti automobiliai</h2><span class="count" id="sold-count"></span></div>
+    <p class="soldnote">Šie automobiliai jau rado naujus savininkus. Ieškote panašaus? <a href="#kontaktai">Parašykite mums</a> – padėsime surasti.</p>
+    <div class="grid" id="soldgrid"></div>
+    <div style="text-align:center;padding-bottom:48px"><button class="btn ghost" type="button" id="sold-more" hidden>Rodyti daugiau parduotų</button></div>
+   </div>
   </div>
  </section>
 
@@ -376,6 +384,7 @@ table.params{width:100%;border-collapse:collapse}
 <div id="offer"></div>
 
 <script src="cars.js"></script>
+<script src="sold.js" onerror="window.SOLD=[]"></script>
 <script>
 {
 const IMG='https://autoplius-img.dgn.lt/';
@@ -398,15 +407,15 @@ const cars=(window.CARS||[]).map(c=>{
 });
 
 /* hero */
-const avail=cars.filter(c=>!c.sold);const prices=avail.map(c=>c.price);
+const avail=cars.filter(c=>!c.sold);const prices=avail.map(c=>c.price).filter(x=>x>1);
 $('facts').innerHTML=`<div><strong>${avail.length}</strong>automobilių</div><div><strong>nuo ${fmt(Math.min(...prices))} €</strong>kaina</div><div><strong>Lizingas</strong>per bet kurį banką</div>`;
-const lead=[...avail].sort((a,b)=>b.price-a.price)[0];
+const lead=[...avail].filter(c=>c.price>1).sort((a,b)=>b.price-a.price)[0];
 if(lead){$('lead').href='#auto-'+lead.id;$('lead').innerHTML=`<img src="${esc(lead.photo(0,3))}" alt="${esc(lead.name)}" fetchpriority="high"><div class="tag"><div class="sticker"><small>${esc(lead.year)} · ${esc(fmt(lead.km))} km</small><b>${esc(lead.name)}</b></div><div class="sticker price"><b>${fmt(lead.price)} €</b></div></div>`;}
 
 /* filters */
 const opts=(id,vals)=>{const s=$(id);[...new Set(vals)].filter(Boolean).sort((a,b)=>typeof a==='number'?b-a:a.localeCompare(b,'lt')).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o);});};
 opts('f-make',cars.map(c=>c.make));opts('f-body',cars.map(c=>c.body));opts('f-fuel',cars.map(c=>c.fuel));opts('f-gear',cars.map(c=>c.gear));opts('f-year',cars.map(c=>c.year));
-avail.forEach(c=>{const o=document.createElement('option');o.value=c.name+' '+c.year+' ('+fmt(c.price)+' €)';o.textContent=o.value;$('form-car').appendChild(o);});
+avail.forEach(c=>{const o=document.createElement('option');o.value=c.name+' '+c.year+(c.price>1?' ('+fmt(c.price)+' €)':'');o.textContent=o.value;$('form-car').appendChild(o);});
 const F=['f-make','f-body','f-fuel','f-gear','f-year','f-price','f-sort'];
 try{const sv=JSON.parse(localStorage.getItem('ra-f')||'{}');F.forEach(id=>{if(sv[id]!=null)$(id).value=sv[id];});}catch(e){}
 
@@ -414,7 +423,7 @@ const card=c=>`<a class="card${c.sold?' is-sold':''}" href="#auto-${esc(c.id)}">
  <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span>${c.sold?'<span class="sold">Parduota</span>':''}</div>
  <div class="cbody"><h3>${esc(c.name)} <span>${esc(c.year)}</span></h3>
  <div class="strip"><span>${esc(fmt(c.km))} km</span><span>${esc(c.fuel)}</span><span>${esc(c.gear)}</span>${c.liters?`<span>${esc(c.liters)}${c.hp?', '+esc(c.hp)+' AG':''}</span>`:''}</div>
- <div class="cprice"><b>${fmt(c.price)} €</b><small>${esc(c.body)}</small></div></div></a>`;
+ <div class="cprice">${c.price>1?`<b>${fmt(c.price)} €</b>`:'<b></b>'}<small>${esc(c.body)}</small></div></div></a>`;
 
 function render(){
  const v=Object.fromEntries(F.map(id=>[id,$(id).value]));
@@ -449,7 +458,7 @@ function detail(c){
   <div class="sec"><h2>Techniniai duomenys</h2><table class="params"><tbody>${rows}</tbody></table></div>
  </div>
  <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
-  <div class="pr">${c.sold?'PARDUOTA':fmt(c.price)+' €'}</div>
+  ${c.sold?'<div class="pr">PARDUOTA</div>':c.price>1?'<div class="pr">'+fmt(c.price)+' €</div>':''}
   <div class="kv">${kv}</div>
   <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>
   <small style="color:var(--mute)">Apžiūra aikštelėje: Sudervės g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
@@ -504,7 +513,7 @@ async function send(f,subject){
 $('form').addEventListener('submit',e=>{e.preventDefault();const a=new FormData(e.target).get('auto');send(e.target,'Užklausa iš rastauto.lt'+(a?': '+a:''));});
 
 /* trade-in */
-avail.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c.name+' '+c.year+' ('+fmt(c.price)+' €)';$('ti-car').appendChild(o);});
+avail.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c.name+' '+c.year+(c.price>1?' ('+fmt(c.price)+' €)':'');$('ti-car').appendChild(o);});
 const ti=$('tradein'),tiBtn=$('ti-open');
 tiBtn.addEventListener('click',()=>{ti.hidden=!ti.hidden;tiBtn.setAttribute('aria-expanded',!ti.hidden);if(!ti.hidden){ti.scrollIntoView({behavior:'smooth',block:'start'});ti.querySelector('input').focus({preventScroll:true});}});
 $('ti-close').addEventListener('click',()=>{ti.hidden=true;tiBtn.setAttribute('aria-expanded','false');});
@@ -517,7 +526,7 @@ document.addEventListener('click',e=>{
  if(e.target.id!=='offer-open'||!cur)return;
  const c=cur,t=new Date();
  $('dlg-car').textContent=c.name+' '+c.year+' · '+fmt(c.km)+' km';
- df.price.value=c.price;df.valid.value=iso(new Date(t.getTime()+7*864e5));
+ df.price.value=c.price>1?c.price:'';df.valid.value=iso(new Date(t.getTime()+7*864e5));
  df.no.value='RA-'+iso(t).replace(/-/g,'').slice(2)+'-'+c.id.slice(-4);
  dlg.classList.add('on');df.buyer.focus();
 });
@@ -564,6 +573,15 @@ df.addEventListener('submit',e=>{
  });
 });
 
+/* sold archive (sold.js): one photo, basic data, no price */
+{const S=(window.SOLD||[]);if(S.length){
+ $('sold-sec').hidden=false;$('sold-count').textContent=S.length+' automobil'+(S.length%10===1&&S.length%100!==11?'is':'iai');
+ const soldCard=s=>`<div class="card is-sold"><div class="ph">${s.img?`<img loading="lazy" src="${esc(s.img)}" alt="${esc(s.name+' '+(s.year||''))}">`:''}<span class="sold">Parduota</span></div>
+ <div class="cbody"><h3>${esc(s.name)} <span>${esc(s.year||'')}</span></h3><div class="strip">${[s.km?fmt(s.km)+' km':'',s.fuel,s.gear,s.engine].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ <div class="cprice"><b></b><small>${esc(s.body||'')}</small></div></div></div>`;
+ let shown=0;const more=()=>{const n=Math.min(S.length,shown+24);$('soldgrid').insertAdjacentHTML('beforeend',S.slice(shown,n).map(soldCard).join(''));shown=n;$('sold-more').hidden=shown>=S.length;};
+ $('sold-more').addEventListener('click',more);more();
+}}
 $('yr').textContent=new Date().getFullYear();
 render();route();
 }
