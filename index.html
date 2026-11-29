@@ -248,7 +248,7 @@ table.params{width:100%;border-collapse:collapse}
  <div class="wrap">
   <div>
    <h1>Raskite savo automobilį čia</h1>
-   <p>Automobiliai su aiškia kilme ir priežiūros istorija. Daugumą jų pirko pirmieji savininkai Lietuvos salonuose. Lizingas per bet kurį Lietuvos banką.</p>
+   <p>Automobiliai su aiškia kilme ir priežiūros istorija. Dauguma jų – vieno šeimininko ir pirkti nauji Lietuvoje iš oficialių atstovų salonų. Lizingas per bet kurį Lietuvos banką.</p>
    <div class="facts" id="facts"></div>
    <a class="btn" href="#automobiliai">Žiūrėti automobilius</a>
   </div>
@@ -325,7 +325,7 @@ table.params{width:100%;border-collapse:collapse}
     <h2>Susisiekite</h2>
     <div class="cinfo">
      <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><small>Telefonas</small><a href="tel:+37060488190">+370 604 88190</a></span></div>
-     <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span><small>Aikštelė</small><a href="https://maps.google.com/?q=Suderv%C4%97s+g.+2G,+Vilnius">Suderves g. 2G, Vilnius</a></span></div>
+     <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span><small>Aikštelė</small><a href="https://maps.google.com/?q=Suderv%C4%97s+g.+2G,+Vilnius">Sudervės g. 2G, Vilnius</a></span></div>
      <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 7.2L4.8 7v10h14.4V7z"/></svg><span><small>El. paštas</small><a href="mailto:info.rastauto@gmail.com">info.rastauto@gmail.com</a></span></div>
     </div>
    </div>
@@ -342,7 +342,7 @@ table.params{width:100%;border-collapse:collapse}
  </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> RastAuto · rastauto.lt</span><span>Suderves g. 2G, Vilnius · <a href="tel:+37060488190">+370 604 88190</a> · <a href="mailto:info.rastauto@gmail.com">info.rastauto@gmail.com</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> RastAuto · rastauto.lt</span><span>Sudervės g. 2G, Vilnius · <a href="tel:+37060488190">+370 604 88190</a> · <a href="mailto:info.rastauto@gmail.com">info.rastauto@gmail.com</a></span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Nuotrauka">
  <img id="lbimg" alt="">
@@ -452,7 +452,7 @@ function detail(c){
   <div class="pr">${c.sold?'PARDUOTA':fmt(c.price)+' €'}</div>
   <div class="kv">${kv}</div>
   <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>
-  <small style="color:var(--mute)">Apžiūra aikštelėje: Suderves g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
+  <small style="color:var(--mute)">Apžiūra aikštelėje: Sudervės g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
  </aside></div>`;
  document.title=c.name+' '+c.year+' – '+fmt(c.price)+' € | RastAuto';
  const tr=$('track'),n=c.ph.length;
@@ -545,7 +545,7 @@ df.addEventListener('submit',e=>{
  const feats=Object.values(c.features||{}).flat().slice(0,45).map(x=>`<li>${esc(x)}</li>`).join('');
  const thumbs=[1,2,3,4].filter(i=>c.ph[i]).map(i=>`<img src="${esc(c.photo(i,25))}" alt="">`).join('');
  $('offer').innerHTML=`<div class="of-h"><div class="lg">${document.querySelector('.logo svg').outerHTML.replace('<svg','<svg style="height:46px;width:auto"')}</div>
-  <div class="ct">Suderves g. 2G, Vilnius<br>+370 604 88190 · info.rastauto@gmail.com<br>rastauto.lt</div></div>
+  <div class="ct">Sudervės g. 2G, Vilnius<br>+370 604 88190 · info.rastauto@gmail.com<br>rastauto.lt</div></div>
   <h1>Komercinis pasiūlymas: ${esc(c.name)} ${esc(c.year)}</h1>
   <p class="of-meta">Nr. ${esc(v.no)} · Data: ${iso(new Date())}${v.buyer?' · Pirkėjas: '+esc(v.buyer):''} · Galioja iki: ${esc(ltDate(v.valid))}</p>
   <div class="of-top"><img class="main" src="${esc(c.photo(0,3))}" alt="">
@@ -554,7 +554,7 @@ df.addEventListener('submit',e=>{
   ${v.note?`<h2>Sąlygos ir pastabos</h2><p class="of-note">${esc(v.note)}</p>`:''}
   ${lz}
   <h2>Pagrindinė įranga</h2><ul class="of-feat">${feats}</ul>
-  <div class="of-f">RastAuto taip pat padės apdrausti automobilį (TPVCA, KASKO) ir paruoš lizingo pasiūlymą per bet kurį Lietuvos banką. Automobilį galima apžiūrėti aikštelėje Suderves g. 2G, Vilnius. Pasiūlymas galioja iki ${esc(ltDate(v.valid))}.</div>`;
+  <div class="of-f">RastAuto taip pat padės apdrausti automobilį (TPVCA, KASKO) ir paruoš lizingo pasiūlymą per bet kurį Lietuvos banką. Automobilį galima apžiūrėti aikštelėje Sudervės g. 2G, Vilnius. Pasiūlymas galioja iki ${esc(ltDate(v.valid))}.</div>`;
  dlg.classList.remove('on');
  const old=document.title;document.title='RastAuto pasiulymas '+c.name+' '+c.year+' '+v.no;
  const imgs=[...$('offer').querySelectorAll('img')];
