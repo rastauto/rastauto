@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="lt">
+<html lang="lt" data-style="premium">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,17 +7,17 @@
 <meta name="description" content="RastAuto – patikrinti naudoti automobiliai Vilniuje. Lizingas per bet kurį Lietuvos banką, galimas automobilių keitimas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,800;1,300;1,800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident local dealer, straight talk, numbers first
    IDEA: a dealer's windshield price sticker – big price, key specs in a strip
    PICTURE: real car photography, large; sticker-style spec strips on every card
    COLOUR and TYPE: white, graphite ink, signal yellow #ffc20e accent; Archivo 800 + 400
    LAYOUT: hero with lead car, sticky filter bar, card grid, detail view with gallery + sticker panel */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121416);--soft:light-dark(#f2f3f5,#1b1e21);--line:light-dark(#e2e4e8,#2a2e33);
---ink:light-dark(#15171a,#eef0f2);--mute:light-dark(#5c636c,#a1a8b0);--red:#ffc20e;--amber:light-dark(#b38600,#ffc20e);--redink:light-dark(#7a5c00,#ffc20e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--soft:#f3f4f6;--line:#e3e5e8;--ink:#1c2430;--mute:#5c636c;
+--acc:#1c2430;--acc2:#2d3848;--accink:#ffffff;--amber:#9a8068;--redink:#7a6450;--hbg:#f4f1ee;--hink:#1c2430;--hmute:#5c636c;--card:#ffffff;--fbg:#1c2430;--hl:#ffffff;--head:Archivo,system-ui,sans-serif;--ch1:#a88f78;--ch2:#c9b6a3}
+:root[data-style=premium]{color-scheme:dark;--bg:#0f1114;--soft:#181b20;--line:#272b31;--ink:#f1ede8;--mute:#a3a7ad;
+--acc:#c9b6a3;--acc2:#d9c9b8;--accink:#111316;--amber:#c9b6a3;--redink:#d9c9b8;--hbg:#07080a;--hink:#f5f1ec;--hmute:#b3b0ab;--card:#15181c;--fbg:#07080a;--hl:#2a2622;--head:"Playfair Display",Georgia,serif;--ch1:#b9a18a;--ch2:#dccbb9}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -25,30 +25,32 @@ a{color:inherit}
 img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-.logo b{background:var(--red);color:#15171a;padding:0 5px;border-radius:5px;margin-left:2px;font-weight:800}
-.logo svg{width:34px;height:34px}
+.logo svg{height:54px;width:auto;display:block}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
 nav a:hover{background:var(--soft)}
-.call{background:var(--red);color:#15171a!important;font-weight:600;white-space:nowrap}
-.call:hover{background:#e6ad00!important}
+.call{background:var(--acc);color:var(--accink)!important;font-weight:600;white-space:nowrap}
+.call:hover{background:var(--acc2)!important}
 
 /* hero */
-.hero{background:var(--ink);color:var(--bg);overflow:hidden}
+.hero{background:var(--hbg);color:var(--hink);overflow:hidden}
+.hero .btn{background:var(--hink);color:var(--hbg)}
+:root[data-style=premium] .hero .btn{background:var(--acc);color:var(--accink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
-.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800;text-wrap:balance;letter-spacing:-.02em}
-.hero p{margin:0 0 24px;color:color-mix(in srgb,var(--bg) 75%,transparent);max-width:46ch;font-size:17px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800;text-wrap:balance;letter-spacing:-.02em;font-family:var(--head)}
+:root[data-style=premium] .hero h1,:root[data-style=premium] .meta h2,:root[data-style=premium] .band h2,:root[data-style=premium] .panel h1{font-weight:600;letter-spacing:0;font-family:var(--head)}
+.hero p{margin:0 0 24px;color:var(--hmute);max-width:46ch;font-size:17px}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px}
-.facts div{font-size:14px;color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.facts strong{display:block;font-size:28px;color:var(--bg);font-weight:800;line-height:1.1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--red);color:#15171a;font-weight:700;text-decoration:none;cursor:pointer}
-.btn:hover{background:#e6ad00}
+.facts div{font-size:14px;color:var(--hmute)}
+.facts strong{display:block;font-size:28px;color:var(--hink);font-weight:800;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--acc2)}
 .btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
 .btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .lead{position:relative;display:block;text-decoration:none;color:inherit;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#222}
@@ -58,7 +60,7 @@ nav a:hover{background:var(--soft)}
 .sticker{background:#fff;color:#15171a;border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .sticker small{display:block;color:#5c636c;font-size:13px}
 .sticker b{font-size:18px}
-.sticker.price{background:var(--red);color:#15171a}
+.sticker.price{background:var(--acc);color:var(--accink)}
 .sticker.price b{font-size:24px;white-space:nowrap}
 
 /* filters */
@@ -69,13 +71,13 @@ nav a:hover{background:var(--soft)}
 .frow select,.frow input{min-height:36px;border:1px solid var(--line);border-radius:7px;background:var(--soft);padding:0 8px;font-size:14px;width:100%}
 .ftoggle{display:none}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:22px 6px}
-.meta h2{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.meta h2{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em;font-family:var(--head)}
 .meta .count{color:var(--mute)}
 .reset{background:none;border:0;color:var(--redink);font-weight:600;cursor:pointer;min-height:44px;padding:0 4px}
 
 /* grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;padding-block:16px 56px}
-.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:box-shadow .2s,transform .2s}
+.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);transition:box-shadow .2s,transform .2s}
 .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-2px)}
 .ph{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
@@ -100,7 +102,7 @@ nav a:hover{background:var(--soft)}
 .svc{display:flex;flex-direction:column}
 .link{background:none;border:0;padding:0;margin-top:14px;min-height:44px;text-align:left;font-weight:700;color:var(--redink);cursor:pointer;align-self:flex-start}
 .link:hover{text-decoration:underline}
-.tradein{margin-top:24px;background:var(--bg);border:2px solid var(--red);border-radius:14px;padding:24px;display:grid;gap:16px}
+.tradein{margin-top:24px;background:var(--bg);border:2px solid var(--amber);border-radius:14px;padding:24px;display:grid;gap:16px}
 .tradein[hidden]{display:none}
 .tihead h3{margin:0 0 4px;font-size:22px}.tihead p{margin:0;color:var(--mute)}
 .tigrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -123,15 +125,14 @@ nav a:hover{background:var(--soft)}
  @page{size:A4;margin:14mm}
  body>*:not(#offer){display:none!important}
  #offer{display:block!important;color:#000;font:11pt/1.45 Archivo,Arial,sans-serif}
- .of-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #ffc20e;padding-bottom:10px;margin-bottom:14px}
+ .of-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #c9b6a3;padding-bottom:10px;margin-bottom:14px}
  .of-h .lg{display:flex;align-items:center;gap:8px;font-size:22pt;font-weight:800}
- .of-h .lg b{background:#ffc20e;padding:0 5px;border-radius:4px}
  .of-h .ct{text-align:right;font-size:9.5pt;line-height:1.5}
  #offer h1{font-size:18pt;margin:0 0 2px}
  .of-meta{color:#444;font-size:10pt;margin:0 0 12px}
  .of-top{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
  .of-top img.main{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
- .of-price{background:#ffc20e;border-radius:6px;padding:10px 12px;font-size:20pt;font-weight:800;margin-bottom:8px}
+ .of-price{background:#e9dfd4;border-radius:6px;padding:10px 12px;font-size:20pt;font-weight:800;margin-bottom:8px}
  .of-price small{display:block;font-size:9pt;font-weight:500}
  .of-kv{width:100%;border-collapse:collapse;font-size:10pt}
  .of-kv td{padding:3px 0;border-bottom:1px solid #ddd;vertical-align:top}.of-kv td:first-child{color:#555;width:48%}
@@ -144,11 +145,11 @@ nav a:hover{background:var(--soft)}
  .of-note{white-space:pre-line}
  .of-f{margin-top:16px;border-top:1px solid #999;padding-top:8px;font-size:8.5pt;color:#444}
 }
-.svc{background:var(--bg);border-radius:14px;padding:24px;border:1px solid var(--line)}
-.svc svg{width:44px;height:44px;margin-bottom:12px}
+.svc{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--line)}
+.svc svg{width:44px;height:44px;margin-bottom:12px;color:var(--amber)}
 .svc h3{margin:0 0 8px;font-size:20px}
 .svc p{margin:0;color:var(--mute)}
-.band h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.band h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em;font-family:var(--head)}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -162,7 +163,7 @@ form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 form input,form textarea,form select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px;font-size:16px;width:100%}
 form textarea{min-height:110px;resize:vertical}
 .ok{color:var(--redink);font-weight:600;margin:0}
-footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 75%,transparent);padding:28px 0;font-size:14px}
+footer{background:var(--fbg);color:#c9ccd1;padding:28px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* detail */
@@ -182,13 +183,13 @@ body.det #detail{display:block}
 .gcount{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:14px;padding:4px 10px;border-radius:6px}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
 .thumbs button{flex:0 0 88px;height:62px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--soft)}
-.thumbs button.on{border-color:var(--red)}
+.thumbs button.on{border-color:var(--amber)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .panel{position:sticky;top:84px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.panel .top{background:var(--ink);color:var(--bg);padding:20px}
+.panel .top{background:var(--hbg);color:var(--hink);padding:20px;border-bottom:1px solid var(--line)}
 .panel h1{margin:0 0 4px;font-size:30px;line-height:1.1;font-weight:800}
-.panel .sub{color:color-mix(in srgb,var(--bg) 70%,transparent);margin:0}
-.panel .pr{background:var(--red);color:#15171a;padding:14px 20px;font-size:34px;font-weight:800;white-space:nowrap}
+.panel .sub{color:var(--hmute);margin:0}
+.panel .pr{background:var(--acc);color:var(--accink);padding:14px 20px;font-size:34px;font-weight:800;white-space:nowrap}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .kv div{background:var(--bg);padding:12px 16px}
 .kv small{display:block;color:var(--mute);font-size:13px}
@@ -233,7 +234,7 @@ table.params{width:100%;border-collapse:collapse}
 <body>
 <header>
  <div class="wrap bar">
-  <a class="logo" href="#"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="21" cy="21" r="15" fill="none" stroke="currentColor" stroke-width="5"/><path d="M12 24.5h18l-2.2-5.2a2 2 0 0 0-1.8-1.3h-10a2 2 0 0 0-1.8 1.3z" fill="#ffc20e"/><circle cx="15.5" cy="25.5" r="2" fill="currentColor"/><circle cx="26.5" cy="25.5" r="2" fill="currentColor"/><path d="M32 32l13 13" stroke="#ffc20e" stroke-width="6.5" stroke-linecap="round"/></svg><span>Rast<b>Auto</b></span></a>
+  <a class="logo" href="#" aria-label="RastAuto – pradžia"><svg viewBox="130 120 620 175" role="img" aria-label="RastAuto"><defs><linearGradient id="lgc" x1="0" x2="1"><stop offset="0" stop-color="var(--ch1)"/><stop offset="1" stop-color="var(--ch2)"/></linearGradient></defs><path d="M246 182 Q372 108 512 163 Q378 124 309 178 Z" fill="url(#lgc)"/><path d="M322 193 Q445 156 580 185 Q448 168 322 193 Z" fill="url(#lgc)"/><path d="M248 181 C188 185 150 198 138 224 C133 238 141 262 150 276 Q152 279 158 279 L276 277" fill="none" stroke="url(#lgc)" stroke-width="5" stroke-linecap="round"/><path d="M153 220 L280 218 L263 232 Q259 236 251 236 L186 238 Z" fill="var(--hl)" stroke="url(#lgc)" stroke-width="4.5" stroke-linejoin="round"/><text x="290" y="268" font-family="Archivo, Arial, sans-serif" font-style="italic" font-size="98" fill="currentColor" letter-spacing="-1"><tspan font-weight="800">Rast</tspan><tspan font-weight="300">Auto</tspan></text></svg></a>
   <nav>
    <a href="#automobiliai">Automobiliai</a>
    <a href="#paslaugos">Paslaugos</a>
@@ -246,7 +247,7 @@ table.params{width:100%;border-collapse:collapse}
 <section class="hero">
  <div class="wrap">
   <div>
-   <h1>Patikrinti naudoti automobiliai Vilniuje</h1>
+   <h1>Raskite savo automobilį čia</h1>
    <p>Automobiliai su aiškia kilme ir priežiūros istorija. Daugumą jų pirko pirmieji savininkai Lietuvos salonuose. Lizingas per bet kurį Lietuvos banką.</p>
    <div class="facts" id="facts"></div>
    <a class="btn" href="#automobiliai">Žiūrėti automobilius</a>
@@ -289,10 +290,10 @@ table.params{width:100%;border-collapse:collapse}
   <div class="wrap">
    <h2>Ką siūlome</h2>
    <div class="sgrid">
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3"><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M5 19h34M12 28h8"/></svg><h3>Lizingas</h3><p>Paruošime lizingo komercinį pasiūlymą ir padėsime sutvarkyti dokumentus. Lizingas per bet kurį Lietuvos banką.</p></div>
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linecap="round"><path d="M8 16h26l-6-6M36 28H10l6 6"/></svg><h3>Keitimas</h3><p>Jūsų turimą automobilį galime užskaityti kaip pradinį įnašą.</p><button class="link" id="ti-open" aria-expanded="false" aria-controls="tradein">Įvertinti mano automobilį →</button></div>
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="M15 21h14M22 14v14" stroke-linecap="round"/></svg><h3>Draudimas</h3><p>Padėsime apdrausti įsigytą automobilį: privalomasis civilinės atsakomybės (TPVCA) ir KASKO draudimas.</p></div>
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"><rect x="9" y="5" width="26" height="34" rx="3"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M5 19h34M12 28h8"/></svg><h3>Lizingas</h3><p>Paruošime lizingo komercinį pasiūlymą ir padėsime sutvarkyti dokumentus. Lizingas per bet kurį Lietuvos banką.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 16h26l-6-6M36 28H10l6 6"/></svg><h3>Keitimas</h3><p>Jūsų turimą automobilį galime užskaityti kaip pradinį įnašą.</p><button class="link" id="ti-open" aria-expanded="false" aria-controls="tradein">Įvertinti mano automobilį →</button></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="M15 21h14M22 14v14" stroke-linecap="round"/></svg><h3>Draudimas</h3><p>Padėsime apdrausti įsigytą automobilį: privalomasis civilinės atsakomybės (TPVCA) ir KASKO draudimas.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="9" y="5" width="26" height="34" rx="3"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
    </div>
    <form class="tradein" id="tradein" hidden>
     <div class="tihead"><h3>Jūsų automobilio vertės įvertinimas</h3><p>Užpildykite duomenis – atsakysime su preliminaria verte ir keitimo pasiūlymu.</p></div>
@@ -543,7 +544,7 @@ df.addEventListener('submit',e=>{
  const kv=keys.filter(k=>c.p[k]).map(k=>`<tr><td>${esc(k)}</td><td>${esc(c.p[k])}</td></tr>`).join('');
  const feats=Object.values(c.features||{}).flat().slice(0,45).map(x=>`<li>${esc(x)}</li>`).join('');
  const thumbs=[1,2,3,4].filter(i=>c.ph[i]).map(i=>`<img src="${esc(c.photo(i,25))}" alt="">`).join('');
- $('offer').innerHTML=`<div class="of-h"><div class="lg">${document.querySelector('.logo svg').outerHTML.replace('<svg','<svg width="34" height="34"')}<span>Rast<b>Auto</b></span></div>
+ $('offer').innerHTML=`<div class="of-h"><div class="lg">${document.querySelector('.logo svg').outerHTML.replace('<svg','<svg style="height:46px;width:auto"')}</div>
   <div class="ct">Suderves g. 2G, Vilnius<br>+370 604 88190 · info.rastauto@gmail.com<br>rastauto.lt</div></div>
   <h1>Komercinis pasiūlymas: ${esc(c.name)} ${esc(c.year)}</h1>
   <p class="of-meta">Nr. ${esc(v.no)} · Data: ${iso(new Date())}${v.buyer?' · Pirkėjas: '+esc(v.buyer):''} · Galioja iki: ${esc(ltDate(v.valid))}</p>
