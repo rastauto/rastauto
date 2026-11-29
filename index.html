@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RastAuto – naudoti automobiliai Vilniuje</title>
+<meta name="description" content="RastAuto – patikrinti naudoti automobiliai Vilniuje. Lizingas per bet kurį Lietuvos banką, galimas automobilių keitimas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident local dealer, straight talk, numbers first
+   IDEA: a dealer's windshield price sticker – big price, key specs in a strip
+   PICTURE: real car photography, large; sticker-style spec strips on every card
+   COLOUR and TYPE: white, graphite ink, signal red #d7261e accent; Archivo 800 + 400
+   LAYOUT: hero with lead car, sticky filter bar, card grid, detail view with gallery + sticker panel */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121416);--soft:light-dark(#f2f3f5,#1b1e21);--line:light-dark(#e2e4e8,#2a2e33);
+--ink:light-dark(#15171a,#eef0f2);--mute:light-dark(#5c636c,#a1a8b0);--red:#d7261e;--redink:light-dark(#b81e17,#ff6b62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--red)}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav a:hover{background:var(--soft)}
+.call{background:var(--red);color:#fff!important;font-weight:600;white-space:nowrap}
+.call:hover{background:#b81e17!important}
+
+/* hero */
+.hero{background:var(--ink);color:var(--bg);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800;text-wrap:balance;letter-spacing:-.02em}
+.hero p{margin:0 0 24px;color:color-mix(in srgb,var(--bg) 75%,transparent);max-width:46ch;font-size:17px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px}
+.facts div{font-size:14px;color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.facts strong{display:block;font-size:28px;color:var(--bg);font-weight:800;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b81e17}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.lead{position:relative;display:block;text-decoration:none;color:inherit;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#222}
+.lead img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.lead:hover img{transform:scale(1.03)}
+.lead .tag{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.sticker{background:#fff;color:#15171a;border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.sticker small{display:block;color:#5c636c;font-size:13px}
+.sticker b{font-size:18px}
+.sticker.price{background:var(--red);color:#fff}
+.sticker.price b{font-size:24px;white-space:nowrap}
+
+/* filters */
+.filters{position:sticky;top:64px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.frow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding-block:14px}
+.frow label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.frow select,.frow input{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:0 10px;font-size:16px;width:100%}
+.ftoggle{display:none}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:22px 6px}
+.meta h2{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+.meta .count{color:var(--mute)}
+.reset{background:none;border:0;color:var(--redink);font-weight:600;cursor:pointer;min-height:44px;padding:0 4px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;padding-block:16px 56px}
+.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-2px)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .n{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cbody h3{margin:0;font-size:19px;line-height:1.2;font-weight:700}
+.cbody h3 span{color:var(--mute);font-weight:500}
+.strip{display:flex;flex-wrap:wrap;gap:6px}
+.strip span{font-size:13px;background:var(--soft);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.cprice{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline}
+.cprice b{font-size:24px;font-weight:800;white-space:nowrap}
+.cprice small{color:var(--mute);font-size:13px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--mute)}
+
+/* services */
+.band{padding:clamp(28px,4vw,64px) 0}
+.services{background:var(--soft)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}
+.svc{background:var(--bg);border-radius:14px;padding:24px;border:1px solid var(--line)}
+.svc svg{width:44px;height:44px;margin-bottom:12px}
+.svc h3{margin:0 0 8px;font-size:20px}
+.svc p{margin:0;color:var(--mute)}
+.band h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.cinfo{display:grid;gap:18px;margin-top:20px}
+.cinfo div{display:flex;gap:14px;align-items:flex-start}
+.cinfo svg{width:24px;height:24px;flex:none;margin-top:2px;color:var(--red)}
+.cinfo small{display:block;color:var(--mute);font-size:13px}
+.cinfo a,.cinfo b{font-size:20px;font-weight:600;text-decoration:none}
+form{display:grid;gap:12px;background:var(--soft);padding:24px;border-radius:14px}
+form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+form input,form textarea,form select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px;font-size:16px;width:100%}
+form textarea{min-height:110px;resize:vertical}
+.ok{color:var(--redink);font-weight:600;margin:0}
+footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 75%,transparent);padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* detail */
+#detail{display:none}
+body.det #list,body.det .hero,body.det .filters,body.det .services{display:none}
+body.det #detail{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:16px 0 8px;text-decoration:none;font-weight:600;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:32px;align-items:start;padding-bottom:56px}
+.gwrap{grid-column:1;grid-row:1}.rest{grid-column:1;grid-row:2}.panel{grid-column:2;grid-row:1/span 2}
+.gal{position:relative;border-radius:14px;overflow:hidden;background:#111}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/2}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;cursor:zoom-in}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#15171a;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.gnav.prev{left:12px}.gnav.next{right:12px}
+.gcount{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:14px;padding:4px 10px;border-radius:6px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+.thumbs button{flex:0 0 88px;height:62px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:var(--soft)}
+.thumbs button.on{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.panel{position:sticky;top:84px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel .top{background:var(--ink);color:var(--bg);padding:20px}
+.panel h1{margin:0 0 4px;font-size:30px;line-height:1.1;font-weight:800}
+.panel .sub{color:color-mix(in srgb,var(--bg) 70%,transparent);margin:0}
+.panel .pr{background:var(--red);color:#fff;padding:14px 20px;font-size:34px;font-weight:800;white-space:nowrap}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.kv div{background:var(--bg);padding:12px 16px}
+.kv small{display:block;color:var(--mute);font-size:13px}
+.kv b{font-weight:600}
+.acts{display:grid;gap:10px;padding:16px}
+.sec{margin-top:32px}
+.sec h2{font-size:24px;margin:0 0 14px;font-weight:800}
+table.params{width:100%;border-collapse:collapse}
+.params td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.params td:first-child{color:var(--mute);width:45%}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+.feat h3{font-size:15px;margin:0 0 6px}
+.feat ul{margin:0;padding:0;list-style:none}
+.feat li{padding:3px 0 3px 22px;position:relative}
+.feat li::before{content:"";position:absolute;left:2px;top:.7em;width:10px;height:6px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.desc{white-space:pre-line;max-width:75ch}
+.desc.clip{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.more{background:none;border:0;color:var(--redink);font-weight:600;cursor:pointer;min-height:44px;padding:0}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:88vh;object-fit:contain}
+.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+.lb .c{position:absolute;bottom:16px;color:#fff;font-size:14px}
+
+@media(max-width:980px){.frow{grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}.gwrap,.rest,.panel{grid-column:1;grid-row:auto}.panel{position:static;margin-top:8px;order:1}.rest{order:2}}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .sgrid,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ nav a:not(.call){display:none}
+ .ftoggle{display:inline-flex;min-height:44px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:0 14px;margin:12px 0;cursor:pointer;font-weight:600}
+ .frow{display:none;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}
+ .filters.open .frow{display:grid}
+ .filters{top:64px}
+ .feat{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M19.5 19.5 28 28" stroke="#d7261e" stroke-width="4" stroke-linecap="round"/></svg><span>Rast<b>Auto</b></span></a>
+  <nav>
+   <a href="#automobiliai">Automobiliai</a>
+   <a href="#paslaugos">Paslaugos</a>
+   <a href="#kontaktai">Kontaktai</a>
+   <a class="call" href="tel:+37060488190">+370 604 88190</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Patikrinti naudoti automobiliai Vilniuje</h1>
+   <p>Automobiliai su aiškia kilme ir priežiūros istorija. Daugumą jų pirko pirmieji savininkai Lietuvos salonuose. Lizingas per bet kurį Lietuvos banką.</p>
+   <div class="facts" id="facts"></div>
+   <a class="btn" href="#automobiliai">Žiūrėti automobilius</a>
+  </div>
+  <a class="lead" id="lead" href="#"></a>
+ </div>
+</section>
+
+<section class="filters" id="filters">
+ <div class="wrap">
+  <button class="ftoggle" id="ftoggle" aria-expanded="false">Filtrai</button>
+  <div class="frow">
+   <label>Markė<select id="f-make"><option value="">Visos</option></select></label>
+   <label>Kėbulas<select id="f-body"><option value="">Visi</option></select></label>
+   <label>Kuras<select id="f-fuel"><option value="">Visi</option></select></label>
+   <label>Pavarų dėžė<select id="f-gear"><option value="">Visos</option></select></label>
+   <label>Metai nuo<select id="f-year"><option value="">Bet kokie</option></select></label>
+   <label>Kaina iki, €<input id="f-price" type="number" inputmode="numeric" min="0" step="500" placeholder="Bet kokia"></label>
+   <label>Rikiuoti<select id="f-sort">
+    <option value="new">Naujausi metai</option>
+    <option value="cheap">Pigiausi</option>
+    <option value="exp">Brangiausi</option>
+    <option value="km">Mažiausia rida</option>
+   </select></label>
+  </div>
+ </div>
+</section>
+
+<main>
+ <section id="list">
+  <div class="wrap" id="automobiliai">
+   <div class="meta"><h2>Automobiliai</h2><div><span class="count" id="count"></span> <button class="reset" id="reset" hidden>Išvalyti filtrus</button></div></div>
+   <div class="grid" id="grid"></div>
+  </div>
+ </section>
+
+ <section id="detail"><div class="wrap" id="dwrap"></div></section>
+
+ <section class="band services" id="paslaugos">
+  <div class="wrap">
+   <h2>Ką siūlome</h2>
+   <div class="sgrid">
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#d7261e" stroke-width="3"><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M5 19h34M12 28h8"/></svg><h3>Lizingas</h3><p>Automobilį galite įsigyti lizingu per bet kurį Lietuvos banką. Padėsime sutvarkyti dokumentus.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#d7261e" stroke-width="3" stroke-linecap="round"><path d="M8 16h26l-6-6M36 28H10l6 6"/></svg><h3>Keitimas</h3><p>Jūsų turimą automobilį galime užskaityti kaip pradinį įnašą.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band contact" id="kontaktai">
+  <div class="wrap">
+   <div>
+    <h2>Susisiekite</h2>
+    <div class="cinfo">
+     <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><small>Telefonas</small><a href="tel:+37060488190">+370 604 88190</a></span></div>
+     <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span><small>Vieta</small><b>Vilnius, Lietuva</b></span></div>
+    </div>
+   </div>
+   <form id="form">
+    <label>Vardas<input name="vardas" required autocomplete="name"></label>
+    <label>Telefonas<input name="tel" type="tel" required autocomplete="tel"></label>
+    <label>Automobilis<select name="auto" id="form-car"><option value="">Bendras klausimas</option></select></label>
+    <label>Žinutė<textarea name="zinute" placeholder="Kada galėtumėte apžiūrėti automobilį?"></textarea></label>
+    <button class="btn" type="submit">Siųsti užklausą</button>
+    <p class="ok" id="ok" hidden></p>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> RastAuto · rastauto.lt</span><span>Vilnius · <a href="tel:+37060488190">+370 604 88190</a></span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Nuotrauka">
+ <img id="lbimg" alt="">
+ <button class="x" id="lbx" aria-label="Uždaryti">✕</button>
+ <button class="p" id="lbp" aria-label="Ankstesnė">‹</button>
+ <button class="nx" id="lbn" aria-label="Kita">›</button>
+ <span class="c" id="lbc"></span>
+</div>
+
+<script src="cars.js"></script>
+<script>
+{
+const IMG='https://autoplius-img.dgn.lt/';
+const PHONE='+37060488190';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('lt-LT').replace(/ /g,' ');
+const $=id=>document.getElementById(id);
+
+const cars=(window.CARS||[]).map(c=>{
+ const p=c.params||{};
+ const year=parseInt((p['Pirma registracija']||'').slice(0,4))||0;
+ const km=parseInt((p['Rida']||'').replace(/\D/g,''))||0;
+ const cc=parseInt((p['Variklis']||'').replace(/\s/g,''))||0;
+ const hp=((p['Variklis']||'').match(/(\d+)\s*AG/)||[])[1];
+ const kw=((p['Variklis']||'').match(/\((\d+)\s*kW\)/i)||[])[1];
+ const make=c.name.split(' ')[0];
+ const photo=(i,size)=>c.ph[i]?IMG+'ann_'+size+'_'+c.ph[i]+'/'+c.slug+'-'+i+'.jpg':'';
+ return {...c,p,year,km,cc,hp,kw,make,photo,liters:cc?(cc/1000).toFixed(1)+' l':'',
+  fuel:p['Kuro tipas']||'',gear:p['Pavarų dėžė']||'',body:p['Kėbulo tipas']||''};
+});
+
+/* hero */
+const prices=cars.map(c=>c.price);
+$('facts').innerHTML=`<div><strong>${cars.length}</strong>automobilių</div><div><strong>nuo ${fmt(Math.min(...prices))} €</strong>kaina</div><div><strong>Lizingas</strong>per bet kurį banką</div>`;
+const lead=[...cars].sort((a,b)=>b.price-a.price)[0];
+if(lead){$('lead').href='#auto-'+lead.id;$('lead').innerHTML=`<img src="${esc(lead.photo(0,3))}" alt="${esc(lead.name)}" fetchpriority="high"><div class="tag"><div class="sticker"><small>${esc(lead.year)} · ${esc(fmt(lead.km))} km</small><b>${esc(lead.name)}</b></div><div class="sticker price"><b>${fmt(lead.price)} €</b></div></div>`;}
+
+/* filters */
+const opts=(id,vals)=>{const s=$(id);[...new Set(vals)].filter(Boolean).sort((a,b)=>typeof a==='number'?b-a:a.localeCompare(b,'lt')).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o);});};
+opts('f-make',cars.map(c=>c.make));opts('f-body',cars.map(c=>c.body));opts('f-fuel',cars.map(c=>c.fuel));opts('f-gear',cars.map(c=>c.gear));opts('f-year',cars.map(c=>c.year));
+cars.forEach(c=>{const o=document.createElement('option');o.value=c.name+' '+c.year+' ('+fmt(c.price)+' €)';o.textContent=o.value;$('form-car').appendChild(o);});
+const F=['f-make','f-body','f-fuel','f-gear','f-year','f-price','f-sort'];
+try{const sv=JSON.parse(localStorage.getItem('ra-f')||'{}');F.forEach(id=>{if(sv[id]!=null)$(id).value=sv[id];});}catch(e){}
+
+const card=c=>`<a class="card" href="#auto-${esc(c.id)}">
+ <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span></div>
+ <div class="cbody"><h3>${esc(c.name)} <span>${esc(c.year)}</span></h3>
+ <div class="strip"><span>${esc(fmt(c.km))} km</span><span>${esc(c.fuel)}</span><span>${esc(c.gear)}</span>${c.liters?`<span>${esc(c.liters)}${c.hp?', '+esc(c.hp)+' AG':''}</span>`:''}</div>
+ <div class="cprice"><b>${fmt(c.price)} €</b><small>${esc(c.body)}</small></div></div></a>`;
+
+function render(){
+ const v=Object.fromEntries(F.map(id=>[id,$(id).value]));
+ try{localStorage.setItem('ra-f',JSON.stringify(v));}catch(e){}
+ let r=cars.filter(c=>(!v['f-make']||c.make===v['f-make'])&&(!v['f-body']||c.body===v['f-body'])&&(!v['f-fuel']||c.fuel===v['f-fuel'])&&(!v['f-gear']||c.gear===v['f-gear'])&&(!v['f-year']||c.year>=+v['f-year'])&&(!v['f-price']||c.price<=+v['f-price']));
+ const s=v['f-sort'];
+ r.sort(s==='cheap'?(a,b)=>a.price-b.price:s==='exp'?(a,b)=>b.price-a.price:s==='km'?(a,b)=>a.km-b.km:(a,b)=>b.year-a.year||a.price-b.price);
+ $('grid').innerHTML=r.length?r.map(card).join(''):'<p class="empty">Pagal pasirinktus filtrus automobilių nėra. Pabandykite išvalyti kai kuriuos filtrus.</p>';
+ $('count').textContent=r.length+' iš '+cars.length;
+ $('reset').hidden=!F.slice(0,6).some(id=>$(id).value);
+}
+F.forEach(id=>$(id).addEventListener('input',render));
+$('reset').addEventListener('click',()=>{F.slice(0,6).forEach(id=>$(id).value='');render();});
+$('ftoggle').addEventListener('click',e=>{const f=$('filters');f.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',f.classList.contains('open'));});
+
+/* detail */
+let cur=null,lbI=0;
+const KEY=['Pirma registracija','Rida','Variklis','Kuro tipas','Pavarų dėžė','Varantieji ratai'];
+function detail(c){
+ cur=c;
+ const kv=KEY.filter(k=>c.p[k]).map(k=>`<div><small>${esc(k)}</small><b>${esc(c.p[k])}</b></div>`).join('');
+ const rows=Object.entries(c.p).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+ const feat=Object.entries(c.features||{}).map(([k,arr])=>`<div><h3>${esc(k)}</h3><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ $('dwrap').innerHTML=`<a class="back" href="#automobiliai">‹ Visi automobiliai</a>
+ <div class="dgrid"><div class="gwrap">
+  <div class="gal"><div class="track" id="track">${c.ph.map((_,i)=>`<img ${i>1?'loading="lazy"':''} src="${esc(c.photo(i,3))}" alt="${esc(c.name)} – nuotrauka ${i+1}" data-i="${i}">`).join('')}</div>
+   <button class="gnav prev" id="gp" aria-label="Ankstesnė nuotrauka">‹</button><button class="gnav next" id="gn" aria-label="Kita nuotrauka">›</button><span class="gcount" id="gc">1 / ${c.ph.length}</span></div>
+  <div class="thumbs" id="thumbs">${c.ph.map((_,i)=>`<button data-i="${i}" aria-label="Nuotrauka ${i+1}"${i?'':' class="on"'}><img loading="lazy" src="${esc(c.photo(i,7))}" alt=""></button>`).join('')}</div>
+ </div><div class="rest">
+  <div class="sec"><h2>Aprašymas</h2><div class="desc clip" id="desc">${esc(c.description)}</div><button class="more" id="more">Rodyti visą aprašymą</button></div>
+  <div class="sec"><h2>Įranga</h2><div class="feat">${feat}</div></div>
+  <div class="sec"><h2>Techniniai duomenys</h2><table class="params"><tbody>${rows}</tbody></table></div>
+ </div>
+ <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
+  <div class="pr">${fmt(c.price)} €</div>
+  <div class="kv">${kv}</div>
+  <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a>
+  <small style="color:var(--mute)">Automobilį galima apžiūrėti Vilniuje. Lizingas per bet kurį Lietuvos banką.</small></div>
+ </aside></div>`;
+ document.title=c.name+' '+c.year+' – '+fmt(c.price)+' € | RastAuto';
+ const tr=$('track'),n=c.ph.length;
+ const go=i=>{i=(i+n)%n;tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});};
+ const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+ $('gp').onclick=()=>go(idx()-1);$('gn').onclick=()=>go(idx()+1);
+ tr.addEventListener('scroll',()=>{const i=idx();$('gc').textContent=(i+1)+' / '+n;document.querySelectorAll('#thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));const t=$('thumbs').children[i];if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});},{passive:true});
+ $('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);};
+ tr.onclick=e=>{const im=e.target.closest('img');if(im)openLb(+im.dataset.i);};
+ $('more').onclick=e=>{const d=$('desc');d.classList.toggle('clip');e.currentTarget.textContent=d.classList.contains('clip')?'Rodyti visą aprašymą':'Suskleisti';};
+ if($('desc').scrollHeight<360){$('desc').classList.remove('clip');$('more').hidden=true;}
+ $('ask').onclick=()=>{document.body.classList.remove('det');$('form-car').value=c.name+' '+c.year+' ('+fmt(c.price)+' €)';};
+}
+
+/* lightbox */
+function openLb(i){lbI=i;showLb();$('lb').classList.add('on');}
+function showLb(){const n=cur.ph.length;lbI=(lbI+n)%n;$('lbimg').src=cur.photo(lbI,2);$('lbimg').alt=cur.name+' – nuotrauka '+(lbI+1);$('lbc').textContent=(lbI+1)+' / '+n;}
+$('lbx').onclick=()=>$('lb').classList.remove('on');
+$('lbp').onclick=()=>{lbI--;showLb();};$('lbn').onclick=()=>{lbI++;showLb();};
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')$('lb').classList.remove('on');});
+document.addEventListener('keydown',e=>{
+ if($('lb').classList.contains('on')){if(e.key==='Escape')$('lb').classList.remove('on');if(e.key==='ArrowLeft'){lbI--;showLb();}if(e.key==='ArrowRight'){lbI++;showLb();}return;}
+ if(document.body.classList.contains('det')&&$('track')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowLeft')$('gp').click();if(e.key==='ArrowRight')$('gn').click();}
+});
+
+/* routing */
+function route(){
+ const m=location.hash.match(/^#auto-(\d+)$/);
+ const c=m&&cars.find(x=>x.id===m[1]);
+ if(c){document.body.classList.add('det');detail(c);window.scrollTo(0,0);}
+ else{const was=document.body.classList.contains('det');document.body.classList.remove('det');document.title='RastAuto – naudoti automobiliai Vilniuje';if(was&&location.hash==='#automobiliai'){const t=$('automobiliai');if(t)t.scrollIntoView();}}
+}
+window.addEventListener('hashchange',route);
+
+/* form: no backend yet – opens the visitor's SMS/phone with the message */
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new FormData(e.target);
+ const txt=`Užklausa iš rastauto.lt%0AVardas: ${encodeURIComponent(d.get('vardas'))}%0ATel.: ${encodeURIComponent(d.get('tel'))}%0AAuto: ${encodeURIComponent(d.get('auto')||'-')}%0A${encodeURIComponent(d.get('zinute')||'')}`;
+ $('ok').hidden=false;
+ $('ok').innerHTML='Atidaroma SMS žinutė. Jei ji neatsidarė, skambinkite <a href="tel:'+PHONE+'">+370 604 88190</a>.';
+ location.href='sms:'+PHONE+'?&body='+txt;
+});
+
+$('yr').textContent=new Date().getFullYear();
+render();route();
+}
+</script>
+</body>
+</html>
