@@ -62,10 +62,11 @@ nav a:hover{background:var(--soft)}
 .sticker.price b{font-size:24px;white-space:nowrap}
 
 /* filters */
-.filters{position:sticky;top:64px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-.frow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding-block:14px}
-.frow label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
-.frow select,.frow input{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:0 10px;font-size:16px;width:100%}
+.filters{position:relative;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.tradein{scroll-margin-top:84px}
+.frow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding-block:10px}
+.frow label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
+.frow select,.frow input{min-height:36px;border:1px solid var(--line);border-radius:7px;background:var(--soft);padding:0 8px;font-size:14px;width:100%}
 .ftoggle{display:none}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:22px 6px}
 .meta h2{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
@@ -95,7 +96,54 @@ nav a:hover{background:var(--soft)}
 /* services */
 .band{padding:clamp(28px,4vw,64px) 0}
 .services{background:var(--soft)}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:24px}
+.svc{display:flex;flex-direction:column}
+.link{background:none;border:0;padding:0;margin-top:14px;min-height:44px;text-align:left;font-weight:700;color:var(--redink);cursor:pointer;align-self:flex-start}
+.link:hover{text-decoration:underline}
+.tradein{margin-top:24px;background:var(--bg);border:2px solid var(--red);border-radius:14px;padding:24px;display:grid;gap:16px}
+.tradein[hidden]{display:none}
+.tihead h3{margin:0 0 4px;font-size:22px}.tihead p{margin:0;color:var(--mute)}
+.tigrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tigrid .wide{grid-column:1/-1}
+.tradein label,.dlg label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.tradein input,.tradein select,.tradein textarea,.dlg input,.dlg textarea{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:10px;font-size:16px;width:100%}
+.tradein textarea{min-height:80px;resize:vertical}
+.tiact{display:flex;gap:10px;flex-wrap:wrap}
+/* offer dialog */
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.on{display:flex}
+.dlg form{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px;width:min(560px,100%);max-height:92vh;overflow:auto;display:grid;gap:12px}
+.dlg h3{margin:0;font-size:22px}
+.dlg .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dlg .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;min-height:44px}
+.dlg .chk input{width:20px;height:20px}
+.dlg small{color:var(--mute)}
+#offer{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body>*:not(#offer){display:none!important}
+ #offer{display:block!important;color:#000;font:11pt/1.45 Archivo,Arial,sans-serif}
+ .of-h{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #ffc20e;padding-bottom:10px;margin-bottom:14px}
+ .of-h .lg{display:flex;align-items:center;gap:8px;font-size:22pt;font-weight:800}
+ .of-h .lg b{background:#ffc20e;padding:0 5px;border-radius:4px}
+ .of-h .ct{text-align:right;font-size:9.5pt;line-height:1.5}
+ #offer h1{font-size:18pt;margin:0 0 2px}
+ .of-meta{color:#444;font-size:10pt;margin:0 0 12px}
+ .of-top{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
+ .of-top img.main{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+ .of-price{background:#ffc20e;border-radius:6px;padding:10px 12px;font-size:20pt;font-weight:800;margin-bottom:8px}
+ .of-price small{display:block;font-size:9pt;font-weight:500}
+ .of-kv{width:100%;border-collapse:collapse;font-size:10pt}
+ .of-kv td{padding:3px 0;border-bottom:1px solid #ddd;vertical-align:top}.of-kv td:first-child{color:#555;width:48%}
+ .of-ph{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+ .of-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+ #offer h2{font-size:12.5pt;margin:14px 0 6px;break-after:avoid}
+ .of-feat{columns:3;column-gap:16px;font-size:9.5pt;margin:0;padding-left:14px}
+ .of-lz{border:1.5px solid #000;border-radius:6px;padding:10px 12px;break-inside:avoid}
+ .of-lz table{width:100%;border-collapse:collapse;font-size:10.5pt}.of-lz td{padding:3px 0}.of-lz td:last-child{text-align:right;font-weight:700}
+ .of-note{white-space:pre-line}
+ .of-f{margin-top:16px;border-top:1px solid #999;padding-top:8px;font-size:8.5pt;color:#444}
+}
 .svc{background:var(--bg);border-radius:14px;padding:24px;border:1px solid var(--line)}
 .svc svg{width:44px;height:44px;margin-bottom:12px}
 .svc h3{margin:0 0 8px;font-size:20px}
@@ -168,16 +216,16 @@ table.params{width:100%;border-collapse:collapse}
 .lb .x{top:16px;right:16px}.lb .p{left:16px;top:50%}.lb .nx{right:16px;top:50%}
 .lb .c{position:absolute;bottom:16px;color:#fff;font-size:14px}
 
-@media(max-width:980px){.frow{grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}.gwrap,.rest,.panel{grid-column:1;grid-row:auto}.panel{position:static;margin-top:8px;order:1}.rest{order:2}}
+@media(max-width:980px){.sgrid,.tigrid{grid-template-columns:repeat(2,minmax(0,1fr))}.frow{grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}.gwrap,.rest,.panel{grid-column:1;grid-row:auto}.panel{position:static;margin-top:8px;order:1}.rest{order:2}}
 @media(max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
- .sgrid,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .sgrid,.tigrid,.contact .wrap,.dlg .row{grid-template-columns:minmax(0,1fr)}
  nav a:not(.call){display:none}
  .ftoggle{display:inline-flex;min-height:44px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:0 14px;margin:12px 0;cursor:pointer;font-weight:600}
  .frow{display:none;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}
  .filters.open .frow{display:grid}
- .filters{top:64px}
  .feat{grid-template-columns:minmax(0,1fr)}
+ .frow select,.frow input{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -241,9 +289,31 @@ table.params{width:100%;border-collapse:collapse}
   <div class="wrap">
    <h2>Ką siūlome</h2>
    <div class="sgrid">
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3"><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M5 19h34M12 28h8"/></svg><h3>Lizingas</h3><p>Automobilį galite įsigyti lizingu per bet kurį Lietuvos banką. Padėsime sutvarkyti dokumentus.</p></div>
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linecap="round"><path d="M8 16h26l-6-6M36 28H10l6 6"/></svg><h3>Keitimas</h3><p>Jūsų turimą automobilį galime užskaityti kaip pradinį įnašą.</p></div>
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3"><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M5 19h34M12 28h8"/></svg><h3>Lizingas</h3><p>Paruošime lizingo komercinį pasiūlymą ir padėsime sutvarkyti dokumentus. Lizingas per bet kurį Lietuvos banką.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linecap="round"><path d="M8 16h26l-6-6M36 28H10l6 6"/></svg><h3>Keitimas</h3><p>Jūsų turimą automobilį galime užskaityti kaip pradinį įnašą.</p><button class="link" id="ti-open" aria-expanded="false" aria-controls="tradein">Įvertinti mano automobilį →</button></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="M15 21h14M22 14v14" stroke-linecap="round"/></svg><h3>Draudimas</h3><p>Padėsime apdrausti įsigytą automobilį: privalomasis civilinės atsakomybės (TPVCA) ir KASKO draudimas.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"><rect x="9" y="5" width="26" height="34" rx="3"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
+   </div>
+   <form class="tradein" id="tradein" hidden>
+    <div class="tihead"><h3>Jūsų automobilio vertės įvertinimas</h3><p>Užpildykite duomenis – atsakysime su preliminaria verte ir keitimo pasiūlymu.</p></div>
+    <div class="tigrid">
+     <label>Markė *<input name="Markė" required></label>
+     <label>Modelis *<input name="Modelis" required></label>
+     <label>Pagaminimo metai *<input name="Metai" type="number" inputmode="numeric" min="1950" max="2027" required></label>
+     <label>Rida, km *<input name="Rida (km)" type="number" inputmode="numeric" min="0" required></label>
+     <label>Kuras<select name="Kuras"><option>Benzinas</option><option>Dyzelinas</option><option>Benzinas / elektra</option><option>Elektra</option><option>Benzinas / dujos</option><option>Kita</option></select></label>
+     <label>Pavarų dėžė<select name="Pavarų dėžė"><option>Automatinė</option><option>Mechaninė</option></select></label>
+     <label>Valst. numeris arba VIN<input name="Valst. nr. / VIN"></label>
+     <label>Domina automobilis<select name="Domina automobilis" id="ti-car"><option value="">Dar nežinau</option></select></label>
+     <label class="wide">Būklė, defektai, papildoma informacija<textarea name="Būklė ir komentarai" placeholder="Pvz.: vienas savininkas, serviso knygelė, žieminės padangos, nedidelis įbrėžimas…"></textarea></label>
+     <label>Vardas *<input name="vardas" required autocomplete="name"></label>
+     <label>Telefonas *<input name="tel" type="tel" required autocomplete="tel"></label>
+     <label>El. paštas<input name="email" type="email" autocomplete="email"></label>
+    </div>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="tiact"><button class="btn" type="submit">Siųsti vertinimo užklausą</button><button class="btn ghost" type="button" id="ti-close">Uždaryti</button></div>
+    <p class="ok" hidden></p>
+   </form>
    </div>
   </div>
  </section>
@@ -280,6 +350,29 @@ table.params{width:100%;border-collapse:collapse}
  <button class="nx" id="lbn" aria-label="Kita">›</button>
  <span class="c" id="lbc"></span>
 </div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+ <form id="dlg-form">
+  <h3 id="dlg-t">Komercinis pasiūlymas</h3>
+  <small id="dlg-car"></small>
+  <label>Pirkėjas (vardas, pavardė arba įmonė)<input name="buyer" placeholder="Neprivaloma"></label>
+  <div class="row">
+   <label>Kaina, €<input name="price" type="number" inputmode="numeric" min="0" required></label>
+   <label>Galioja iki<input name="valid" type="date" required></label>
+   <label>Pasiūlymo nr.<input name="no"></label>
+  </div>
+  <label class="chk"><input type="checkbox" name="lz" id="dlg-lz"> Įtraukti lizingo skaičiavimą</label>
+  <div class="row" id="dlg-lzrow" hidden>
+   <label>Pradinis įnašas, %<input name="down" type="number" min="0" max="90" value="20"></label>
+   <label>Terminas, mėn.<input name="term" type="number" min="6" max="96" value="60"></label>
+   <label>Metinės palūkanos, %<input name="rate" type="number" min="0" max="30" step="0.1" value="6.9"></label>
+  </div>
+  <label>Papildomos sąlygos ar komentaras<textarea name="note" rows="3" placeholder="Pvz.: kaina su žieminėmis padangomis; galimas keitimas"></textarea></label>
+  <small>Paspaudus „Kurti PDF“ atsidarys spausdinimo langas – pasirinkite <b>„Išsaugoti kaip PDF“</b> (Save as PDF). Išsaugotą failą galėsite išsiųsti klientui el. paštu.</small>
+  <div class="tiact"><button class="btn" type="submit">Kurti PDF</button><button class="btn ghost" type="button" id="dlg-x">Atšaukti</button></div>
+ </form>
+</div>
+<div id="offer"></div>
 
 <script src="cars.js"></script>
 <script>
@@ -357,7 +450,7 @@ function detail(c){
  <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
   <div class="pr">${c.sold?'PARDUOTA':fmt(c.price)+' €'}</div>
   <div class="kv">${kv}</div>
-  <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a>
+  <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>
   <small style="color:var(--mute)">Apžiūra aikštelėje: Suderves g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
  </aside></div>`;
  document.title=c.name+' '+c.year+' – '+fmt(c.price)+' € | RastAuto';
@@ -393,12 +486,10 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 
-/* form: sends to info.rastauto@gmail.com via FormSubmit (first submission asks to confirm the address by e-mail) */
-$('form').addEventListener('submit',async e=>{
- e.preventDefault();
- const f=e.target,btn=f.querySelector('button'),ok=$('ok'),d=new FormData(f);
- d.append('_subject','Užklausa iš rastauto.lt'+(d.get('auto')?': '+d.get('auto'):''));
- d.append('_template','table');d.append('_captcha','false');
+/* forms: sent to info.rastauto@gmail.com via FormSubmit (first submission asks to confirm the address by e-mail) */
+async function send(f,subject){
+ const btn=f.querySelector('button[type=submit]'),ok=f.querySelector('.ok'),label=btn.textContent,d=new FormData(f);
+ d.append('_subject',subject);d.append('_template','table');d.append('_captcha','false');
  btn.disabled=true;btn.textContent='Siunčiama…';ok.hidden=true;
  try{
   const r=await fetch('https://formsubmit.co/ajax/info.rastauto@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:d});
@@ -407,7 +498,69 @@ $('form').addEventListener('submit',async e=>{
  }catch(err){
   ok.innerHTML='Nepavyko išsiųsti. Skambinkite <a href="tel:'+PHONE+'">+370 604 88190</a> arba rašykite info.rastauto@gmail.com.';
  }
- ok.hidden=false;btn.disabled=false;btn.textContent='Siųsti užklausą';
+ ok.hidden=false;btn.disabled=false;btn.textContent=label;
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();const a=new FormData(e.target).get('auto');send(e.target,'Užklausa iš rastauto.lt'+(a?': '+a:''));});
+
+/* trade-in */
+avail.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c.name+' '+c.year+' ('+fmt(c.price)+' €)';$('ti-car').appendChild(o);});
+const ti=$('tradein'),tiBtn=$('ti-open');
+tiBtn.addEventListener('click',()=>{ti.hidden=!ti.hidden;tiBtn.setAttribute('aria-expanded',!ti.hidden);if(!ti.hidden){ti.scrollIntoView({behavior:'smooth',block:'start'});ti.querySelector('input').focus({preventScroll:true});}});
+$('ti-close').addEventListener('click',()=>{ti.hidden=true;tiBtn.setAttribute('aria-expanded','false');});
+ti.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(ti);send(ti,'Keitimas / vertės įvertinimas: '+d.get('Markė')+' '+d.get('Modelis')+' '+d.get('Metai'));});
+
+/* commercial offer → print-to-PDF */
+const dlg=$('dlg'),df=$('dlg-form');
+const iso=d=>d.toISOString().slice(0,10);
+document.addEventListener('click',e=>{
+ if(e.target.id!=='offer-open'||!cur)return;
+ const c=cur,t=new Date();
+ $('dlg-car').textContent=c.name+' '+c.year+' · '+fmt(c.km)+' km';
+ df.price.value=c.price;df.valid.value=iso(new Date(t.getTime()+7*864e5));
+ df.no.value='RA-'+iso(t).replace(/-/g,'').slice(2)+'-'+c.id.slice(-4);
+ dlg.classList.add('on');df.buyer.focus();
+});
+$('dlg-lz').addEventListener('change',e=>{$('dlg-lzrow').hidden=!e.target.checked;});
+$('dlg-x').addEventListener('click',()=>dlg.classList.remove('on'));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('on');});
+df.addEventListener('submit',e=>{
+ e.preventDefault();
+ const c=cur,v=Object.fromEntries(new FormData(df)),price=+v.price||c.price;
+ const ltDate=s=>s?s.split('-').join('-'):'';
+ let lz='';
+ if(v.lz){
+  const down=Math.round(price*(+v.down||0)/100),P=price-down,n=+v.term||60,i=(+v.rate||0)/1200;
+  const m=i?P*i/(1-Math.pow(1+i,-n)):P/n;
+  lz=`<h2>Preliminarus lizingo skaičiavimas</h2><div class="of-lz"><table>
+  <tr><td>Automobilio kaina</td><td>${fmt(price)} €</td></tr>
+  <tr><td>Pradinis įnašas (${esc(v.down)} %)</td><td>${fmt(down)} €</td></tr>
+  <tr><td>Finansuojama suma</td><td>${fmt(P)} €</td></tr>
+  <tr><td>Terminas / metinės palūkanos</td><td>${esc(n)} mėn. / ${esc(v.rate)} %</td></tr>
+  <tr><td><b>Preliminari mėnesio įmoka</b></td><td style="font-size:14pt">${fmt(Math.round(m))} €</td></tr></table>
+  <p style="margin:6px 0 0;font-size:8.5pt">Skaičiavimas preliminarus ir be banko sutarties mokesčių. Galutines sąlygas nustato lizingo bendrovė.</p></div>`;
+ }
+ const keys=['Pirma registracija','Rida','Variklis','Kuro tipas','Pavarų dėžė','Varantieji ratai','Kėbulo tipas','Spalva','Sėdimų vietų skaičius','Tech. apžiūra iki','Euro standartas','CO₂ emisija, g/km'];
+ const kv=keys.filter(k=>c.p[k]).map(k=>`<tr><td>${esc(k)}</td><td>${esc(c.p[k])}</td></tr>`).join('');
+ const feats=Object.values(c.features||{}).flat().slice(0,45).map(x=>`<li>${esc(x)}</li>`).join('');
+ const thumbs=[1,2,3,4].filter(i=>c.ph[i]).map(i=>`<img src="${esc(c.photo(i,25))}" alt="">`).join('');
+ $('offer').innerHTML=`<div class="of-h"><div class="lg">${document.querySelector('.logo svg').outerHTML.replace('<svg','<svg width="34" height="34"')}<span>Rast<b>Auto</b></span></div>
+  <div class="ct">Suderves g. 2G, Vilnius<br>+370 604 88190 · info.rastauto@gmail.com<br>rastauto.lt</div></div>
+  <h1>Komercinis pasiūlymas: ${esc(c.name)} ${esc(c.year)}</h1>
+  <p class="of-meta">Nr. ${esc(v.no)} · Data: ${iso(new Date())}${v.buyer?' · Pirkėjas: '+esc(v.buyer):''} · Galioja iki: ${esc(ltDate(v.valid))}</p>
+  <div class="of-top"><img class="main" src="${esc(c.photo(0,3))}" alt="">
+   <div><div class="of-price">${fmt(price)} €<small>Kaina${price<c.price?' (įprasta kaina '+fmt(c.price)+' €)':''}</small></div><table class="of-kv">${kv}</table></div></div>
+  <div class="of-ph">${thumbs}</div>
+  ${v.note?`<h2>Sąlygos ir pastabos</h2><p class="of-note">${esc(v.note)}</p>`:''}
+  ${lz}
+  <h2>Pagrindinė įranga</h2><ul class="of-feat">${feats}</ul>
+  <div class="of-f">RastAuto taip pat padės apdrausti automobilį (TPVCA, KASKO) ir paruoš lizingo pasiūlymą per bet kurį Lietuvos banką. Automobilį galima apžiūrėti aikštelėje Suderves g. 2G, Vilnius. Pasiūlymas galioja iki ${esc(ltDate(v.valid))}.</div>`;
+ dlg.classList.remove('on');
+ const old=document.title;document.title='RastAuto pasiulymas '+c.name+' '+c.year+' '+v.no;
+ const imgs=[...$('offer').querySelectorAll('img')];
+ Promise.all(imgs.map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,4000);}))).then(()=>{
+  try{window.print();}catch(err){}
+  setTimeout(()=>{document.title=old;},1500);
+ });
 });
 
 $('yr').textContent=new Date().getFullYear();
