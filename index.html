@@ -12,11 +12,11 @@
 /* VOICE: confident local dealer, straight talk, numbers first
    IDEA: a dealer's windshield price sticker – big price, key specs in a strip
    PICTURE: real car photography, large; sticker-style spec strips on every card
-   COLOUR and TYPE: white, graphite ink, signal red #d7261e accent; Archivo 800 + 400
+   COLOUR and TYPE: white, graphite ink, signal yellow #ffc20e accent; Archivo 800 + 400
    LAYOUT: hero with lead car, sticky filter bar, card grid, detail view with gallery + sticker panel */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121416);--soft:light-dark(#f2f3f5,#1b1e21);--line:light-dark(#e2e4e8,#2a2e33);
---ink:light-dark(#15171a,#eef0f2);--mute:light-dark(#5c636c,#a1a8b0);--red:#d7261e;--redink:light-dark(#b81e17,#ff6b62)}
+--ink:light-dark(#15171a,#eef0f2);--mute:light-dark(#5c636c,#a1a8b0);--red:#ffc20e;--amber:light-dark(#b38600,#ffc20e);--redink:light-dark(#7a5c00,#ffc20e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -31,13 +31,13 @@ button,select,input{font:inherit;color:inherit}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:24px;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-.logo b{color:var(--red)}
-.logo svg{width:30px;height:30px}
+.logo b{background:var(--red);color:#15171a;padding:0 5px;border-radius:5px;margin-left:2px;font-weight:800}
+.logo svg{width:34px;height:34px}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
 nav a:hover{background:var(--soft)}
-.call{background:var(--red);color:#fff!important;font-weight:600;white-space:nowrap}
-.call:hover{background:#b81e17!important}
+.call{background:var(--red);color:#15171a!important;font-weight:600;white-space:nowrap}
+.call:hover{background:#e6ad00!important}
 
 /* hero */
 .hero{background:var(--ink);color:var(--bg);overflow:hidden}
@@ -47,8 +47,8 @@ nav a:hover{background:var(--soft)}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px}
 .facts div{font-size:14px;color:color-mix(in srgb,var(--bg) 70%,transparent)}
 .facts strong{display:block;font-size:28px;color:var(--bg);font-weight:800;line-height:1.1}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
-.btn:hover{background:#b81e17}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;background:var(--red);color:#15171a;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#e6ad00}
 .btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
 .btn.ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .lead{position:relative;display:block;text-decoration:none;color:inherit;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#222}
@@ -58,7 +58,7 @@ nav a:hover{background:var(--soft)}
 .sticker{background:#fff;color:#15171a;border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .sticker small{display:block;color:#5c636c;font-size:13px}
 .sticker b{font-size:18px}
-.sticker.price{background:var(--red);color:#fff}
+.sticker.price{background:var(--red);color:#15171a}
 .sticker.price b{font-size:24px;white-space:nowrap}
 
 /* filters */
@@ -78,6 +78,9 @@ nav a:hover{background:var(--soft)}
 .card:hover{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-2px)}
 .ph{position:relative;aspect-ratio:4/3;background:var(--soft);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover}
+.ph .sold{position:absolute;left:0;top:18px;background:#d7261e;color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:0 6px 6px 0;letter-spacing:.02em}
+.card.is-sold .ph img{filter:grayscale(.7);opacity:.75}
+.card.is-sold .cprice b{text-decoration:line-through;color:var(--mute)}
 .ph .n{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
 .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .cbody h3{margin:0;font-size:19px;line-height:1.2;font-weight:700}
@@ -103,7 +106,7 @@ nav a:hover{background:var(--soft)}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .cinfo{display:grid;gap:18px;margin-top:20px}
 .cinfo div{display:flex;gap:14px;align-items:flex-start}
-.cinfo svg{width:24px;height:24px;flex:none;margin-top:2px;color:var(--red)}
+.cinfo svg{width:24px;height:24px;flex:none;margin-top:2px;color:var(--amber)}
 .cinfo small{display:block;color:var(--mute);font-size:13px}
 .cinfo a,.cinfo b{font-size:20px;font-weight:600;text-decoration:none}
 form{display:grid;gap:12px;background:var(--soft);padding:24px;border-radius:14px}
@@ -137,7 +140,7 @@ body.det #detail{display:block}
 .panel .top{background:var(--ink);color:var(--bg);padding:20px}
 .panel h1{margin:0 0 4px;font-size:30px;line-height:1.1;font-weight:800}
 .panel .sub{color:color-mix(in srgb,var(--bg) 70%,transparent);margin:0}
-.panel .pr{background:var(--red);color:#fff;padding:14px 20px;font-size:34px;font-weight:800;white-space:nowrap}
+.panel .pr{background:var(--red);color:#15171a;padding:14px 20px;font-size:34px;font-weight:800;white-space:nowrap}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .kv div{background:var(--bg);padding:12px 16px}
 .kv small{display:block;color:var(--mute);font-size:13px}
@@ -152,7 +155,7 @@ table.params{width:100%;border-collapse:collapse}
 .feat h3{font-size:15px;margin:0 0 6px}
 .feat ul{margin:0;padding:0;list-style:none}
 .feat li{padding:3px 0 3px 22px;position:relative}
-.feat li::before{content:"";position:absolute;left:2px;top:.7em;width:10px;height:6px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.feat li::before{content:"";position:absolute;left:2px;top:.7em;width:10px;height:6px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
 .desc{white-space:pre-line;max-width:75ch}
 .desc.clip{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
 .more{background:none;border:0;color:var(--redink);font-weight:600;cursor:pointer;min-height:44px;padding:0}
@@ -182,7 +185,7 @@ table.params{width:100%;border-collapse:collapse}
 <body>
 <header>
  <div class="wrap bar">
-  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M19.5 19.5 28 28" stroke="#d7261e" stroke-width="4" stroke-linecap="round"/></svg><span>Rast<b>Auto</b></span></a>
+  <a class="logo" href="#"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="21" cy="21" r="15" fill="none" stroke="currentColor" stroke-width="5"/><path d="M12 24.5h18l-2.2-5.2a2 2 0 0 0-1.8-1.3h-10a2 2 0 0 0-1.8 1.3z" fill="#ffc20e"/><circle cx="15.5" cy="25.5" r="2" fill="currentColor"/><circle cx="26.5" cy="25.5" r="2" fill="currentColor"/><path d="M32 32l13 13" stroke="#ffc20e" stroke-width="6.5" stroke-linecap="round"/></svg><span>Rast<b>Auto</b></span></a>
   <nav>
    <a href="#automobiliai">Automobiliai</a>
    <a href="#paslaugos">Paslaugos</a>
@@ -238,9 +241,9 @@ table.params{width:100%;border-collapse:collapse}
   <div class="wrap">
    <h2>Ką siūlome</h2>
    <div class="sgrid">
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#d7261e" stroke-width="3"><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M5 19h34M12 28h8"/></svg><h3>Lizingas</h3><p>Automobilį galite įsigyti lizingu per bet kurį Lietuvos banką. Padėsime sutvarkyti dokumentus.</p></div>
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#d7261e" stroke-width="3" stroke-linecap="round"><path d="M8 16h26l-6-6M36 28H10l6 6"/></svg><h3>Keitimas</h3><p>Jūsų turimą automobilį galime užskaityti kaip pradinį įnašą.</p></div>
-    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#d7261e" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3"><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M5 19h34M12 28h8"/></svg><h3>Lizingas</h3><p>Automobilį galite įsigyti lizingu per bet kurį Lietuvos banką. Padėsime sutvarkyti dokumentus.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linecap="round"><path d="M8 16h26l-6-6M36 28H10l6 6"/></svg><h3>Keitimas</h3><p>Jūsų turimą automobilį galime užskaityti kaip pradinį įnašą.</p></div>
+    <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
    </div>
   </div>
  </section>
@@ -251,11 +254,13 @@ table.params{width:100%;border-collapse:collapse}
     <h2>Susisiekite</h2>
     <div class="cinfo">
      <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span><small>Telefonas</small><a href="tel:+37060488190">+370 604 88190</a></span></div>
-     <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span><small>Vieta</small><b>Vilnius, Lietuva</b></span></div>
+     <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span><small>Aikštelė</small><a href="https://maps.google.com/?q=Suderv%C4%97s+g.+2G,+Vilnius">Suderves g. 2G, Vilnius</a></span></div>
+     <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 7.2L4.8 7v10h14.4V7z"/></svg><span><small>El. paštas</small><a href="mailto:info.rastauto@gmail.com">info.rastauto@gmail.com</a></span></div>
     </div>
    </div>
    <form id="form">
     <label>Vardas<input name="vardas" required autocomplete="name"></label>
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <label>Telefonas<input name="tel" type="tel" required autocomplete="tel"></label>
     <label>Automobilis<select name="auto" id="form-car"><option value="">Bendras klausimas</option></select></label>
     <label>Žinutė<textarea name="zinute" placeholder="Kada galėtumėte apžiūrėti automobilį?"></textarea></label>
@@ -266,7 +271,7 @@ table.params{width:100%;border-collapse:collapse}
  </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> RastAuto · rastauto.lt</span><span>Vilnius · <a href="tel:+37060488190">+370 604 88190</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> RastAuto · rastauto.lt</span><span>Suderves g. 2G, Vilnius · <a href="tel:+37060488190">+370 604 88190</a> · <a href="mailto:info.rastauto@gmail.com">info.rastauto@gmail.com</a></span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Nuotrauka">
  <img id="lbimg" alt="">
@@ -299,20 +304,20 @@ const cars=(window.CARS||[]).map(c=>{
 });
 
 /* hero */
-const prices=cars.map(c=>c.price);
-$('facts').innerHTML=`<div><strong>${cars.length}</strong>automobilių</div><div><strong>nuo ${fmt(Math.min(...prices))} €</strong>kaina</div><div><strong>Lizingas</strong>per bet kurį banką</div>`;
-const lead=[...cars].sort((a,b)=>b.price-a.price)[0];
+const avail=cars.filter(c=>!c.sold);const prices=avail.map(c=>c.price);
+$('facts').innerHTML=`<div><strong>${avail.length}</strong>automobilių</div><div><strong>nuo ${fmt(Math.min(...prices))} €</strong>kaina</div><div><strong>Lizingas</strong>per bet kurį banką</div>`;
+const lead=[...avail].sort((a,b)=>b.price-a.price)[0];
 if(lead){$('lead').href='#auto-'+lead.id;$('lead').innerHTML=`<img src="${esc(lead.photo(0,3))}" alt="${esc(lead.name)}" fetchpriority="high"><div class="tag"><div class="sticker"><small>${esc(lead.year)} · ${esc(fmt(lead.km))} km</small><b>${esc(lead.name)}</b></div><div class="sticker price"><b>${fmt(lead.price)} €</b></div></div>`;}
 
 /* filters */
 const opts=(id,vals)=>{const s=$(id);[...new Set(vals)].filter(Boolean).sort((a,b)=>typeof a==='number'?b-a:a.localeCompare(b,'lt')).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o);});};
 opts('f-make',cars.map(c=>c.make));opts('f-body',cars.map(c=>c.body));opts('f-fuel',cars.map(c=>c.fuel));opts('f-gear',cars.map(c=>c.gear));opts('f-year',cars.map(c=>c.year));
-cars.forEach(c=>{const o=document.createElement('option');o.value=c.name+' '+c.year+' ('+fmt(c.price)+' €)';o.textContent=o.value;$('form-car').appendChild(o);});
+avail.forEach(c=>{const o=document.createElement('option');o.value=c.name+' '+c.year+' ('+fmt(c.price)+' €)';o.textContent=o.value;$('form-car').appendChild(o);});
 const F=['f-make','f-body','f-fuel','f-gear','f-year','f-price','f-sort'];
 try{const sv=JSON.parse(localStorage.getItem('ra-f')||'{}');F.forEach(id=>{if(sv[id]!=null)$(id).value=sv[id];});}catch(e){}
 
-const card=c=>`<a class="card" href="#auto-${esc(c.id)}">
- <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span></div>
+const card=c=>`<a class="card${c.sold?' is-sold':''}" href="#auto-${esc(c.id)}">
+ <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span>${c.sold?'<span class="sold">Parduota</span>':''}</div>
  <div class="cbody"><h3>${esc(c.name)} <span>${esc(c.year)}</span></h3>
  <div class="strip"><span>${esc(fmt(c.km))} km</span><span>${esc(c.fuel)}</span><span>${esc(c.gear)}</span>${c.liters?`<span>${esc(c.liters)}${c.hp?', '+esc(c.hp)+' AG':''}</span>`:''}</div>
  <div class="cprice"><b>${fmt(c.price)} €</b><small>${esc(c.body)}</small></div></div></a>`;
@@ -322,7 +327,7 @@ function render(){
  try{localStorage.setItem('ra-f',JSON.stringify(v));}catch(e){}
  let r=cars.filter(c=>(!v['f-make']||c.make===v['f-make'])&&(!v['f-body']||c.body===v['f-body'])&&(!v['f-fuel']||c.fuel===v['f-fuel'])&&(!v['f-gear']||c.gear===v['f-gear'])&&(!v['f-year']||c.year>=+v['f-year'])&&(!v['f-price']||c.price<=+v['f-price']));
  const s=v['f-sort'];
- r.sort(s==='cheap'?(a,b)=>a.price-b.price:s==='exp'?(a,b)=>b.price-a.price:s==='km'?(a,b)=>a.km-b.km:(a,b)=>b.year-a.year||a.price-b.price);
+ const cmp=(s==='cheap'?(a,b)=>a.price-b.price:s==='exp'?(a,b)=>b.price-a.price:s==='km'?(a,b)=>a.km-b.km:(a,b)=>b.year-a.year||a.price-b.price);r.sort((a,b)=>(a.sold?1:0)-(b.sold?1:0)||cmp(a,b));
  $('grid').innerHTML=r.length?r.map(card).join(''):'<p class="empty">Pagal pasirinktus filtrus automobilių nėra. Pabandykite išvalyti kai kuriuos filtrus.</p>';
  $('count').textContent=r.length+' iš '+cars.length;
  $('reset').hidden=!F.slice(0,6).some(id=>$(id).value);
@@ -350,10 +355,10 @@ function detail(c){
   <div class="sec"><h2>Techniniai duomenys</h2><table class="params"><tbody>${rows}</tbody></table></div>
  </div>
  <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
-  <div class="pr">${fmt(c.price)} €</div>
+  <div class="pr">${c.sold?'PARDUOTA':fmt(c.price)+' €'}</div>
   <div class="kv">${kv}</div>
   <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a>
-  <small style="color:var(--mute)">Automobilį galima apžiūrėti Vilniuje. Lizingas per bet kurį Lietuvos banką.</small></div>
+  <small style="color:var(--mute)">Apžiūra aikštelėje: Suderves g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
  </aside></div>`;
  document.title=c.name+' '+c.year+' – '+fmt(c.price)+' € | RastAuto';
  const tr=$('track'),n=c.ph.length;
@@ -388,14 +393,21 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 
-/* form: no backend yet – opens the visitor's SMS/phone with the message */
-$('form').addEventListener('submit',e=>{
+/* form: sends to info.rastauto@gmail.com via FormSubmit (first submission asks to confirm the address by e-mail) */
+$('form').addEventListener('submit',async e=>{
  e.preventDefault();
- const d=new FormData(e.target);
- const txt=`Užklausa iš rastauto.lt%0AVardas: ${encodeURIComponent(d.get('vardas'))}%0ATel.: ${encodeURIComponent(d.get('tel'))}%0AAuto: ${encodeURIComponent(d.get('auto')||'-')}%0A${encodeURIComponent(d.get('zinute')||'')}`;
- $('ok').hidden=false;
- $('ok').innerHTML='Atidaroma SMS žinutė. Jei ji neatsidarė, skambinkite <a href="tel:'+PHONE+'">+370 604 88190</a>.';
- location.href='sms:'+PHONE+'?&body='+txt;
+ const f=e.target,btn=f.querySelector('button'),ok=$('ok'),d=new FormData(f);
+ d.append('_subject','Užklausa iš rastauto.lt'+(d.get('auto')?': '+d.get('auto'):''));
+ d.append('_template','table');d.append('_captcha','false');
+ btn.disabled=true;btn.textContent='Siunčiama…';ok.hidden=true;
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/info.rastauto@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:d});
+  if(!r.ok)throw 0;
+  ok.textContent='Ačiū! Užklausa išsiųsta – susisieksime artimiausiu metu.';f.reset();
+ }catch(err){
+  ok.innerHTML='Nepavyko išsiųsti. Skambinkite <a href="tel:'+PHONE+'">+370 604 88190</a> arba rašykite info.rastauto@gmail.com.';
+ }
+ ok.hidden=false;btn.disabled=false;btn.textContent='Siųsti užklausą';
 });
 
 $('yr').textContent=new Date().getFullYear();
