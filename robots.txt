@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /sutartis.html
+Disallow: /modernus.html
+Disallow: /premium.html
+
+Sitemap: https://rastauto.lt/sitemap.xml
