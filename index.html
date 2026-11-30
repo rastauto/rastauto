@@ -535,17 +535,27 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 
-/* forms: sent to info.rastauto@gmail.com via FormSubmit (first submission asks to confirm the address by e-mail) */
+/* forms: Web3Forms if a key is set, otherwise FormSubmit; 12 s timeout, then an e-mail fallback */
+const W3F_KEY='';
+async function post(d){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+ try{
+  let r;
+  if(W3F_KEY){d.append('access_key',W3F_KEY);r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d,signal:ac.signal});}
+  else r=await fetch('https://formsubmit.co/ajax/info.rastauto@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:d,signal:ac.signal});
+  const j=await r.json().catch(()=>({}));
+  return r.ok&&String(j.success)!=='false';
+ }catch(e){return false}finally{clearTimeout(t)}
+}
 async function send(f,subject){
  const btn=f.querySelector('button[type=submit]'),ok=f.querySelector('.ok'),label=btn.textContent,d=new FormData(f);
- d.append('_subject',subject);d.append('_template','table');d.append('_captcha','false');
+ const lines=[...d.entries()].filter(([k,v])=>!k.startsWith('_')&&String(v).trim()).map(([k,v])=>k+': '+v).join('\n');
+ d.append('subject',subject);d.append('_subject',subject);d.append('_template','table');d.append('_captcha','false');d.append('from_name','rastauto.lt');
  btn.disabled=true;btn.textContent='Siunčiama…';ok.hidden=true;
- try{
-  const r=await fetch('https://formsubmit.co/ajax/info.rastauto@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:d});
-  if(!r.ok)throw 0;
-  ok.textContent='Ačiū! Užklausa išsiųsta – susisieksime artimiausiu metu.';f.reset();
- }catch(err){
-  ok.innerHTML='Nepavyko išsiųsti. Skambinkite <a href="tel:'+PHONE+'">+370 604 88190</a> arba rašykite info.rastauto@gmail.com.';
+ if(await post(d)){ok.textContent='Ačiū! Užklausa išsiųsta – susisieksime artimiausiu metu.';f.reset();}
+ else{
+  const mail='mailto:info.rastauto@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines);
+  ok.innerHTML='Nepavyko išsiųsti automatiškai. <a href="'+mail+'"><b>Siųsti el. laišku</b></a> (duomenys jau įrašyti) arba skambinkite <a href="tel:'+PHONE+'">+370 604 88190</a>.';
  }
  ok.hidden=false;btn.disabled=false;btn.textContent=label;
 }
