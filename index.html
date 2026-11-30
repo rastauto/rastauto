@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RastAuto – naudoti automobiliai Vilniuje</title>
-<meta name="description" content="RastAuto – patikrinti naudoti automobiliai Vilniuje. Lizingas per bet kurį Lietuvos banką, galimas automobilių keitimas.">
+<meta name="description" content="RastAuto – patikrinti naudoti automobiliai Vilniuje. Lizingas per bet kurį Lietuvos banką, galimas automobilių keitimas, garantija su Mango Insurance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,800;1,300;1,800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -155,6 +155,12 @@ nav a:hover{background:var(--soft)}
  .of-note{white-space:pre-line}
  .of-f{margin-top:16px;border-top:1px solid #999;padding-top:8px;font-size:8.5pt;color:#444}
 }
+.warr{display:flex;gap:20px;align-items:flex-start;margin-top:20px;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:24px}
+.warr svg{flex:0 0 44px;width:44px;height:44px;color:var(--amber)}
+.warr h3{margin:0 0 6px;font-size:20px}
+.warr p{margin:0;color:var(--mute)}
+.warr .note{margin-top:10px;font-size:14px;color:var(--ink,inherit)}
+.wbadge{display:block;margin:2px 0 10px;padding:10px 12px;border:1px solid var(--acc);border-radius:10px;font-size:14px}
 .svc{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--line)}
 .svc svg{width:44px;height:44px;margin-bottom:12px;color:var(--amber)}
 .svc h3{margin:0 0 8px;font-size:20px}
@@ -312,6 +318,7 @@ table.params{width:100%;border-collapse:collapse}
     <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="M15 21h14M22 14v14" stroke-linecap="round"/></svg><h3>Draudimas</h3><p>Padėsime apdrausti įsigytą automobilį: privalomasis civilinės atsakomybės (TPVCA) ir KASKO draudimas.</p></div>
     <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="9" y="5" width="26" height="34" rx="3"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
    </div>
+   <div class="warr" id="garantija"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><div><h3>Garantija su Mango Insurance</h3><p>Esame Mango Insurance partneriai, todėl įsigytam automobiliui galime suteikti garantiją.</p><p class="note"><b>Pastaba:</b> garantiją galima suteikti iki 300 000 km ridos ir kol automobiliui sueis 10 metų.</p></div></div>
    <form class="tradein" id="tradein" hidden>
     <div class="tihead"><h3>Jūsų automobilio vertės įvertinimas</h3><p>Užpildykite duomenis – atsakysime su preliminaria verte ir keitimo pasiūlymu.</p></div>
     <div class="tigrid">
@@ -467,6 +474,7 @@ function detail(c){
  <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
   ${c.sold?'<div class="pr">PARDUOTA</div>':c.price>1?'<div class="pr">'+fmt(c.price)+' €</div>':''}
   ${c.reserved?'<div class="rsv">REZERVUOTA</div>':''}<div class="kv">${kv}</div>
+  ${!c.sold&&(new Date().getFullYear()-c.year)<10&&c.km<300000?'<div class="wbadge">✓ Galima garantija – Mango Insurance</div>':''}
   <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>${admin?`<a class="btn ghost" href="sutartis.html#${esc(c.id)}">Sutartis ir sąskaita</a>`:''}
   <small style="color:var(--mute)">Apžiūra aikštelėje: Sudervės g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
  </aside></div>`;
