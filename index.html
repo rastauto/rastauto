@@ -209,6 +209,7 @@ table.params{width:100%;border-collapse:collapse}
 .feat ul{margin:0;padding:0;list-style:none}
 .feat li{padding:3px 0 3px 22px;position:relative}
 .feat li::before{content:"";position:absolute;left:2px;top:.7em;width:10px;height:6px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg)}
+.reveal{background:none;border:0;color:var(--redink);font-weight:700;cursor:pointer;padding:0 4px;min-height:28px}
 .desc{white-space:pre-line;max-width:75ch}
 .desc.clip{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
 .more{background:none;border:0;color:var(--redink);font-weight:600;cursor:pointer;min-height:44px;padding:0}
@@ -442,12 +443,12 @@ $('reset').addEventListener('click',()=>{F.slice(0,6).forEach(id=>$(id).value=''
 $('ftoggle').addEventListener('click',e=>{const f=$('filters');f.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',f.classList.contains('open'));});
 
 /* detail */
-let cur=null,lbI=0;
+let cur=null,lbI=0;let admin=false;try{admin=localStorage.getItem('ra-admin')==='1';}catch(e){}
 const KEY=['Pirma registracija','Rida','Variklis','Kuro tipas','Pavarų dėžė','Varantieji ratai'];
 function detail(c){
  cur=c;
  const kv=KEY.filter(k=>c.p[k]).map(k=>`<div><small>${esc(k)}</small><b>${esc(c.p[k])}</b></div>`).join('');
- const rows=Object.entries(c.p).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
+ const rows=Object.entries(c.p).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')+(c.vin?`<tr><td>Kėbulo numeris (VIN)</td><td><span>${esc(c.vin.slice(0,8))}…</span> <button type="button" class="reveal" data-v="${esc(c.vin)}">Rodyti</button></td></tr>`:'');
  const feat=Object.entries(c.features||{}).map(([k,arr])=>`<div><h3>${esc(k)}</h3><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  $('dwrap').innerHTML=`<a class="back" href="#automobiliai">‹ Visi automobiliai</a>
  <div class="dgrid"><div class="gwrap">
@@ -462,7 +463,7 @@ function detail(c){
  <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
   ${c.sold?'<div class="pr">PARDUOTA</div>':c.price>1?'<div class="pr">'+fmt(c.price)+' €</div>':''}
   ${c.reserved?'<div class="rsv">REZERVUOTA</div>':''}<div class="kv">${kv}</div>
-  <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>
+  <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>${admin?`<a class="btn ghost" href="sutartis.html#${esc(c.id)}">Sutartis ir sąskaita</a>`:''}
   <small style="color:var(--mute)">Apžiūra aikštelėje: Sudervės g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
  </aside></div>`;
  document.title=c.name+' '+c.year+' – '+fmt(c.price)+' € | RastAuto';
@@ -473,6 +474,7 @@ function detail(c){
  tr.addEventListener('scroll',()=>{const i=idx();$('gc').textContent=(i+1)+' / '+n;document.querySelectorAll('#thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));const t=$('thumbs').children[i];if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});},{passive:true});
  $('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);};
  tr.onclick=e=>{const im=e.target.closest('img');if(im)openLb(+im.dataset.i);};
+ $('dwrap').addEventListener('click',e=>{const b=e.target.closest('.reveal');if(!b)return;b.previousElementSibling.textContent=b.dataset.v;b.remove();});
  $('more').onclick=e=>{const d=$('desc');d.classList.toggle('clip');e.currentTarget.textContent=d.classList.contains('clip')?'Rodyti visą aprašymą':'Suskleisti';};
  if($('desc').scrollHeight<360){$('desc').classList.remove('clip');$('more').hidden=true;}
  $('ask').onclick=()=>{document.body.classList.remove('det');$('form-car').value=c.name+' '+c.year+' ('+fmt(c.price)+' €)';};

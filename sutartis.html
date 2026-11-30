@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pirkimo-pardavimo sutartis – RastAuto</title>
+<style>
+/* VOICE: official form, calm and exact
+   IDEA: the standard Regitra vehicle sale contract form, filled on screen
+   PICTURE: the A4 form itself, editable in place
+   COLOUR and TYPE: white paper, pale blue section heads, Arial like the original
+   LAYOUT: toolbar on top (car picker, print), A4 sheet below; toolbar hidden in print */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9ecef;font:13px/1.4 Arial,Helvetica,sans-serif;color:#111}
+.bar{position:sticky;top:0;z-index:5;background:#14171c;color:#fff;padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar b{font-size:15px;margin-right:8px}
+.bar select,.bar button{font:inherit;font-size:14px;min-height:40px;border-radius:8px;border:0;padding:0 12px}
+.bar select{background:#fff;color:#111;max-width:100%}
+.bar button{background:#c9b6a3;color:#111;font-weight:700;cursor:pointer}
+.bar button.g{background:transparent;color:#fff;border:1px solid #fff6}
+.bar small{color:#b9bcc2;flex-basis:100%}
+.sheet{width:210mm;max-width:100%;margin:16px auto;background:#fff;padding:12mm 12mm;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+h1{font-size:15px;text-align:center;margin:0 0 14px}
+.top{display:flex;gap:6px;align-items:flex-start;margin-bottom:12px}
+.top .f{display:flex;flex-direction:column;align-items:center}
+.top .f input{width:56px;text-align:center}
+.top .sep{padding-top:6px}
+.top .place{margin-left:auto;width:45%}
+.cap{font-size:9.5px;color:#555;font-style:italic;display:block;margin-top:1px}
+input[type=text],input:not([type]),textarea{font:inherit;width:100%;border:1px solid #b7c3cf;border-radius:3px;padding:4px 6px;background:#fff;color:#111}
+textarea{resize:vertical;min-height:34px}
+.box{border:1px solid #c8d3de;border-radius:6px;margin-bottom:10px;overflow:hidden}
+.box>.hd{background:#dfe9f3;color:#1c3d63;font-weight:700;padding:6px 10px}
+.box>.bd{padding:8px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.party .t{font-weight:700}
+.party label{display:block;margin-top:5px}
+.row{display:grid;grid-template-columns:44% 1fr;gap:8px;align-items:center;margin:4px 0}
+.row .km{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center}
+.ck{display:inline-flex;align-items:center;gap:4px;margin-right:14px;white-space:nowrap;cursor:pointer}
+.ck input{width:16px;height:16px;margin:0}
+.def{display:grid;grid-template-columns:44% 1fr;gap:8px}
+.def .l{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin:3px 0;min-height:30px}
+.def .r input{margin:3px 0;height:30px}
+.note{font-size:9px;color:#555;margin:6px 0 0}
+.price{display:flex;gap:8px;align-items:center}
+.price input{width:130px}
+.words{margin:4px 0 0 140px}
+ul.ob{margin:4px 0;padding-left:18px;font-size:11.5px}
+ul.ob li{margin:4px 0}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sig .ln{margin-top:34px}
+.inv{font-size:13px}.inv p.ic{text-align:center;margin:2px 0}
+.il{border:0!important;border-bottom:1px dashed #b7c3cf!important;border-radius:0!important;padding:1px 2px!important;width:auto;display:inline-block;max-width:100%}
+.ip div{margin:2px 0}
+#inv .il{width:auto!important}
+table.it{width:100%;border-collapse:collapse;margin:12px 0}
+.it th,.it td{border:1px solid #333;padding:5px 6px;vertical-align:top}
+.it th{background:#eef2f6;font-size:12px}.it .nums td{text-align:center;font-size:11px;color:#555}
+.it td.n{text-align:right;white-space:nowrap}
+.sl{border-bottom:1px solid #333;height:28px;margin-bottom:2px}
+body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
+@media screen and (max-width:760px){.sheet{padding:14px}.two,.def,.sig{grid-template-columns:1fr}.row{grid-template-columns:1fr}.top{flex-wrap:wrap}.top .place{width:100%}.words{margin-left:0}}
+@media print{
+ @page{size:A4;margin:10mm}
+ body{background:#fff;font-size:11px}
+ .bar{display:none}
+ .il{border:0!important}
+ .il::placeholder{color:transparent}
+ .novat{display:none}
+ .inv{font-size:11.5px}
+ .sheet{width:auto;margin:0;padding:0;box-shadow:none}
+ input,textarea{border-color:#c5ced8!important}
+ textarea{resize:none;overflow:hidden}
+ body{font-size:10px}
+ input[type=text],input:not([type]),textarea{padding:2px 5px}
+ .box{margin-bottom:6px}.box>.bd{padding:5px 10px}.box>.hd{padding:4px 10px}
+ .row{margin:2px 0}.def .l{min-height:24px;margin:1px 0}.def .r input{height:24px;margin:1px 0}
+ .party label{margin-top:3px}.top{margin-bottom:6px}h1{margin-bottom:8px}
+ ul.ob{font-size:10px}.sig .ln{margin-top:22px}
+ .box,.row,.def,.sig{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+ <b>Sutarties generatorius</b>
+ <select id="car" aria-label="Pasirinkite automobilį"><option value="">— Pasirinkite automobilį (užpildys duomenis) —</option></select>
+ <button type="button" id="print">Sutartis PDF</button>
+ <button type="button" id="printInv">PVM sąskaita PDF</button>
+ <button type="button" class="g" id="clear">Išvalyti pirkėją</button>
+ <small>Duomenys niekur nesiunčiami ir nesaugomi – lieka tik šioje naršyklės kortelėje. Spausdinimo lange pasirinkite „Išsaugoti kaip PDF“. SDK kodą ir VIN automatiškai įrašo žymė <a id="bm" href="#" style="color:#c9b6a3;font-weight:700">RastAuto sutartis</a> (nutempkite ją į žymių juostą ir spauskite autoplius.lt skelbime).</small>
+</div>
+
+<form class="sheet" id="f" autocomplete="off" onsubmit="return false">
+ <h1>TRANSPORTO PRIEMONĖS PIRKIMO-PARDAVIMO SUTARTIS</h1>
+ <div class="top">
+  <div class="f"><input id="yy"><span class="cap">data</span></div><span class="sep">-</span>
+  <div class="f"><input id="mm"></div><span class="sep">-</span>
+  <div class="f"><input id="dd"></div>
+  <div class="f" style="margin-left:14px"><input id="hh"><span class="cap">laikas</span></div><span class="sep">:</span>
+  <div class="f"><input id="mi"></div>
+  <div class="place"><input id="place" value="Vilnius, Lietuva"><span class="cap">(sutarties sudarymo vietovė)</span></div>
+ </div>
+
+ <div class="box"><div class="bd two">
+  <div class="party">
+   <div class="t">Pardavėjas</div><span class="cap">(transporto priemonės savininkas)</span>
+   <label><input id="s_code" value="302822353"><span class="cap">(asmens kodas / įmonės kodas / gimimo data)</span></label>
+   <label><input id="s_name" value="UAB INVEST IN"><span class="cap">(vardas, pavardė arba juridinio asmens pavadinimas)</span></label>
+   <label><input id="s_tel" value="+37060141112"><span class="cap">(telefono numeris)</span></label>
+   <label><input id="s_mail" value="gintas.kareiva@gmail.com"><span class="cap">(elektroninio pašto adresas)</span></label>
+   <label><input id="s_addr" value="Vėtrungių g. 41-23, Vilnius"><span class="cap">(pardavėjo adresas)</span></label>
+  </div>
+  <div class="party buyer">
+   <div class="t">Pirkėjas</div><span class="cap">(transporto priemonės įgijėjas)</span>
+   <label><input id="b_code"><span class="cap">(asmens kodas / įmonės kodas / gimimo data)</span></label>
+   <label><input id="b_name"><span class="cap">(vardas, pavardė arba juridinio asmens pavadinimas)</span></label>
+   <label><input id="b_tel"><span class="cap">(telefono numeris)</span></label>
+   <label><input id="b_mail"><span class="cap">(elektroninio pašto adresas)</span></label>
+   <label><input id="b_addr"><span class="cap">(pirkėjo adresas)</span></label>
+  </div>
+ </div></div>
+
+ <div class="box"><div class="hd">Pardavėjas parduoda, o pirkėjas perka pardavėjui nuosavybės teise priklausančią transporto priemonę:</div><div class="bd">
+  <div class="row"><span>Savininko deklaravimo kodas (SDK):</span><input id="sdk"></div>
+  <div class="row"><span>Gamybinė markė (D.1) ir komercinis pavadinimas (D.3)*:</span><input id="make"></div>
+  <div class="row"><span>Valstybinis registracijos numeris (A):</span><div class="km"><input id="plate"><span>Rida*:</span><input id="km"><span>km</span></div></div>
+  <div class="row"><span>Atpažinties (identifikavimo) numeris (VIN) (E)*:</span><input id="vin"></div>
+  <div class="row"><span>Registracijos liudijimo serija ir numeris*:</span><input id="reg"></div>
+  <div class="row"><span>Transporto priemonės privalomoji techninė apžiūra*:</span><span><label class="ck"><input type="checkbox" data-g="ta" checked> Galioja</label><label class="ck"><input type="checkbox" data-g="ta"> Negalioja</label></span></div>
+  <div class="row"><span>Transporto priemonė eismo ar kitų įvykių metu per laikotarpį, kurį pardavėjas buvo parduodamos transporto priemonės savininkas:</span><span><label class="ck"><input type="checkbox" data-g="ap"> Buvo apgadinta</label><label class="ck"><input type="checkbox" data-g="ap" checked> Nebuvo apgadinta</label></span></div>
+  <div class="row"><span>Eismo ar kiti įvykiai, kuriuose transporto priemonė buvo apgadinta pardavėjui yra:</span><span><label class="ck"><input type="checkbox" data-g="zi"> Žinomi</label><label class="ck"><input type="checkbox" data-g="zi" checked> Nežinomi</label></span></div>
+  <div class="def" style="margin-top:8px">
+   <div><b>Transporto priemonės trūkumai:</b>
+    <div class="l"><span>Stabdžių sistemos:</span><span><label class="ck"><input type="checkbox" data-g="d1"> Yra</label><label class="ck"><input type="checkbox" data-g="d1" checked> Nėra</label></span></div>
+    <div class="l"><span>Vairuotojo ir keleivių saugos sistemos:</span><span><label class="ck"><input type="checkbox" data-g="d2"> Yra</label><label class="ck"><input type="checkbox" data-g="d2" checked> Nėra</label></span></div>
+    <div class="l"><span>Vairo mechanizmo ir pakabos elementų:</span><span><label class="ck"><input type="checkbox" data-g="d3"> Yra</label><label class="ck"><input type="checkbox" data-g="d3" checked> Nėra</label></span></div>
+    <div class="l"><span>Dujų išmetimo sistemos:</span><span><label class="ck"><input type="checkbox" data-g="d4"> Yra</label><label class="ck"><input type="checkbox" data-g="d4" checked> Nėra</label></span></div>
+    <div class="l"><span>Apšvietimo ir šviesos signalizavimo įtaisų:</span><span><label class="ck"><input type="checkbox" data-g="d5"> Yra</label><label class="ck"><input type="checkbox" data-g="d5" checked> Nėra</label></span></div>
+    <div class="l"><span>Kiti trūkumai:</span><span><label class="ck"><input type="checkbox" data-g="d6"> Yra</label><label class="ck"><input type="checkbox" data-g="d6" checked> Nėra</label></span></div>
+   </div>
+   <div class="r"><b>Trūkumų detalizacija:</b><input aria-label="Stabdžių trūkumai"><input aria-label="Saugos sistemų trūkumai"><input aria-label="Vairo ir pakabos trūkumai"><input aria-label="Išmetimo sistemos trūkumai"><input aria-label="Apšvietimo trūkumai"><textarea id="other" rows="2" aria-label="Kiti trūkumai"></textarea></div>
+  </div>
+  <p class="note">* – privalomi duomenys, vadovaujantis Lietuvos Respublikos civilinio kodekso 6.431¹ straipsniu ir Valstybinės kelių transporto inspekcijos prie Susisiekimo ministerijos viršininko 2015 m. spalio 26 d. įsakymu Nr. 2B-231.</p>
+ </div></div>
+
+ <div class="box"><div class="hd">Transporto priemonės kaina ir atsiskaitymo būdas</div><div class="bd">
+  <div class="price"><b>Transporto priemonės kaina:</b><input id="price" inputmode="numeric"><span>EUR</span></div>
+  <div class="words"><input id="words"><span class="cap">(kaina žodžiais)</span></div>
+  <p style="margin:10px 0 4px"><b>Atsiskaitymo būdas:</b></p>
+  <label class="ck"><input type="checkbox" data-g="pay"> Grynaisiais pinigais</label><label class="ck"><input type="checkbox" data-g="pay" checked> Bankiniu pavedimu</label>
+  <p style="margin:10px 0 4px"><b>Atsiskaitymo momentas:</b></p>
+  <label class="ck"><input type="checkbox" data-g="when" checked> sutarties sudarymo metu</label><label class="ck"><input type="checkbox" data-g="when"> kitu metu (nurodyti)</label>
+  <p style="margin:10px 0 4px"><b>Privalomojo civilinės atsakomybės draudimo dokumentų perdavimas Pirkėjui (transporto priemonės įgijėjui)*:</b></p>
+  <label class="ck"><input type="checkbox"> draudėjas** perduoda</label>
+  <p class="note">*Lietuvos Respublikos transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymo 8 str. 1 d.<br>**Lietuvos Respublikos transporto priemonių valdytojų civilinės atsakomybės privalomojo draudimo įstatymo 2 str. 20 d.</p>
+  <p style="margin:10px 0 4px"><b>Papildoma informacija apie atsiskaitymo būdą ir (ar) kitas sąlygas:</b></p>
+  <textarea id="extra" rows="2"></textarea>
+ </div></div>
+
+ <div class="box pb"><div class="hd">Pirkėjo ir Pardavėjo įsipareigojimai pasirašant šią Transporto priemonės pirkimo-pardavimo sutartį</div><div class="bd">
+  <ul class="ob">
+   <li><b>Pardavėjas</b> patvirtina, kad parduodama transporto priemonė priklauso jam nuosavybės teise, į parduodamą transporto priemonę tretieji asmenys jokių teisių ar pretenzijų neturi, transporto priemonė neareštuota, ji nėra teisinio ginčo objektas, teisė disponuoti ja neatimta ir neapribota. Perduodamos transporto priemonės identifikavimo numeris ir kiti duomenys atitinka jos registracijos dokumente nurodytus duomenis.</li>
+   <li><b>Pirkėjas</b> ir <b>Pardavėjas</b>, vadovaudamiesi Lietuvos Respublikos saugaus eismo automobilių keliais įstatymo 20 straipsnio 1 dalimi, privalo REGITRAI deklaruoti duomenis apie įgytą arba perleistą nuosavybės teisę į transporto priemonę, t. y. <b>Pirkėjas</b> – per 5 darbo dienas nuo nuosavybės teisės įgijimo dienos, o <b>Pardavėjas</b> – per 5 darbo dienas nuo Pirkėjo duomenų apie įgytą nuosavybės teisę deklaravimo dienos.</li>
+   <li><b>Pardavėjas</b> ir <b>Pirkėjas</b> patvirtina, kad jiems yra žinoma, jog Lietuvos Respublikos kelių transporto priemonių registre registruojamos tik tos transporto priemonės, kurių savininkas Lietuvos Respublikos saugaus eismo automobilių keliais įstatymo 20 straipsnyje nustatyta tvarka REGITRAI yra deklaravęs duomenis apie nuosavybės teisę.</li>
+   <li><b>Pirkėjas</b> patvirtina, kad prieš sudarydamas šią sutartį jis įvertino transporto priemonės ridą (odometro duomenis), taip pat transporto priemonės ir jos atskirų dalių būklę ir dėl jos jokių pretenzijų <b>Pardavėjui</b> neturi.</li>
+  </ul>
+ </div></div>
+
+ <div class="box"><div class="bd sig">
+  <div><b>Pardavėjas</b><span class="cap">(transporto priemonės savininkas arba jo įgaliotas asmuo)</span><div class="ln"><input id="s_sign" value="Direktorius Gintas Kareiva"><span class="cap">(vardas, pavardė, parašas arba juridinio asmens atstovo vardas, pavardė, parašas)</span></div></div>
+  <div><b>Pirkėjas</b><span class="cap">(transporto priemonės pirkėjas arba jo įgaliotas asmuo)</span><div class="ln"><input id="b_sign"><span class="cap">(vardas, pavardė, parašas arba juridinio asmens atstovo vardas, pavardė, parašas)</span></div></div>
+ </div></div>
+</form>
+
+<section class="sheet inv" id="inv" aria-label="PVM sąskaita faktūra">
+ <h1 style="font-size:18px;margin-bottom:6px">PVM SĄSKAITA FAKTŪRA</h1>
+ <p class="ic">Serija <input id="i_ser" value="INV" style="width:56px;display:inline-block;text-align:center"> Nr. <input id="i_no" style="width:70px;display:inline-block;text-align:center"></p>
+ <p class="ic" id="i_date"></p>
+ <div class="two" style="margin-top:14px">
+  <div class="ip"><b>Pardavėjas:</b>
+   <div><b id="i_sname">UAB INVEST IN</b></div>
+   <div>Įmonės kodas: <span id="i_scode">302822353</span></div>
+   <div>PVM mokėtojo kodas: <input id="i_svat" value="LT100007106713" class="il"></div>
+   <div>Adresas: <span id="i_saddr">Vėtrungių g. 41-23, Vilnius</span></div>
+   <div style="margin-top:8px"><input id="i_bank" value="AB &quot;Swedbank&quot;" class="il"></div>
+   <div>A/s: <input id="i_acc1" value="LT357300010132435854" class="il"></div>
+   <div>A/s: <input id="i_acc2" value="LT227300010195072092" class="il"></div>
+   <div style="margin-top:8px">Tel.: <span id="i_stel">+37060141112</span></div>
+   <div>El. paštas: <input id="i_smail" value="uabinvest.in@gmail.com" class="il"></div>
+  </div>
+  <div class="ip"><b>Pirkėjas:</b>
+   <div><b id="i_bname"></b></div>
+   <div id="i_bcode"></div>
+   <div>PVM mokėtojo kodas: <input id="i_bvat" class="il" placeholder="jei pirkėjas – PVM mokėtojas"></div>
+   <div id="i_baddr"></div>
+  </div>
+ </div>
+ <p class="note" style="margin-top:10px">Įmonė įregistruota VĮ Registrų centro Vilniaus filiale, rejestro Nr. 1099-0011-4018:0021</p>
+ <table class="it">
+  <thead><tr><th style="width:8%">Eil. Nr.</th><th>Pavadinimas</th><th style="width:11%">Kiekis, vnt.</th><th style="width:14%">Kaina, EUR</th><th style="width:14%">Suma, EUR</th></tr>
+  <tr class="nums"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></thead>
+  <tbody><tr><td>1.</td><td id="i_item"></td><td>1</td><td id="i_p1" class="n"></td><td id="i_p2" class="n"></td></tr></tbody>
+  <tfoot><tr><td colspan="4" style="text-align:right"><b>Viso, EUR</b></td><td id="i_tot" class="n"><b></b></td></tr></tfoot>
+ </table>
+ <p>Suma žodžiais: <span id="i_words"></span></p>
+ <p>Papildoma informacija: <input id="i_note" value="Maržos apmokestinimo schema. Naudotos prekės." class="il" style="width:75%"></p>
+ <div class="two" style="margin-top:36px">
+  <div>Sąskaitą išrašė <span id="i_issuer">UAB INVEST IN direktorius Gintas Kareiva</span><div class="sl"></div><span class="cap">(Pareigos, vardas, pavardė, parašas)</span></div>
+  <div>Sąskaitą priėmė <b id="i_recv"></b><div class="sl"></div><span class="cap">(Pareigos, vardas, pavardė, parašas)</span></div>
+ </div>
+</section>
+
+<script src="cars.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const p2=n=>String(n).padStart(2,'0');
+const now=new Date();$('yy').value=now.getFullYear();$('mm').value=p2(now.getMonth()+1);$('dd').value=p2(now.getDate());$('hh').value=p2(now.getHours());$('mi').value=p2(now.getMinutes());
+
+/* checkbox pairs behave like one choice (click again to clear) */
+document.addEventListener('change',e=>{const c=e.target;if(c.type==='checkbox'&&c.dataset.g&&c.checked)document.querySelectorAll(`input[data-g="${c.dataset.g}"]`).forEach(o=>{if(o!==c)o.checked=false;});});
+
+/* number to Lithuanian words */
+const U=['','vienas','du','trys','keturi','penki','šeši','septyni','aštuoni','devyni'],T=['dešimt','vienuolika','dvylika','trylika','keturiolika','penkiolika','šešiolika','septyniolika','aštuoniolika','devyniolika'],D=['','','dvidešimt','trisdešimt','keturiasdešimt','penkiasdešimt','šešiasdešimt','septyniasdešimt','aštuoniasdešimt','devyniasdešimt'];
+const tri=n=>{const h=Math.floor(n/100),r=n%100,o=[];if(h)o.push(h===1?'šimtas':U[h]+' šimtai');if(r>=10&&r<20)o.push(T[r-10]);else{if(r>=20)o.push(D[Math.floor(r/10)]);if(r%10)o.push(U[r%10]);}return o.join(' ');};
+const form=(n,a,b,c)=>{const r=n%100,l=n%10;return (r>=10&&r<20)||l===0?c:l===1?a:b;};
+function words(n){if(!n)return 'nulis';const o=[];const m=Math.floor(n/1e6),k=Math.floor(n%1e6/1000),r=n%1000;
+ if(m)o.push(tri(m)+' '+form(m,'milijonas','milijonai','milijonų'));if(k)o.push(tri(k)+' '+form(k,'tūkstantis','tūkstančiai','tūkstančių'));if(r)o.push(tri(r));return o.join(' ');}
+$('price').addEventListener('input',()=>{const n=parseInt($('price').value.replace(/\D/g,''))||0;$('words').value=n?words(n)+' EUR':'';});
+
+/* car picker */
+const cars=(window.CARS||[]).filter(c=>!c.sold);
+cars.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.name+' '+(c.params['Pirma registracija']||'').slice(0,4)+' · '+(c.params['Rida']||'');$('car').appendChild(o);});
+$('car').addEventListener('change',()=>{const c=cars[$('car').value];if(!c)return;
+ $('make').value=c.name;$('km').value=(c.params['Rida']||'').replace(/\D/g,'');
+ if(c.price>1){$('price').value=c.price;$('price').dispatchEvent(new Event('input'));}
+ ['sdk','plate','reg'].forEach(id=>$(id).value='');$('vin').value=c.vin||'';$('plate').focus();});
+
+$('clear').addEventListener('click',()=>{['b_code','b_name','b_tel','b_mail','b_addr','b_sign'].forEach(id=>$(id).value='');});
+$('b_name').addEventListener('input',()=>{$('b_sign').value=$('b_name').value;});
+
+/* auto-grow textareas so print shows all text */
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px';};
+document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>grow(t)));
+
+
+try{localStorage.setItem('ra-admin','1');}catch(e){}
+const MON=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const fmtN=n=>n.toLocaleString('lt-LT',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\u00a0/g,' ');
+let last=834;try{last=+localStorage.getItem('ra-inv-last')||834;}catch(e){}
+$('i_no').value=last+1;
+function syncInv(){
+ const v=id=>$(id).value.trim();
+ $('i_date').textContent=`${v('yy')} m. ${MON[(+v('mm')||1)-1]||''} mėn. ${+v('dd')||''} d.`;
+ $('i_bname').textContent=v('b_name');$('i_recv').textContent=v('b_name');
+ const code=v('b_code');$('i_bcode').textContent=code?((/^\d{9}$/.test(code)?'Įmonės kodas: ':'Asmens kodas: ')+code):'';
+ $('i_baddr').textContent=v('b_addr')?'Adresas: '+v('b_addr'):'';
+ $('i_sname').textContent=v('s_name');$('i_scode').textContent=v('s_code');$('i_saddr').textContent=v('s_addr');$('i_stel').textContent=v('s_tel');
+ $('i_issuer').textContent=v('s_name')+' '+(v('s_sign')||'').replace(/^Direktorius/,'direktorius');
+ const pr=parseInt(v('price').replace(/\D/g,''))||0;
+ $('i_item').textContent=`Naudotas automobilis ${v('make')}${v('vin')?', identifikavimo numeris: '+v('vin'):''}${v('km')?', rida: '+v('km')+' km':''}.`;
+ $('i_p1').textContent=pr?fmtN(pr):'';$('i_p2').textContent=pr?fmtN(pr):'';$('i_tot').firstElementChild.textContent=pr?fmtN(pr):'';
+ $('i_words').textContent=pr?words(pr)+' EUR, 00 ct.':'';
+ document.querySelectorAll('#inv .il').forEach(x=>{x.size=Math.max((x.value||x.placeholder||'').length+1,4);});
+ $('i_bvat').parentElement.classList.toggle('novat',!$('i_bvat').value.trim());
+}
+document.getElementById('f').addEventListener('input',syncInv);document.getElementById('inv').addEventListener('input',syncInv);document.getElementById('f').addEventListener('change',syncInv);
+$('car').addEventListener('change',syncInv);
+$('printInv').addEventListener('click',()=>{
+ syncInv();document.body.className='p-inv';const old=document.title;document.title='PVM saskaita '+$('i_ser').value+' '+$('i_no').value;
+ try{window.print();}catch(e){}
+ try{const n=+$('i_no').value;if(n>last){localStorage.setItem('ra-inv-last',n);last=n;}}catch(e){}
+ setTimeout(()=>{document.title=old;document.body.className='';},1500);
+});
+/* prefill from URL: #<id> (from rastauto.lt) or #d=<data> (from the autoplius bookmark) */
+function fromHash(){
+ const hs=decodeURIComponent(location.hash.slice(1));if(!hs)return;
+ let d={};if(hs.startsWith('d=')){try{d=JSON.parse(hs.slice(2));}catch(e){}}else d={id:hs};
+ const i=cars.findIndex(c=>c.id===String(d.id));
+ if(i>=0){$('car').value=i;$('car').dispatchEvent(new Event('change'));}
+ if(d.vin)$('vin').value=d.vin;if(d.sdk)$('sdk').value=d.sdk;if(d.km)$('km').value=d.km;if(d.make&&!$('make').value)$('make').value=d.make;
+ history.replaceState(null,'',location.pathname);syncInv();
+}
+const BM="javascript:(async()=>{const m=location.href.match(/(\\d{7,9})(?:\\.html)?(?:[?#].*)?$/);if(!m||!/autoplius\\.lt/.test(location.host)){alert('Atidarykite automobilio skelbimą autoplius.lt');return}const id=m[1];const h=await fetch('/wizard/2/'+id).then(r=>r.text());const g=k=>(h.match(new RegExp('\"'+k+'\":\"([^\"]*)\"'))||[])[1]||'';const km=(h.match(/\"kilometrage\":(\\d+)/)||[])[1]||'';window.open('https://rastauto.lt/sutartis.html#d='+encodeURIComponent(JSON.stringify({id,vin:g('vin'),sdk:g('sdk_code'),km})))})()";
+$('bm').href=BM;$('bm').addEventListener('click',e=>{e.preventDefault();});
+$('print').addEventListener('click',()=>{document.body.className='p-con';setTimeout(()=>{document.body.className='';},1500);});
+$('print').addEventListener('click',()=>{
+ document.querySelectorAll('textarea').forEach(grow);
+ const old=document.title,nm=($('make').value||'TP')+' '+($('b_name').value||'');document.title='Sutartis '+nm.trim()+' '+$('yy').value+'-'+$('mm').value+'-'+$('dd').value;
+ try{window.print();}catch(e){}
+ setTimeout(()=>{document.title=old;},1500);
+});
+fromHash();syncInv();
+}
+</script>
+</body>
+</html>
