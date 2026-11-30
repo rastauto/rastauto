@@ -59,8 +59,8 @@ nav a:hover{background:var(--soft)}
 .hero.bg .lead{position:absolute;inset:0;border-radius:0;aspect-ratio:auto;z-index:0}
 .hero.bg .lead img{object-position:70% 55%}
 .hero.bg .lead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,10,.94) 0%,rgba(7,8,10,.82) 38%,rgba(7,8,10,.45) 70%,rgba(7,8,10,.25) 100%),linear-gradient(0deg,rgba(7,8,10,.55),transparent 35%)}
-.hero.bg .wrap{position:relative;z-index:1;grid-template-columns:minmax(0,1fr);min-height:clamp(440px,62vh,640px);align-content:center}
-.hero.bg .wrap>div:first-child{max-width:620px}
+.hero.bg .wrap{position:static;grid-template-columns:minmax(0,1fr);min-height:clamp(440px,62vh,640px);align-content:center}
+.hero.bg .wrap>div:first-child{max-width:620px;position:relative;z-index:1}
 @media screen and (max-width:760px){.hero.bg .lead::after{background:linear-gradient(0deg,rgba(7,8,10,.92) 0%,rgba(7,8,10,.78) 55%,rgba(7,8,10,.55) 100%)}.hero.bg .lead img{object-position:62% 50%}}
 .lead .tag{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .sticker{background:#fff;color:#15171a;border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
