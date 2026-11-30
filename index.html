@@ -84,6 +84,8 @@ nav a:hover{background:var(--soft)}
 .ph .sold{position:absolute;left:0;top:18px;background:#d7261e;color:#fff;font-weight:800;font-size:15px;padding:6px 14px;border-radius:0 6px 6px 0;letter-spacing:.02em}
 .card.is-sold .ph img{filter:grayscale(.7);opacity:.75}
 .card.is-sold .cprice b{text-decoration:line-through;color:var(--mute)}
+.ph .sold.res{background:#e0a800;color:#111316}
+.rsv{background:#e0a800;color:#111316;font-weight:800;text-align:center;padding:8px;letter-spacing:.04em}
 .ph .n{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:3px 8px;border-radius:6px}
 .cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .cbody h3{margin:0;font-size:19px;line-height:1.2;font-weight:700}
@@ -420,7 +422,7 @@ const F=['f-make','f-body','f-fuel','f-gear','f-year','f-price','f-sort'];
 try{const sv=JSON.parse(localStorage.getItem('ra-f')||'{}');F.forEach(id=>{if(sv[id]!=null)$(id).value=sv[id];});}catch(e){}
 
 const card=c=>`<a class="card${c.sold?' is-sold':''}" href="#auto-${esc(c.id)}">
- <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span>${c.sold?'<span class="sold">Parduota</span>':''}</div>
+ <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span>${c.sold?'<span class="sold">Parduota</span>':c.reserved?'<span class="sold res">Rezervuota</span>':''}</div>
  <div class="cbody"><h3>${esc(c.name)} <span>${esc(c.year)}</span></h3>
  <div class="strip"><span>${esc(fmt(c.km))} km</span><span>${esc(c.fuel)}</span><span>${esc(c.gear)}</span>${c.liters?`<span>${esc(c.liters)}${c.hp?', '+esc(c.hp)+' AG':''}</span>`:''}</div>
  <div class="cprice">${c.price>1?`<b>${fmt(c.price)} €</b>`:'<b></b>'}<small>${esc(c.body)}</small></div></div></a>`;
@@ -459,7 +461,7 @@ function detail(c){
  </div>
  <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
   ${c.sold?'<div class="pr">PARDUOTA</div>':c.price>1?'<div class="pr">'+fmt(c.price)+' €</div>':''}
-  <div class="kv">${kv}</div>
+  ${c.reserved?'<div class="rsv">REZERVUOTA</div>':''}<div class="kv">${kv}</div>
   <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>
   <small style="color:var(--mute)">Apžiūra aikštelėje: Sudervės g. 2G, Vilnius. Lizingas per bet kurį Lietuvos banką.</small></div>
  </aside></div>`;
