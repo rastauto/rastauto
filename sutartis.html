@@ -59,6 +59,7 @@ table.it{width:100%;border-collapse:collapse;margin:12px 0}
 .it th,.it td{border:1px solid #333;padding:5px 6px;vertical-align:top}
 .it th{background:#eef2f6;font-size:12px}.it .nums td{text-align:center;font-size:11px;color:#555}
 .it td.n{text-align:right;white-space:nowrap}
+.vatbox{background:#fff6e0;border:1px solid #e0c27a;border-radius:6px;padding:8px 10px;margin-bottom:12px}.vatbox .ck{margin-top:4px}
 .sl{border-bottom:1px solid #333;height:28px;margin-bottom:2px}
 body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
 @media screen and (max-width:760px){.sheet{padding:14px}.two,.def,.sig{grid-template-columns:1fr}.row{grid-template-columns:1fr}.top{flex-wrap:wrap}.top .place{width:100%}.words{margin-left:0}}
@@ -69,6 +70,7 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
  .il{border:0!important}
  .il::placeholder{color:transparent}
  .novat{display:none}
+ .noprint{display:none!important}
  .inv{font-size:11.5px}
  .sheet{width:auto;margin:0;padding:0;box-shadow:none}
  input,textarea{border-color:#c5ced8!important}
@@ -176,6 +178,13 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
 </form>
 
 <section class="sheet inv" id="inv" aria-label="PVM sąskaita faktūra">
+ <div class="noprint vatbox">
+  <b>Sąskaitos tipas:</b>
+  <label class="ck"><input type="radio" name="vm" value="margin" checked> Be PVM (maržos schema)</label>
+  <label class="ck"><input type="radio" name="vm" value="vat"> Su PVM 21 %</label>
+  <span id="vatopt" hidden><label class="ck"><input type="radio" name="vi" value="incl" checked> sutarties kaina jau su PVM</label><label class="ck"><input type="radio" name="vi" value="excl"> PVM pridedamas prie kainos</label></span>
+  <div id="vatwarn" hidden style="margin-top:6px;color:#8a5a00">Dėmesio: sąskaitos suma su PVM bus <b id="vatsum"></b> €. Ar sutartyje nurodyta tokia pat kaina?</div>
+ </div>
  <h1 style="font-size:18px;margin-bottom:6px">PVM SĄSKAITA FAKTŪRA</h1>
  <p class="ic">Serija <input id="i_ser" value="INV" style="width:56px;display:inline-block;text-align:center"> Nr. <input id="i_no" style="width:70px;display:inline-block;text-align:center"></p>
  <p class="ic" id="i_date"></p>
@@ -200,10 +209,10 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
  </div>
  <p class="note" style="margin-top:10px">Įmonė įregistruota VĮ Registrų centro Vilniaus filiale, rejestro Nr. 1099-0011-4018:0021</p>
  <table class="it">
-  <thead><tr><th style="width:8%">Eil. Nr.</th><th>Pavadinimas</th><th style="width:11%">Kiekis, vnt.</th><th style="width:14%">Kaina, EUR</th><th style="width:14%">Suma, EUR</th></tr>
-  <tr class="nums"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></thead>
-  <tbody><tr><td>1.</td><td id="i_item"></td><td>1</td><td id="i_p1" class="n"></td><td id="i_p2" class="n"></td></tr></tbody>
-  <tfoot><tr><td colspan="4" style="text-align:right"><b>Viso, EUR</b></td><td id="i_tot" class="n"><b></b></td></tr></tfoot>
+  <thead id="i_head"></thead>
+  <tbody><tr id="i_row"></tr></tbody>
+  <tfoot hidden><tr><td id="i_item"></td></tr></tfoot>
+  <tfoot id="i_foot"></tfoot>
  </table>
  <p>Suma žodžiais: <span id="i_words"></span></p>
  <p>Papildoma informacija: <input id="i_note" value="Maržos apmokestinimo schema. Naudotos prekės." class="il" style="width:75%"></p>
@@ -248,6 +257,7 @@ document.querySelectorAll('textarea').forEach(t=>t.addEventListener('input',()=>
 
 
 try{localStorage.setItem('ra-admin','1');}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MON=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
 const fmtN=n=>n.toLocaleString('lt-LT',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\u00a0/g,' ');
 let last=834;try{last=+localStorage.getItem('ra-inv-last')||834;}catch(e){}
@@ -261,13 +271,29 @@ function syncInv(){
  $('i_sname').textContent=v('s_name');$('i_scode').textContent=v('s_code');$('i_saddr').textContent=v('s_addr');$('i_stel').textContent=v('s_tel');
  $('i_issuer').textContent=v('s_name')+' '+(v('s_sign')||'').replace(/^Direktorius/,'direktorius');
  const pr=parseInt(v('price').replace(/\D/g,''))||0;
- $('i_item').textContent=`Naudotas automobilis ${v('make')}${v('vin')?', identifikavimo numeris: '+v('vin'):''}${v('km')?', rida: '+v('km')+' km':''}.`;
- $('i_p1').textContent=pr?fmtN(pr):'';$('i_p2').textContent=pr?fmtN(pr):'';$('i_tot').firstElementChild.textContent=pr?fmtN(pr):'';
- $('i_words').textContent=pr?words(pr)+' EUR, 00 ct.':'';
+ $('i_item').hidden=true;$('i_item').textContent=`Naudotas automobilis ${v('make')}${v('vin')?', identifikavimo numeris: '+v('vin'):''}${v('km')?', rida: '+v('km')+' km':''}.`;
+ const vat=document.querySelector('input[name=vm]:checked').value==='vat';$('vatopt').hidden=!vat;
+ const incl=document.querySelector('input[name=vi]:checked').value==='incl';
+ let net=pr,tax=0,tot=pr;
+ if(vat){if(incl){tot=pr;net=Math.round(pr/1.21*100)/100;tax=Math.round((tot-net)*100)/100;}else{net=pr;tax=Math.round(pr*0.21*100)/100;tot=Math.round((net+tax)*100)/100;}}
+ const F=x=>pr?fmtN(x):'';
+ $('vatwarn').hidden=!(vat&&!incl&&pr);$('vatsum').textContent=fmtN(tot);const item=esc($('i_item').textContent);
+ if(vat){
+  $('i_head').innerHTML='<tr><th style="width:7%">Eil. Nr.</th><th>Pavadinimas</th><th style="width:9%">Kiekis, vnt.</th><th style="width:13%">Kaina be PVM, EUR</th><th style="width:13%">Suma be PVM, EUR</th><th style="width:10%">PVM tarifas</th></tr><tr class="nums"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>';
+  $('i_row').innerHTML=`<td>1.</td><td>${item}</td><td>1</td><td class="n">${F(net)}</td><td class="n">${F(net)}</td><td class="n">21 %</td>`;
+  $('i_foot').innerHTML=`<tr><td colspan="5" style="text-align:right">Suma be PVM, EUR</td><td class="n">${F(net)}</td></tr><tr><td colspan="5" style="text-align:right">PVM 21 %, EUR</td><td class="n">${F(tax)}</td></tr><tr><td colspan="5" style="text-align:right"><b>Viso su PVM, EUR</b></td><td class="n"><b>${F(tot)}</b></td></tr>`;
+ }else{
+  $('i_head').innerHTML='<tr><th style="width:8%">Eil. Nr.</th><th>Pavadinimas</th><th style="width:11%">Kiekis, vnt.</th><th style="width:14%">Kaina, EUR</th><th style="width:14%">Suma, EUR</th></tr><tr class="nums"><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>';
+  $('i_row').innerHTML=`<td>1.</td><td>${item}</td><td>1</td><td class="n">${F(tot)}</td><td class="n">${F(tot)}</td>`;
+  $('i_foot').innerHTML=`<tr><td colspan="4" style="text-align:right"><b>Viso, EUR</b></td><td class="n"><b>${F(tot)}</b></td></tr>`;
+ }
+ const eur=Math.floor(tot),ct=Math.round((tot-eur)*100);
+ $('i_words').textContent=pr?words(eur)+' EUR, '+String(ct).padStart(2,'0')+' ct.':'';
+ const nt=$('i_note');if(!nt.dataset.touched)nt.value=vat?'':'Maržos apmokestinimo schema. Naudotos prekės.';
  document.querySelectorAll('#inv .il').forEach(x=>{x.size=Math.max((x.value||x.placeholder||'').length+1,4);});
  $('i_bvat').parentElement.classList.toggle('novat',!$('i_bvat').value.trim());
 }
-document.getElementById('f').addEventListener('input',syncInv);document.getElementById('inv').addEventListener('input',syncInv);document.getElementById('f').addEventListener('change',syncInv);
+document.getElementById('f').addEventListener('input',syncInv);document.getElementById('inv').addEventListener('input',syncInv);document.getElementById('inv').addEventListener('change',syncInv);$('i_note').addEventListener('input',()=>{$('i_note').dataset.touched='1';});document.getElementById('f').addEventListener('change',syncInv);
 $('car').addEventListener('change',syncInv);
 $('printInv').addEventListener('click',()=>{
  syncInv();document.body.className='p-inv';const old=document.title;document.title='PVM saskaita '+$('i_ser').value+' '+$('i_no').value;
