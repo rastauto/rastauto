@@ -223,6 +223,8 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
 </section>
 
 <script src="cars.js"></script>
+<script src="kainos.js" onerror="window.KAINOS={}"></script>
+<script>(window.CARS||[]).forEach(function(c){var k=(window.KAINOS||{})[c.id];if(typeof k==="number"&&k>0)c.price=k;});</script>
 <script>
 {
 const $=id=>document.getElementById(id);
