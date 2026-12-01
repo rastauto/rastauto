@@ -9,9 +9,9 @@ window.KAINOS={
   "33228350": 8500,   // Kia Sportage 2016
   "33254586": 24900,   // Lexus RX 200t 2017
   "33176914": 7900,   // Mazda 3 2017
-  "33186816": 12900,   // Nissan Qashqai 2020
-  "33254606": 13900,   // Nissan X-Trail 2020
-  "33254622": 14990,   // Nissan X-Trail 2021
+  "33186816": 11900,   // Nissan Qashqai 2020
+  "33254606": 12900,   // Nissan X-Trail 2020
+  "33254622": 13990,   // Nissan X-Trail 2021
   "33227790": 8300,   // Opel Insignia 2019
   "33126110": 11900,   // Opel Mokka X 2018
   "33254630": 17900,   // Renault Arkana 2022
