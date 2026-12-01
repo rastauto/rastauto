@@ -200,6 +200,7 @@ nav a:hover{background:var(--soft)}
 .rv .st{color:#fbbc04;letter-spacing:2px}
 .rv p{margin:8px 0;color:inherit;line-height:1.55}
 .rv small{color:var(--mute)}
+.rv small a{color:inherit}
 .rvempty p{color:var(--mute);max-width:640px;margin:14px 0 0}
 .rvempty .greview{max-width:420px}
 @media(max-width:760px){.about .abgrid{grid-template-columns:minmax(0,1fr)}}
@@ -614,7 +615,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();const a=new FormData(
 
 
 /* reviews (only real ones, from atsiliepimai.js) */
-(function(){const R=window.ATSILIEPIMAI||[];const box=document.getElementById('rvlist');if(!box)return;box.innerHTML=R.map(r=>`<div class="rv"><div class="st">${'★'.repeat(Math.max(1,Math.min(5,r.ivertinimas||5)))}</div><p>${esc(r.tekstas||'')}</p><small>${esc(r.vardas||'')}${r.automobilis?' · '+esc(r.automobilis):''}${r.saltinis?' · '+esc(r.saltinis):''}</small></div>`).join('');})();
+(function(){const R=window.ATSILIEPIMAI||[];const box=document.getElementById('rvlist');if(!box)return;box.innerHTML=R.map(r=>`<div class="rv"><div class="st">${'★'.repeat(Math.max(1,Math.min(5,r.ivertinimas||5)))}</div><p>${esc(r.tekstas||'')}</p><small>${esc(r.vardas||'')}${r.automobilis?' · '+esc(r.automobilis):''}${r.saltinis?' · '+(r.nuoroda?'<a href="'+esc(r.nuoroda)+'" target="_blank" rel="noopener">'+esc(r.saltinis)+'</a>':esc(r.saltinis)):''}${r.data?' · '+esc(r.data):''}</small></div>`).join('');})();
 /* trade-in */
 avail.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c.name+' '+c.year+(c.price>1?' ('+fmt(c.price)+' €)':'');$('ti-car').appendChild(o);});
 const ti=$('tradein'),tiBtn=$('ti-open');
