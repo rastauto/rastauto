@@ -349,15 +349,15 @@ table.params{width:100%;border-collapse:collapse}
    <form class="tradein" id="tradein" hidden>
     <div class="tihead"><h3>Jūsų automobilio vertės įvertinimas</h3><p>Užpildykite duomenis – atsakysime su preliminaria verte ir keitimo pasiūlymu.</p></div>
     <div class="tigrid">
-     <label>Markė *<input name="Markė" required></label>
+     <label>Markė *<input name="Marke" required></label>
      <label>Modelis *<input name="Modelis" required></label>
      <label>Pagaminimo metai *<input name="Metai" type="number" inputmode="numeric" min="1950" max="2027" required></label>
-     <label>Rida, km *<input name="Rida (km)" type="number" inputmode="numeric" min="0" required></label>
+     <label>Rida, km *<input name="Rida km" type="number" inputmode="numeric" min="0" required></label>
      <label>Kuras<select name="Kuras"><option>Benzinas</option><option>Dyzelinas</option><option>Benzinas / elektra</option><option>Elektra</option><option>Benzinas / dujos</option><option>Kita</option></select></label>
-     <label>Pavarų dėžė<select name="Pavarų dėžė"><option>Automatinė</option><option>Mechaninė</option></select></label>
-     <label>Valst. numeris arba VIN<input name="Valst. nr. / VIN"></label>
+     <label>Pavarų dėžė<select name="Pavaru deze"><option>Automatinė</option><option>Mechaninė</option></select></label>
+     <label>Valst. numeris arba VIN<input name="Valst nr arba VIN"></label>
      <label>Domina automobilis<select name="Domina automobilis" id="ti-car"><option value="">Dar nežinau</option></select></label>
-     <label class="wide">Būklė, defektai, papildoma informacija<textarea name="Būklė ir komentarai" placeholder="Pvz.: vienas savininkas, serviso knygelė, žieminės padangos, nedidelis įbrėžimas…"></textarea></label>
+     <label class="wide">Būklė, defektai, papildoma informacija<textarea name="Bukle ir komentarai" placeholder="Pvz.: vienas savininkas, serviso knygelė, žieminės padangos, nedidelis įbrėžimas…"></textarea></label>
      <label>Vardas *<input name="vardas" required autocomplete="name"></label>
      <label>Telefonas *<input name="tel" type="tel" required autocomplete="tel"></label>
      <label>El. paštas<input name="email" type="email" autocomplete="email"></label>
@@ -575,7 +575,7 @@ const ti=$('tradein'),tiBtn=$('ti-open');
 $('ti-hero').addEventListener('click',()=>{ti.hidden=false;tiBtn.setAttribute('aria-expanded','true');ti.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>ti.querySelector('input').focus({preventScroll:true}),500);});
 tiBtn.addEventListener('click',()=>{ti.hidden=!ti.hidden;tiBtn.setAttribute('aria-expanded',!ti.hidden);if(!ti.hidden){ti.scrollIntoView({behavior:'smooth',block:'start'});ti.querySelector('input').focus({preventScroll:true});}});
 $('ti-close').addEventListener('click',()=>{ti.hidden=true;tiBtn.setAttribute('aria-expanded','false');});
-ti.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(ti);send(ti,'Keitimas / vertės įvertinimas: '+d.get('Markė')+' '+d.get('Modelis')+' '+d.get('Metai'));});
+ti.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(ti);send(ti,'Keitimas / vertės įvertinimas: '+d.get('Marke')+' '+d.get('Modelis')+' '+d.get('Metai'));});
 
 /* commercial offer → print-to-PDF */
 const dlg=$('dlg'),df=$('dlg-form');
