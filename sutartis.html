@@ -64,7 +64,7 @@ table.it{width:100%;border-collapse:collapse;margin:12px 0}
 body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
 @media screen and (max-width:760px){.sheet{padding:14px}.two,.def,.sig{grid-template-columns:1fr}.row{grid-template-columns:1fr}.top{flex-wrap:wrap}.top .place{width:100%}.words{margin-left:0}}
 @media print{
- @page{size:A4;margin:10mm}
+ @page{size:A4;margin:0}
  body{background:#fff;font-size:11px}
  .bar{display:none}
  .il{border:0!important}
@@ -72,7 +72,7 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
  .novat{display:none}
  .noprint{display:none!important}
  .inv{font-size:11.5px}
- .sheet{width:auto;margin:0;padding:0;box-shadow:none}
+ .sheet{width:auto;margin:0;padding:11mm 12mm;box-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
  input,textarea{border-color:#c5ced8!important}
  textarea{resize:none;overflow:hidden}
  body{font-size:10px}
