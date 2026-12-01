@@ -23,4 +23,5 @@ window.KAINOS={
   "33254660": 14800,   // Volkswagen T-Roc 2020
   "33227940": 28900,   // Volvo V90 Cross Country 2020
   "33048012": 7990,   // Toyota Yaris 2016
+  "30852468": 7990,   // BMW 318 1995 (autoplius paslėptas)
 };
