@@ -163,6 +163,11 @@ nav a:hover{background:var(--soft)}
  .of-note{white-space:pre-line}
  .of-f{margin-top:16px;border-top:1px solid #999;padding-top:8px;font-size:8.5pt;color:#444}
 }
+.hbtns{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn.ghost{background:transparent!important;color:#f5f1ec!important;border:1.5px solid var(--acc,#c9b7a2);cursor:pointer;font:inherit;font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick a{font-size:13px;text-decoration:none;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(7,8,10,.45);color:inherit}
+.quick a:hover{border-color:var(--amber)}
 .warr{display:flex;gap:20px;align-items:flex-start;margin-top:20px;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:24px}
 .warr svg{flex:0 0 44px;width:44px;height:44px;color:var(--amber)}
 .warr h3{margin:0 0 6px;font-size:20px}
@@ -288,7 +293,8 @@ table.params{width:100%;border-collapse:collapse}
    <h1>Raskite savo automobilį čia</h1>
    <p>Automobiliai su aiškia kilme ir priežiūros istorija. Dauguma jų – vieno šeimininko ir pirkti nauji Lietuvoje iš oficialių atstovų salonų. Lizingas per bet kurį Lietuvos banką.</p>
    <div class="facts" id="facts"></div>
-   <a class="btn" href="#automobiliai">Žiūrėti automobilius</a>
+   <div class="hbtns"><a class="btn" href="#automobiliai">Žiūrėti automobilius</a><button class="btn ghost" type="button" id="ti-hero">Įvertinti mano automobilį</button></div>
+   <div class="quick"><a href="#paslaugos">Lizingas</a><a href="#paslaugos">Keitimas</a><a href="#paslaugos">Draudimas</a><a href="#garantija">Garantija iki 300 000 km</a></div>
   </div>
   <div class="lead"><img src="hero-wide.jpg" alt="RastAuto – automobilis aikštelėje" fetchpriority="high" width="2000" height="817"></div>
  </div>
@@ -566,6 +572,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();const a=new FormData(
 /* trade-in */
 avail.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c.name+' '+c.year+(c.price>1?' ('+fmt(c.price)+' €)':'');$('ti-car').appendChild(o);});
 const ti=$('tradein'),tiBtn=$('ti-open');
+$('ti-hero').addEventListener('click',()=>{ti.hidden=false;tiBtn.setAttribute('aria-expanded','true');ti.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>ti.querySelector('input').focus({preventScroll:true}),500);});
 tiBtn.addEventListener('click',()=>{ti.hidden=!ti.hidden;tiBtn.setAttribute('aria-expanded',!ti.hidden);if(!ti.hidden){ti.scrollIntoView({behavior:'smooth',block:'start'});ti.querySelector('input').focus({preventScroll:true});}});
 $('ti-close').addEventListener('click',()=>{ti.hidden=true;tiBtn.setAttribute('aria-expanded','false');});
 ti.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(ti);send(ti,'Keitimas / vertės įvertinimas: '+d.get('Markė')+' '+d.get('Modelis')+' '+d.get('Metai'));});
