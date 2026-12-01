@@ -2,7 +2,7 @@
 // Keiskite tik skaičių po dvitaškio. 1 = kaina nerodoma ("Kaina sutartinė").
 // Pakeitę spauskite "Commit changes" – svetainėje atsinaujins per 1–2 min.
 window.KAINOS={
-  "33240466": 9900,   // BMW 320 2012
+  "33240466": 8990,   // BMW 320 2012
   "33228708": 9900,   // BMW X5 2013
   "33231014": 29900,   // Ford F-150 2018
   "33254554": 13500,   // Kia Picanto 2022
