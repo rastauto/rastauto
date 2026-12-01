@@ -92,7 +92,12 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
  <button type="button" id="print">Sutartis PDF</button>
  <button type="button" id="printInv">PVM sąskaita PDF</button>
  <button type="button" class="g" id="clear">Išvalyti pirkėją</button>
- <small>Duomenys niekur nesiunčiami ir nesaugomi – lieka tik šioje naršyklės kortelėje. Spausdinimo lange pasirinkite „Išsaugoti kaip PDF“. SDK kodą ir VIN automatiškai įrašo žymė <a id="bm" href="#" style="color:#c9b6a3;font-weight:700">RastAuto sutartis</a> (nutempkite ją į žymių juostą ir spauskite autoplius.lt skelbime).</small>
+ <select id="docs" aria-label="Išsaugoti dokumentai"><option value="">📂 Išsaugoti dokumentai…</option></select>
+ <button type="button" class="g" id="saveDoc">Išsaugoti</button>
+ <button type="button" class="g" id="newDoc">Naujas</button>
+ <button type="button" class="g" id="delDoc" hidden>Ištrinti iš sąrašo</button>
+ <span id="savedMsg" style="font-size:12px;opacity:.75"></span>
+ <small>Duomenys niekur nesiunčiami – išsaugomi tik šioje naršyklėje, šiame kompiuteryje. Spausdinimo lange pasirinkite „Išsaugoti kaip PDF“. SDK kodą ir VIN automatiškai įrašo žymė <a id="bm" href="#" style="color:#c9b6a3;font-weight:700">RastAuto sutartis</a> (nutempkite ją į žymių juostą ir spauskite autoplius.lt skelbime).</small>
 </div>
 
 <form class="sheet" id="f" autocomplete="off" onsubmit="return false">
@@ -321,7 +326,31 @@ $('print').addEventListener('click',()=>{
  try{window.print();}catch(e){}
  setTimeout(()=>{document.title=old;},1500);
 });
-fromHash();syncInv();
+
+/* ---- saving: autosave of the open document + list of saved documents (only in this browser) ---- */
+const DOCS='ra-docs',CUR='ra-doc-current';
+const fields=()=>[...document.querySelectorAll('#f input,#f textarea,#f select,#inv input,#inv textarea,#inv select')].filter(e=>e.id||e.type==='radio');
+function collect(){const st={};fields().forEach(e=>{if(e.type==='radio'){if(e.checked)st['@'+e.name]=e.value;}else if(e.type==='checkbox')st[e.id]=e.checked;else st[e.id]=e.value;});st.__car=$('car').value;st.__noteTouched=$('i_note').dataset.touched||'';return st;}
+function restore(st){if(!st)return;fields().forEach(e=>{if(e.type==='radio'){if(st['@'+e.name]!=null)e.checked=(e.value===st['@'+e.name]);}else if(e.type==='checkbox'){if(e.id in st)e.checked=!!st[e.id];}else if(e.id in st)e.value=st[e.id];});
+ if(st.__car!=null)$('car').value=st.__car;if(st.__noteTouched)$('i_note').dataset.touched=st.__noteTouched;else delete $('i_note').dataset.touched;
+ syncInv();if(st.i_note!=null)$('i_note').value=st.i_note;syncInv();document.querySelectorAll('textarea').forEach(grow);}
+const getDocs=()=>{try{return JSON.parse(localStorage.getItem(DOCS)||'[]');}catch(e){return []}};
+const putDocs=a=>{try{localStorage.setItem(DOCS,JSON.stringify(a.slice(0,150)));}catch(e){}};
+let curKey=null;
+function docTitle(st){const nm=(st.b_name||'').trim();return `${st.yy||''}-${st.mm||''}-${st.dd||''} · ${(st.make||'Automobilis').trim()} · ${nm||'pirkėjas nenurodytas'}${st.i_no?' · INV '+st.i_no:''}`;}
+function fillDocs(){const sel=$('docs'),a=getDocs();sel.length=1;a.forEach(d=>{const o=document.createElement('option');o.value=d.key;o.textContent=d.title;sel.appendChild(o);});sel.value=curKey&&a.some(d=>d.key===curKey)?curKey:'';$('delDoc').hidden=!sel.value;}
+function saveDoc(msg){const st=collect();if(!curKey)curKey='d'+Date.now();const a=getDocs().filter(d=>d.key!==curKey);a.unshift({key:curKey,title:docTitle(st),saved:Date.now(),state:st});putDocs(a);fillDocs();
+ if(msg){$('savedMsg').textContent='Išsaugota '+new Date().toLocaleTimeString('lt-LT',{hour:'2-digit',minute:'2-digit'});}}
+let tmr;function autosave(){clearTimeout(tmr);tmr=setTimeout(()=>{try{localStorage.setItem(CUR,JSON.stringify({key:curKey,state:collect()}));}catch(e){}if(curKey&&getDocs().some(d=>d.key===curKey))saveDoc(false);},400);}
+['input','change'].forEach(ev=>{$('f').addEventListener(ev,autosave);$('inv').addEventListener(ev,autosave);});
+$('car').addEventListener('change',autosave);
+$('saveDoc').addEventListener('click',()=>saveDoc(true));
+$('print').addEventListener('click',()=>saveDoc(true));$('printInv').addEventListener('click',()=>saveDoc(true));
+$('docs').addEventListener('change',()=>{const d=getDocs().find(x=>x.key===$('docs').value);if(!d){fillDocs();return;}curKey=d.key;restore(d.state);autosave();fillDocs();$('savedMsg').textContent='Atidarytas išsaugotas dokumentas';});
+$('newDoc').addEventListener('click',()=>{try{localStorage.removeItem(CUR);}catch(e){}location.href=location.pathname;});
+$('delDoc').addEventListener('click',()=>{if(!curKey)return;if(!confirm('Ištrinti šį dokumentą iš išsaugotų sąrašo?'))return;putDocs(getDocs().filter(d=>d.key!==curKey));curKey=null;fillDocs();$('savedMsg').textContent='Ištrinta iš sąrašo';});
+if(location.hash.length>1){fromHash();}else{try{const c=JSON.parse(localStorage.getItem(CUR)||'null');if(c&&c.state){curKey=c.key||null;restore(c.state);$('savedMsg').textContent='Atkurtas paskutinis pildytas dokumentas';}}catch(e){}}
+syncInv();fillDocs();
 }
 </script>
 </body>
