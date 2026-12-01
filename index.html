@@ -187,6 +187,22 @@ nav a:hover{background:var(--soft)}
 .greview small{display:block;color:#5a5a68;font-size:13px;margin-top:2px}
 .contact .map{margin-top:22px;border-radius:14px;overflow:hidden;border:1px solid var(--line,#2a2d33);aspect-ratio:16/10}
 .contact .map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.2)}
+.about .abgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p{color:var(--mute);line-height:1.65;margin:14px 0 0}
+.about .lead2{color:inherit;font-size:18px}
+.abfacts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.abfacts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.abfacts b{display:block;font-size:20px;font-family:var(--head)}
+.abfacts span{color:var(--mute);font-size:14px}
+.reviews .rvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.reviews .rvlist:empty{display:none}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rv .st{color:#fbbc04;letter-spacing:2px}
+.rv p{margin:8px 0;color:inherit;line-height:1.55}
+.rv small{color:var(--mute)}
+.rvempty p{color:var(--mute);max-width:640px;margin:14px 0 0}
+.rvempty .greview{max-width:420px}
+@media(max-width:760px){.about .abgrid{grid-template-columns:minmax(0,1fr)}}
 .svc{background:var(--card);border-radius:14px;padding:24px;border:1px solid var(--line)}
 .svc svg{width:44px;height:44px;margin-bottom:12px;color:var(--amber)}
 .svc h3{margin:0 0 8px;font-size:20px}
@@ -281,6 +297,8 @@ table.params{width:100%;border-collapse:collapse}
   <nav>
    <a href="#automobiliai">Automobiliai</a>
    <a href="#paslaugos">Paslaugos</a>
+   <a href="#apie">Apie mus</a>
+   <a href="#atsiliepimai">Atsiliepimai</a>
    <a href="#kontaktai">Kontaktai</a>
    <a class="call" href="tel:+37060488190">+370 604 88190</a>
   </nav>
@@ -370,6 +388,30 @@ table.params{width:100%;border-collapse:collapse}
   </div>
  </section>
 
+<section class="band about" id="apie">
+  <div class="wrap abgrid">
+   <div>
+    <h2>Apie RastAuto</h2>
+    <p class="lead2">RastAuto – UAB INVEST IN prekinis ženklas. Naudotais automobiliais prekiaujame nuo 2012 metų, kai buvo įkurta įmonė.</p>
+    <p>Renkamės automobilius, kurie dažniausiai turėjo vieną savininką, buvo pirkti nauji Lietuvoje iš oficialių atstovų ir turi aiškią priežiūros istoriją. Kiekvienam automobiliui rodome VIN kodą ir pateikiame visą turimą informaciją – kad pirkdami žinotumėte, ką perkate.</p>
+    <p>Padedame sutvarkyti lizingą per bet kurį Lietuvos banką, jūsų automobilį galime priimti kaip pradinį įnašą, padedame apdrausti, o kaip Mango Insurance partneriai galime suteikti garantiją.</p>
+   </div>
+   <ul class="abfacts">
+    <li><b>Nuo 2012 m.</b><span>prekiaujame naudotais automobiliais</span></li>
+    <li><b>Aiški kilmė</b><span>dauguma – vieno savininko, pirkti Lietuvoje</span></li>
+    <li><b>Sudervės g. 2G</b><span>Bukiškis, Vilniaus r. – apžiūra susitarus</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <section class="band reviews" id="atsiliepimai">
+  <div class="wrap">
+   <h2>Atsiliepimai</h2>
+   <div class="rvlist" id="rvlist"></div>
+   <div class="rvempty" id="rvempty"><p>Pirkote automobilį iš RastAuto? Būsime dėkingi, jei pasidalinsite savo patirtimi – jūsų atsiliepimas padės kitiems pirkėjams.</p><a class="greview" href="https://g.page/r/CbO6M52fjZeJEAE/review" target="_blank" rel="noopener"><span class="gstars">★★★★★</span><span><b>Palikite atsiliepimą Google</b><small>Užtruks mažiau nei minutę</small></span></a></div>
+  </div>
+ </section>
+
  <section class="band contact" id="kontaktai">
   <div class="wrap">
    <div>
@@ -429,6 +471,7 @@ table.params{width:100%;border-collapse:collapse}
 <div id="offer"></div>
 
 <script src="cars.js"></script>
+<script src="atsiliepimai.js" onerror="window.ATSILIEPIMAI=[]"></script>
 <script src="kainos.js" onerror="window.KAINOS={}"></script>
 <script>(window.CARS||[]).forEach(function(c){var k=(window.KAINOS||{})[c.id];if(typeof k==="number"&&k>0)c.price=k;});</script>
 <script src="sold.js" onerror="window.SOLD=[]"></script>
@@ -569,6 +612,9 @@ async function send(f,subject){
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();const a=new FormData(e.target).get('auto');send(e.target,'Užklausa iš rastauto.lt'+(a?': '+a:''));});
 
+
+/* reviews (only real ones, from atsiliepimai.js) */
+(function(){const R=window.ATSILIEPIMAI||[];const box=document.getElementById('rvlist');if(!box)return;box.innerHTML=R.map(r=>`<div class="rv"><div class="st">${'★'.repeat(Math.max(1,Math.min(5,r.ivertinimas||5)))}</div><p>${esc(r.tekstas||'')}</p><small>${esc(r.vardas||'')}${r.automobilis?' · '+esc(r.automobilis):''}${r.saltinis?' · '+esc(r.saltinis):''}</small></div>`).join('');})();
 /* trade-in */
 avail.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c.name+' '+c.year+(c.price>1?' ('+fmt(c.price)+' €)':'');$('ti-car').appendChild(o);});
 const ti=$('tradein'),tiBtn=$('ti-open');
