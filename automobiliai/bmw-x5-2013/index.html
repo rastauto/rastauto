@@ -292,7 +292,7 @@ table.params{width:100%;border-collapse:collapse}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Car", "name": "BMW X5 2013", "url": "https://rastauto.lt/automobiliai/bmw-x5-2013/", "brand": {"@type": "Brand", "name": "BMW"}, "model": "X5", "image": ["https://autoplius-img.dgn.lt/ann_2_426605346/bmw-x5-3-0-l-visureigis-krosoveris-2013-dyzelinas-0.jpg", "https://autoplius-img.dgn.lt/ann_2_426605348/bmw-x5-3-0-l-visureigis-krosoveris-2013-dyzelinas-1.jpg", "https://autoplius-img.dgn.lt/ann_2_426605344/bmw-x5-3-0-l-visureigis-krosoveris-2013-dyzelinas-2.jpg", "https://autoplius-img.dgn.lt/ann_2_426605350/bmw-x5-3-0-l-visureigis-krosoveris-2013-dyzelinas-3.jpg", "https://autoplius-img.dgn.lt/ann_2_426605356/bmw-x5-3-0-l-visureigis-krosoveris-2013-dyzelinas-4.jpg"], "description": "Parduodamas BMW X5 2013: 3.0 l dyzelinas, rida 199 000 km, automatinė pavarų dėžė, visureigis / krosoveris. Kaina 8 990 €. Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas.", "vehicleModelDate": "2013", "mileageFromOdometer": {"@type": "QuantitativeValue", "value": 199000, "unitCode": "KMT"}, "fuelType": "Dyzelinas", "vehicleTransmission": "Automatinė", "bodyType": "Visureigis / Krosoveris", "color": "Juoda", "offers": {"@type": "Offer", "price": 8990, "priceCurrency": "EUR", "url": "https://rastauto.lt/automobiliai/bmw-x5-2013/", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "AutoDealer", "name": "RastAuto", "url": "https://rastauto.lt/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RastAuto", "item": "https://rastauto.lt/"}, {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": "https://rastauto.lt/#automobiliai"}, {"@type": "ListItem", "position": 3, "name": "BMW X5 2013", "item": "https://rastauto.lt/automobiliai/bmw-x5-2013/"}]}</script>
-<script>window.PRE="33228708";</script>
+<script>window.PRE={"id": "33228708", "vin": "5UXZW0C58D0B94524", "n": "BMW X5 2013"};</script>
 </head>
 <body class="det">
 <header>
@@ -578,7 +578,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}

@@ -564,7 +564,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}

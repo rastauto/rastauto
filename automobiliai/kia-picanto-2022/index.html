@@ -292,7 +292,7 @@ table.params{width:100%;border-collapse:collapse}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Car", "name": "Kia Picanto 2022", "url": "https://rastauto.lt/automobiliai/kia-picanto-2022/", "brand": {"@type": "Brand", "name": "Kia"}, "model": "Picanto", "image": ["https://autoplius-img.dgn.lt/ann_2_425728918/kia-picanto-1-2-l-hecbekas-2022-benzinas-0.jpg", "https://autoplius-img.dgn.lt/ann_2_425728922/kia-picanto-1-2-l-hecbekas-2022-benzinas-1.jpg", "https://autoplius-img.dgn.lt/ann_2_425728924/kia-picanto-1-2-l-hecbekas-2022-benzinas-2.jpg", "https://autoplius-img.dgn.lt/ann_2_425728928/kia-picanto-1-2-l-hecbekas-2022-benzinas-3.jpg", "https://autoplius-img.dgn.lt/ann_2_425728930/kia-picanto-1-2-l-hecbekas-2022-benzinas-4.jpg"], "description": "Parduodamas Kia Picanto 2022: 1.2 l benzinas, rida 57 900 km, automatinė pavarų dėžė, hečbekas. Kaina 13 500 €. Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas, garantija su Mango Insurance.", "vehicleModelDate": "2022", "mileageFromOdometer": {"@type": "QuantitativeValue", "value": 57900, "unitCode": "KMT"}, "fuelType": "Benzinas", "vehicleTransmission": "Automatinė", "bodyType": "Hečbekas", "color": "Juoda", "offers": {"@type": "Offer", "price": 13500, "priceCurrency": "EUR", "url": "https://rastauto.lt/automobiliai/kia-picanto-2022/", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "AutoDealer", "name": "RastAuto", "url": "https://rastauto.lt/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RastAuto", "item": "https://rastauto.lt/"}, {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": "https://rastauto.lt/#automobiliai"}, {"@type": "ListItem", "position": 3, "name": "Kia Picanto 2022", "item": "https://rastauto.lt/automobiliai/kia-picanto-2022/"}]}</script>
-<script>window.PRE="33254554";</script>
+<script>window.PRE={"id": "33254554", "vin": "KNAB351AJPT999951", "n": "Kia Picanto 2022"};</script>
 </head>
 <body class="det">
 <header>
@@ -594,7 +594,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}

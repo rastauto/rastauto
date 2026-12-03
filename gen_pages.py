@@ -104,7 +104,7 @@ def main():
             h = h.replace('<meta property="og:image" content="https://rastauto.lt/hero.jpg">', f'<meta property="og:image" content="{esc(img)}">', 1)
         jl = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
         jb = json.dumps(bc, ensure_ascii=False).replace('</', '<\\/')
-        h = h.replace('</head>', f'<script type="application/ld+json">{jl}</script>\n<script type="application/ld+json">{jb}</script>\n<script>window.PRE="{c["id"]}";</script>\n</head>', 1)
+        h = h.replace('</head>', f'<script type="application/ld+json">{jl}</script>\n<script type="application/ld+json">{jb}</script>\n<script>window.PRE={json.dumps({"id": c["id"], "vin": c.get("vin", ""), "n": name_y}, ensure_ascii=False)};</script>\n</head>', 1)
         h = h.replace('<body>', '<body class="det">', 1)
         # Static content (seen by Google and shown before the script runs); the script replaces it with the gallery view.
         rows = ''.join(f'<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>' for k, v in p.items())

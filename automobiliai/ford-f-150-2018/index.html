@@ -292,7 +292,7 @@ table.params{width:100%;border-collapse:collapse}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Car", "name": "Ford F-150 2018", "url": "https://rastauto.lt/automobiliai/ford-f-150-2018/", "brand": {"@type": "Brand", "name": "Ford"}, "model": "F-150", "image": ["https://autoplius-img.dgn.lt/ann_2_425356060/ford-f-150-5-0-l-pikapas-2018-benzinas-0.jpg", "https://autoplius-img.dgn.lt/ann_2_425356062/ford-f-150-5-0-l-pikapas-2018-benzinas-1.jpg", "https://autoplius-img.dgn.lt/ann_2_425356064/ford-f-150-5-0-l-pikapas-2018-benzinas-2.jpg", "https://autoplius-img.dgn.lt/ann_2_425356066/ford-f-150-5-0-l-pikapas-2018-benzinas-3.jpg", "https://autoplius-img.dgn.lt/ann_2_425356068/ford-f-150-5-0-l-pikapas-2018-benzinas-4.jpg"], "description": "Parduodamas Ford F-150 2018: 4.9 l benzinas, rida 170 000 km, automatinė pavarų dėžė, pikapas. Kaina 29 900 €. Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas, garantija su Mango Insurance.", "vehicleModelDate": "2018", "mileageFromOdometer": {"@type": "QuantitativeValue", "value": 170000, "unitCode": "KMT"}, "fuelType": "Benzinas", "vehicleTransmission": "Automatinė", "bodyType": "Pikapas", "color": "Pilka / sidabrinė", "offers": {"@type": "Offer", "price": 29900, "priceCurrency": "EUR", "url": "https://rastauto.lt/automobiliai/ford-f-150-2018/", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "AutoDealer", "name": "RastAuto", "url": "https://rastauto.lt/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RastAuto", "item": "https://rastauto.lt/"}, {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": "https://rastauto.lt/#automobiliai"}, {"@type": "ListItem", "position": 3, "name": "Ford F-150 2018", "item": "https://rastauto.lt/automobiliai/ford-f-150-2018/"}]}</script>
-<script>window.PRE="33231014";</script>
+<script>window.PRE={"id": "33231014", "vin": "1FTEW1E53JFC11450", "n": "Ford F-150 2018"};</script>
 </head>
 <body class="det">
 <header>
@@ -615,7 +615,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}

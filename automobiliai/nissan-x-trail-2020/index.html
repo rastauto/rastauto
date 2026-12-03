@@ -292,7 +292,7 @@ table.params{width:100%;border-collapse:collapse}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Car", "name": "Nissan X-Trail 2020", "url": "https://rastauto.lt/automobiliai/nissan-x-trail-2020/", "brand": {"@type": "Brand", "name": "Nissan"}, "model": "X-Trail", "image": ["https://autoplius-img.dgn.lt/ann_2_425730184/nissan-x-trail-1-3-l-visureigis-krosoveris-2020-benzinas-0.jpg", "https://autoplius-img.dgn.lt/ann_2_425730186/nissan-x-trail-1-3-l-visureigis-krosoveris-2020-benzinas-1.jpg", "https://autoplius-img.dgn.lt/ann_2_425730190/nissan-x-trail-1-3-l-visureigis-krosoveris-2020-benzinas-2.jpg", "https://autoplius-img.dgn.lt/ann_2_425730192/nissan-x-trail-1-3-l-visureigis-krosoveris-2020-benzinas-3.jpg", "https://autoplius-img.dgn.lt/ann_2_425730194/nissan-x-trail-1-3-l-visureigis-krosoveris-2020-benzinas-4.jpg"], "description": "Parduodamas Nissan X-Trail 2020: 1.3 l benzinas, rida 175 800 km, automatinė pavarų dėžė, visureigis / krosoveris. Kaina 12 900 €. Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas, garantija su Mango Insurance.", "vehicleModelDate": "2020", "mileageFromOdometer": {"@type": "QuantitativeValue", "value": 175800, "unitCode": "KMT"}, "fuelType": "Benzinas", "vehicleTransmission": "Automatinė", "bodyType": "Visureigis / Krosoveris", "color": "Pilka / sidabrinė", "offers": {"@type": "Offer", "price": 12900, "priceCurrency": "EUR", "url": "https://rastauto.lt/automobiliai/nissan-x-trail-2020/", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "AutoDealer", "name": "RastAuto", "url": "https://rastauto.lt/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RastAuto", "item": "https://rastauto.lt/"}, {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": "https://rastauto.lt/#automobiliai"}, {"@type": "ListItem", "position": 3, "name": "Nissan X-Trail 2020", "item": "https://rastauto.lt/automobiliai/nissan-x-trail-2020/"}]}</script>
-<script>window.PRE="33254606";</script>
+<script>window.PRE={"id": "33254606", "vin": "JN1TGAT32U0061222", "n": "Nissan X-Trail 2020"};</script>
 </head>
 <body class="det">
 <header>
@@ -590,7 +590,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}

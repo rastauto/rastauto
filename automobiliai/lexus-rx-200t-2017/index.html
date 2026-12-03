@@ -292,7 +292,7 @@ table.params{width:100%;border-collapse:collapse}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Car", "name": "Lexus RX 200t 2017", "url": "https://rastauto.lt/automobiliai/lexus-rx-200t-2017/", "brand": {"@type": "Brand", "name": "Lexus"}, "model": "RX 200t", "image": ["https://autoplius-img.dgn.lt/ann_2_425729696/lexus-rx-200t-2-0-l-visureigis-krosoveris-2017-benzinas-0.jpg", "https://autoplius-img.dgn.lt/ann_2_425729698/lexus-rx-200t-2-0-l-visureigis-krosoveris-2017-benzinas-1.jpg", "https://autoplius-img.dgn.lt/ann_2_425729700/lexus-rx-200t-2-0-l-visureigis-krosoveris-2017-benzinas-2.jpg", "https://autoplius-img.dgn.lt/ann_2_425729704/lexus-rx-200t-2-0-l-visureigis-krosoveris-2017-benzinas-3.jpg", "https://autoplius-img.dgn.lt/ann_2_425729706/lexus-rx-200t-2-0-l-visureigis-krosoveris-2017-benzinas-4.jpg"], "description": "Parduodamas Lexus RX 200t 2017: 2.0 l benzinas, rida 118 300 km, automatinė pavarų dėžė, visureigis / krosoveris. Kaina 24 900 €. Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas, garantija su Mango Insurance.", "vehicleModelDate": "2017", "mileageFromOdometer": {"@type": "QuantitativeValue", "value": 118300, "unitCode": "KMT"}, "fuelType": "Benzinas", "vehicleTransmission": "Automatinė", "bodyType": "Visureigis / Krosoveris", "color": "Juoda", "offers": {"@type": "Offer", "price": 24900, "priceCurrency": "EUR", "url": "https://rastauto.lt/automobiliai/lexus-rx-200t-2017/", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "AutoDealer", "name": "RastAuto", "url": "https://rastauto.lt/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RastAuto", "item": "https://rastauto.lt/"}, {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": "https://rastauto.lt/#automobiliai"}, {"@type": "ListItem", "position": 3, "name": "Lexus RX 200t 2017", "item": "https://rastauto.lt/automobiliai/lexus-rx-200t-2017/"}]}</script>
-<script>window.PRE="33254586";</script>
+<script>window.PRE={"id": "33254586", "vin": "JTJBAMCAX02015057", "n": "Lexus RX 200t 2017"};</script>
 </head>
 <body class="det">
 <header>
@@ -626,7 +626,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}

@@ -292,7 +292,7 @@ table.params{width:100%;border-collapse:collapse}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Car", "name": "Kia Sportage 2016", "url": "https://rastauto.lt/automobiliai/kia-sportage-2016/", "brand": {"@type": "Brand", "name": "Kia"}, "model": "Sportage", "image": ["https://autoplius-img.dgn.lt/ann_2_425296948/kia-sportage-1-7-l-visureigis-krosoveris-2016-dyzelinas-0.jpg", "https://autoplius-img.dgn.lt/ann_2_425296952/kia-sportage-1-7-l-visureigis-krosoveris-2016-dyzelinas-1.jpg", "https://autoplius-img.dgn.lt/ann_2_425296960/kia-sportage-1-7-l-visureigis-krosoveris-2016-dyzelinas-2.jpg", "https://autoplius-img.dgn.lt/ann_2_425296970/kia-sportage-1-7-l-visureigis-krosoveris-2016-dyzelinas-3.jpg", "https://autoplius-img.dgn.lt/ann_2_425296980/kia-sportage-1-7-l-visureigis-krosoveris-2016-dyzelinas-4.jpg"], "description": "Parduodamas Kia Sportage 2016: 1.7 l dyzelinas, rida 175 600 km, mechaninė pavarų dėžė, visureigis / krosoveris. Kaina 8 500 €. Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas.", "vehicleModelDate": "2016", "mileageFromOdometer": {"@type": "QuantitativeValue", "value": 175600, "unitCode": "KMT"}, "fuelType": "Dyzelinas", "vehicleTransmission": "Mechaninė", "bodyType": "Visureigis / Krosoveris", "color": "Juoda", "offers": {"@type": "Offer", "price": 8500, "priceCurrency": "EUR", "url": "https://rastauto.lt/automobiliai/kia-sportage-2016/", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "AutoDealer", "name": "RastAuto", "url": "https://rastauto.lt/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RastAuto", "item": "https://rastauto.lt/"}, {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": "https://rastauto.lt/#automobiliai"}, {"@type": "ListItem", "position": 3, "name": "Kia Sportage 2016", "item": "https://rastauto.lt/automobiliai/kia-sportage-2016/"}]}</script>
-<script>window.PRE="33228350";</script>
+<script>window.PRE={"id": "33228350", "vin": "U5YPG815AGL149663", "n": "Kia Sportage 2016"};</script>
 </head>
 <body class="det">
 <header>
@@ -593,7 +593,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}

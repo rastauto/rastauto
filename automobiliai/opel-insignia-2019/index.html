@@ -292,7 +292,7 @@ table.params{width:100%;border-collapse:collapse}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Car", "name": "Opel Insignia 2019", "url": "https://rastauto.lt/automobiliai/opel-insignia-2019/", "brand": {"@type": "Brand", "name": "Opel"}, "model": "Insignia", "image": ["https://autoplius-img.dgn.lt/ann_2_425283860/opel-insignia-2-0-l-universalas-2019-dyzelinas-0.jpg", "https://autoplius-img.dgn.lt/ann_2_425283864/opel-insignia-2-0-l-universalas-2019-dyzelinas-1.jpg", "https://autoplius-img.dgn.lt/ann_2_425283866/opel-insignia-2-0-l-universalas-2019-dyzelinas-2.jpg", "https://autoplius-img.dgn.lt/ann_2_425283868/opel-insignia-2-0-l-universalas-2019-dyzelinas-3.jpg", "https://autoplius-img.dgn.lt/ann_2_425283870/opel-insignia-2-0-l-universalas-2019-dyzelinas-4.jpg"], "description": "Parduodamas Opel Insignia 2019: 2.0 l dyzelinas, rida 190 600 km, automatinė pavarų dėžė, universalas. Kaina 7 990 €. Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas, garantija su Mango Insurance.", "vehicleModelDate": "2019", "mileageFromOdometer": {"@type": "QuantitativeValue", "value": 190600, "unitCode": "KMT"}, "fuelType": "Dyzelinas", "vehicleTransmission": "Automatinė", "bodyType": "Universalas", "color": "Pilka / sidabrinė", "offers": {"@type": "Offer", "price": 7990, "priceCurrency": "EUR", "url": "https://rastauto.lt/automobiliai/opel-insignia-2019/", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/UsedCondition", "seller": {"@type": "AutoDealer", "name": "RastAuto", "url": "https://rastauto.lt/"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RastAuto", "item": "https://rastauto.lt/"}, {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": "https://rastauto.lt/#automobiliai"}, {"@type": "ListItem", "position": 3, "name": "Opel Insignia 2019", "item": "https://rastauto.lt/automobiliai/opel-insignia-2019/"}]}</script>
-<script>window.PRE="33227790";</script>
+<script>window.PRE={"id": "33227790", "vin": "W0VZT8EGXK1039426", "n": "Opel Insignia 2019"};</script>
 </head>
 <body class="det">
 <header>
@@ -609,7 +609,9 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
-const c0=window.PRE||null;
+/* car page: find by id; after a re-post the id changes, so fall back to VIN, then name+year */
+const P0=window.PRE||null;const c0=P0&&((cars.find(x=>x.id===P0.id)||(P0.vin&&cars.find(x=>x.vin===P0.vin))||cars.find(x=>(x.name+' '+x.year)===P0.n)||{}).id)||null;
+if(P0&&!c0)document.body.classList.remove('det');
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
  if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}
