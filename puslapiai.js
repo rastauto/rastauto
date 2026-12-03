@@ -1,0 +1,26 @@
+// Sugeneruota gen_pages.py – nekeisti ranka.
+window.PAGES={
+"33240466": "bmw-320-2012",
+"33228708": "bmw-x5-2013",
+"33231014": "ford-f-150-2018",
+"33254554": "kia-picanto-2022",
+"33228350": "kia-sportage-2016",
+"33254586": "lexus-rx-200t-2017",
+"33176914": "mazda-3-2017",
+"33186816": "nissan-qashqai-2020",
+"33254606": "nissan-x-trail-2020",
+"33254622": "nissan-x-trail-2021",
+"33227790": "opel-insignia-2019",
+"33285586": "opel-mokka-x-2018",
+"33254630": "renault-arkana-2022",
+"33061584": "skoda-octavia-2019",
+"33228040": "toyota-auris-2018",
+"33228010": "toyota-c-hr-2018",
+"33254654": "toyota-corolla-2021",
+"33188030": "volkswagen-golf-2017",
+"33254660": "volkswagen-t-roc-2020",
+"33227940": "volvo-v90-cross-country-2020",
+"33048012": "toyota-yaris-2016",
+"30852468": "bmw-318-1995",
+"31133012": "honda-valkyrie-2014"
+};

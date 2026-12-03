@@ -314,7 +314,7 @@ table.params{width:100%;border-collapse:collapse}
    <div class="hbtns"><a class="btn" href="#automobiliai">Žiūrėti automobilius</a><button class="btn ghost" type="button" id="ti-hero">Įvertinti mano automobilį</button></div>
    <div class="quick"><a href="#paslaugos">Lizingas</a><a href="#paslaugos">Keitimas</a><a href="#paslaugos">Draudimas</a><a href="#garantija">Garantija iki 300 000 km</a></div>
   </div>
-  <div class="lead"><img src="hero-wide.jpg" alt="RastAuto – automobilis aikštelėje" fetchpriority="high" width="2000" height="817"></div>
+  <div class="lead"><img src="/hero-wide.jpg" alt="RastAuto – automobilis aikštelėje" fetchpriority="high" width="2000" height="817"></div>
  </div>
 </section>
 
@@ -363,7 +363,7 @@ table.params{width:100%;border-collapse:collapse}
     <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="M15 21h14M22 14v14" stroke-linecap="round"/></svg><h3>Draudimas</h3><p>Padėsime apdrausti įsigytą automobilį: privalomasis civilinės atsakomybės (TPVCA) ir KASKO draudimas.</p></div>
     <div class="svc"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="9" y="5" width="26" height="34" rx="3"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><h3>Aiški istorija</h3><p>Daugeliui automobilių yra autoistorijos ataskaita ir serviso knygelė. Ridą galite patikrinti patys.</p></div>
    </div>
-   <div class="warr" id="garantija"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><div><span class="mlogo"><img src="mango.png" alt="Mango Insurance" width="429" height="104"></span><h3>Garantija su Mango Insurance</h3><p>Esame Mango Insurance partneriai, todėl įsigytam automobiliui galime suteikti garantiją.</p><p class="note"><b>Pastaba:</b> garantiją galima suteikti iki 300 000 km ridos ir kol automobiliui sueis 10 metų.</p></div></div>
+   <div class="warr" id="garantija"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M22 5 36 10v11c0 9-6 15-14 18C14 36 8 30 8 21V10z"/><path d="m15 22 5 5 9-10" stroke-linecap="round"/></svg><div><span class="mlogo"><img src="/mango.png" alt="Mango Insurance" width="429" height="104"></span><h3>Garantija su Mango Insurance</h3><p>Esame Mango Insurance partneriai, todėl įsigytam automobiliui galime suteikti garantiją.</p><p class="note"><b>Pastaba:</b> garantiją galima suteikti iki 300 000 km ridos ir kol automobiliui sueis 10 metų.</p></div></div>
    <form class="tradein" id="tradein" hidden>
     <div class="tihead"><h3>Jūsų automobilio vertės įvertinimas</h3><p>Užpildykite duomenis – atsakysime su preliminaria verte ir keitimo pasiūlymu.</p></div>
     <div class="tigrid">
@@ -454,11 +454,12 @@ table.params{width:100%;border-collapse:collapse}
 </div>
 <div id="offer"></div>
 
-<script src="cars.js"></script>
-<script src="atsiliepimai.js" onerror="window.ATSILIEPIMAI=[]"></script>
-<script src="kainos.js" onerror="window.KAINOS={}"></script>
+<script src="/cars.js"></script>
+<script src="/atsiliepimai.js" onerror="window.ATSILIEPIMAI=[]"></script>
+<script src="/kainos.js" onerror="window.KAINOS={}"></script>
 <script>(window.CARS||[]).forEach(function(c){var k=(window.KAINOS||{})[c.id];if(typeof k==="number"&&k>0)c.price=k;});</script>
-<script src="sold.js" onerror="window.SOLD=[]"></script>
+<script src="/puslapiai.js" onerror="window.PAGES={}"></script>
+<script src="/sold.js" onerror="window.SOLD=[]"></script>
 <script>
 {
 const IMG='https://autoplius-img.dgn.lt/';
@@ -491,8 +492,9 @@ avail.forEach(c=>{const o=document.createElement('option');o.value=c.name+' '+c.
 const F=['f-make','f-body','f-fuel','f-gear','f-year','f-price','f-sort'];
 try{const sv=JSON.parse(localStorage.getItem('ra-f')||'{}');F.forEach(id=>{if(sv[id]!=null)$(id).value=sv[id];});}catch(e){}
 
-const card=c=>`<a class="card${c.sold?' is-sold':''}" href="#auto-${esc(c.id)}">
- <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span>${warr(c)?'<img class="mg" src="mango.png" alt="Mango Insurance garantija" width="429" height="104">':''}${c.sold?'<span class="sold">Parduota</span>':c.reserved?'<span class="sold res">Rezervuota</span>':''}</div>
+const PAGES=window.PAGES||{};const url=c=>PAGES[c.id]?'/automobiliai/'+PAGES[c.id]+'/':'#auto-'+c.id;
+const card=c=>`<a class="card${c.sold?' is-sold':''}" href="${esc(url(c))}">
+ <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span>${warr(c)?'<img class="mg" src="/mango.png" alt="Mango Insurance garantija" width="429" height="104">':''}${c.sold?'<span class="sold">Parduota</span>':c.reserved?'<span class="sold res">Rezervuota</span>':''}</div>
  <div class="cbody"><h3>${esc(c.name)} <span>${esc(c.year)}</span></h3>
  <div class="strip"><span>${esc(fmt(c.km))} km</span><span>${esc(c.fuel)}</span><span>${esc(c.gear)}</span>${c.liters?`<span>${esc(c.liters)}${c.hp?', '+esc(c.hp)+' AG':''}</span>`:''}</div>
  <div class="cprice">${c.price>1?`<b>${fmt(c.price)} €</b>`:'<b></b>'}<small>${esc(c.body)}</small></div></div></a>`;
@@ -519,7 +521,7 @@ function detail(c){
  const kv=KEY.filter(k=>c.p[k]).map(k=>`<div><small>${esc(k)}</small><b>${esc(c.p[k])}</b></div>`).join('');
  const rows=Object.entries(c.p).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')+(c.vin?`<tr><td>Kėbulo numeris (VIN)</td><td><span>${esc(c.vin.slice(0,8))}…</span> <button type="button" class="reveal" data-v="${esc(c.vin)}">Rodyti</button></td></tr>`:'');
  const feat=Object.entries(c.features||{}).map(([k,arr])=>`<div><h3>${esc(k)}</h3><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
- $('dwrap').innerHTML=`<a class="back" href="#automobiliai">‹ Visi automobiliai</a>
+ $('dwrap').innerHTML=`<a class="back" href="/#automobiliai">‹ Visi automobiliai</a>
  <div class="dgrid"><div class="gwrap">
   <div class="gal"><div class="track" id="track">${c.ph.map((_,i)=>`<img ${i>1?'loading="lazy"':''} src="${esc(c.photo(i,3))}" alt="${esc(c.name)} – nuotrauka ${i+1}" data-i="${i}">`).join('')}</div>
    <button class="gnav prev" id="gp" aria-label="Ankstesnė nuotrauka">‹</button><button class="gnav next" id="gn" aria-label="Kita nuotrauka">›</button><span class="gcount" id="gc">1 / ${c.ph.length}</span></div>
@@ -532,8 +534,8 @@ function detail(c){
  <aside class="panel"><div class="top"><h1>${esc(c.name)}</h1><p class="sub">${esc(c.year)} · ${esc(c.body)} · ${esc(c.p['Spalva']||'')}</p></div>
   ${c.sold?'<div class="pr">PARDUOTA</div>':c.price>1?'<div class="pr">'+fmt(c.price)+' €</div>':''}
   ${c.reserved?'<div class="rsv">REZERVUOTA</div>':''}<div class="kv">${kv}</div>
-  ${warr(c)?'<div class="wbadge"><img src="mango.png" alt="Mango Insurance" width="429" height="104"><span><b>✓ Galima garantija</b><small>Mango Insurance – iki 300 000 km ir kol automobiliui sueis 10 metų</small></span></div>':''}
-  <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>${admin?`<a class="btn ghost" href="sutartis.html#${esc(c.id)}">Sutartis ir sąskaita</a>`:''}
+  ${warr(c)?'<div class="wbadge"><img src="/mango.png" alt="Mango Insurance" width="429" height="104"><span><b>✓ Galima garantija</b><small>Mango Insurance – iki 300 000 km ir kol automobiliui sueis 10 metų</small></span></div>':''}
+  <div class="acts"><a class="btn" href="tel:${PHONE}">Skambinti +370 604 88190</a><a class="btn ghost" href="#kontaktai" id="ask">Siųsti užklausą</a><button class="btn ghost" type="button" id="offer-open">Komercinis pasiūlymas (PDF)</button>${admin?`<a class="btn ghost" href="/sutartis.html#${esc(c.id)}">Sutartis ir sąskaita</a>`:''}
   <small style="color:var(--mute)">Apžiūra aikštelėje: Sudervės g. 2G, Bukiškis, Vilniaus r. Lizingas per bet kurį Lietuvos banką.</small></div>
  </aside></div>`;
  document.title=c.name+' '+c.year+' – '+fmt(c.price)+' € | RastAuto';
@@ -562,9 +564,12 @@ document.addEventListener('keydown',e=>{
 });
 
 /* routing */
+const c0=window.PRE||null;
 function route(){
  const m=location.hash.match(/^#auto-(\d+)$/);
- const c=m&&cars.find(x=>x.id===m[1]);
+ if(m&&PAGES[m[1]]&&!c0){location.replace('/automobiliai/'+PAGES[m[1]]+'/');return;}
+ const id=m?m[1]:(!location.hash||location.hash==='#'||location.hash==='#auto')&&c0?c0:null;
+ const c=id&&cars.find(x=>x.id===id);
  if(c){document.body.classList.add('det');detail(c);window.scrollTo(0,0);}
  else{const was=document.body.classList.contains('det');document.body.classList.remove('det');document.title='RastAuto – naudoti automobiliai Vilniuje';if(was&&location.hash==='#automobiliai'){const t=$('automobiliai');if(t)t.scrollIntoView();}}
 }
