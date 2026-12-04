@@ -2,15 +2,15 @@
 // Keiskite tik skaičių po dvitaškio. 1 = kaina nerodoma ("Kaina sutartinė").
 // Pakeitę spauskite "Commit changes" – svetainėje atsinaujins per 1–2 min.
 window.KAINOS={
-  "33240466": 8990,   // BMW 320 2012
-  "33228708": 8990,   // BMW X5 2013
-  "33231014": 29900,   // Ford F-150 2018
-  "33254554": 13500,   // Kia Picanto 2022
-  "33228350": 8500,   // Kia Sportage 2016
-  "33254586": 24900,   // Lexus RX 200t 2017
-  "33176914": 7900,   // Mazda 3 2017
-  "33186816": 11900,   // Nissan Qashqai 2020
-  "33254606": 12900,   // Nissan X-Trail 2020
+  "33329852": 8990,   // BMW 320 2012
+  "33329878": 8990,   // BMW X5 2013
+  "33329884": 29900,   // Ford F-150 2018
+  "33329896": 13500,   // Kia Picanto 2022
+  "33329902": 8500,   // Kia Sportage 2016
+  "33329912": 24900,   // Lexus RX 200t 2017
+  "33329918": 7900,   // Mazda 3 2017
+  "33329928": 11900,   // Nissan Qashqai 2020
+  "33329940": 12900,   // Nissan X-Trail 2020
   "33254622": 13990,   // Nissan X-Trail 2021
   "33227790": 7990,   // Opel Insignia 2019
   "33285586": 11900,   // Opel Mokka X 2018
