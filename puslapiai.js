@@ -20,7 +20,6 @@ window.PAGES={
 "33330266": "volkswagen-golf-2017",
 "33330284": "volkswagen-t-roc-2020",
 "33330294": "volvo-v90-cross-country-2020",
-"33048012": "toyota-yaris-2016",
 "30852468": "bmw-318-1995",
 "31133012": "honda-valkyrie-2014"
 };
