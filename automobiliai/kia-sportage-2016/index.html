@@ -501,7 +501,7 @@ const cars=(window.CARS||[]).map(c=>{
  const p=c.params||{};
  const year=parseInt((p['Pirma registracija']||'').slice(0,4))||0;
  const km=parseInt((p['Rida']||'').replace(/\D/g,''))||0;
- const cc=parseInt((p['Variklis']||'').replace(/\s/g,''))||0;
+ const cc=/cm/.test(p['Variklis']||'')?parseInt((p['Variklis']||'').replace(/\s/g,''))||0:0;
  const hp=((p['Variklis']||'').match(/(\d+)\s*AG/)||[])[1];
  const kw=((p['Variklis']||'').match(/\((\d+)\s*kW\)/i)||[])[1];
  const make=c.name.split(' ')[0];
@@ -525,7 +525,7 @@ const PAGES=window.PAGES||{};const url=c=>PAGES[c.id]?'/automobiliai/'+PAGES[c.i
 const card=c=>`<a class="card${c.sold?' is-sold':''}" href="${esc(url(c))}">
  <div class="ph"><img loading="lazy" src="${esc(c.photo(0,25))}" alt="${esc(c.name+' '+c.year)}"><span class="n">${c.ph.length} nuotr.</span>${warr(c)?'<img class="mg" src="/mango.png" alt="Mango Insurance garantija" width="429" height="104">':''}${c.sold?'<span class="sold">Parduota</span>':c.reserved?'<span class="sold res">Rezervuota</span>':''}</div>
  <div class="cbody"><h3>${esc(c.name)} <span>${esc(c.year)}</span></h3>
- <div class="strip"><span>${esc(fmt(c.km))} km</span><span>${esc(c.fuel)}</span><span>${esc(c.gear)}</span>${c.liters?`<span>${esc(c.liters)}${c.hp?', '+esc(c.hp)+' AG':''}</span>`:''}</div>
+ <div class="strip"><span>${esc(fmt(c.km))} km</span><span>${esc(c.fuel)}</span>${c.gear?`<span>${esc(c.gear)}</span>`:''}${c.liters?`<span>${esc(c.liters)}${c.hp?', '+esc(c.hp)+' AG':''}</span>`:(c.hp?`<span>${esc(c.hp)} AG</span>`:'')}</div>
  <div class="cprice">${c.price>1?`<b>${fmt(c.price)} €</b>`:'<b></b>'}<small>${esc(c.body)}</small></div></div></a>`;
 
 function render(){
