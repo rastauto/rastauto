@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>RastAuto nuotraukos</title></head>
+<body style="font:16px sans-serif;background:#111;color:#ddd;padding:20px">
+<p id="s">Ruošiamos nuotraukos…</p>
+<script>
+/* Helper for posting a car to the RastAuto Facebook page: sends the car's photos (foto/<id>/NN.jpg)
+   to the Facebook tab that opened this window. Only facebook.com openers receive them. */
+(async function(){
+ const q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/\D/g,''),n=Math.min(+q.get('n')||10,30);
+ const s=document.getElementById('s');
+ if(!id||!window.opener){s.textContent='Nėra ką siųsti.';return;}
+ const files=[];
+ for(let i=1;i<=n;i++){
+  const nn=String(i).padStart(2,'0');
+  const r=await fetch('/foto/'+id+'/'+nn+'.jpg');
+  if(!r.ok)break;
+  files.push({name:'rastauto_'+id+'_'+nn+'.jpg',buf:await r.arrayBuffer()});
+ }
+ window.opener.postMessage({type:'rastauto-photos',id,files},'https://www.facebook.com',files.map(f=>f.buf));
+ s.textContent='Išsiųsta: '+files.length+' nuotr.';
+ setTimeout(()=>window.close(),1500);
+})();
+</script>
+</body></html>

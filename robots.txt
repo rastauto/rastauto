@@ -5,3 +5,4 @@ Disallow: /modernus.html
 Disallow: /premium.html
 
 Sitemap: https://rastauto.lt/sitemap.xml
+Disallow: /fbfoto.html
