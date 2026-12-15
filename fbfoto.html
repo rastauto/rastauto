@@ -11,10 +11,13 @@
  const T=window.opener||(window.parent!==window?window.parent:null);
  if(!id||!T){s.textContent='Nėra ką siųsti.';return;}
  const files=[];
- for(let i=1;i<=n;i++){
+ /* p=1,5,11,... picks photos in that order; otherwise the first n */
+ const pick=(q.get('p')||'').split(',').map(x=>parseInt(x,10)).filter(x=>x>0&&x<100).slice(0,30);
+ const list=pick.length?pick:Array.from({length:n},(_,i)=>i+1);
+ for(const i of list){
   const nn=String(i).padStart(2,'0');
   const r=await fetch('/foto/'+id+'/'+nn+'.jpg');
-  if(!r.ok)break;
+  if(!r.ok){if(pick.length)continue;break;}
   files.push({name:'rastauto_'+id+'_'+nn+'.jpg',buf:await r.arrayBuffer()});
  }
  T.postMessage({type:'rastauto-photos',id,files},'https://www.facebook.com',files.map(f=>f.buf));
