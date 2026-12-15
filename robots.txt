@@ -3,6 +3,6 @@ Allow: /
 Disallow: /sutartis.html
 Disallow: /modernus.html
 Disallow: /premium.html
+Disallow: /fbfoto.html
 
 Sitemap: https://rastauto.lt/sitemap.xml
-Disallow: /fbfoto.html
