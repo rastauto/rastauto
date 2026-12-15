@@ -8,7 +8,8 @@
 (async function(){
  const q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/\D/g,''),n=Math.min(+q.get('n')||10,30);
  const s=document.getElementById('s');
- if(!id||!window.opener){s.textContent='Nėra ką siųsti.';return;}
+ const T=window.opener||(window.parent!==window?window.parent:null);
+ if(!id||!T){s.textContent='Nėra ką siųsti.';return;}
  const files=[];
  for(let i=1;i<=n;i++){
   const nn=String(i).padStart(2,'0');
@@ -16,9 +17,9 @@
   if(!r.ok)break;
   files.push({name:'rastauto_'+id+'_'+nn+'.jpg',buf:await r.arrayBuffer()});
  }
- window.opener.postMessage({type:'rastauto-photos',id,files},'https://www.facebook.com',files.map(f=>f.buf));
+ T.postMessage({type:'rastauto-photos',id,files},'https://www.facebook.com',files.map(f=>f.buf));
  s.textContent='Išsiųsta: '+files.length+' nuotr.';
- setTimeout(()=>window.close(),1500);
+ if(window.opener)setTimeout(()=>window.close(),1500);
 })();
 </script>
 </body></html>
