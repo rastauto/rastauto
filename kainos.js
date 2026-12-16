@@ -25,4 +25,5 @@ window.KAINOS={
   "33457234": 27900,   // Volvo V90 Cross Country 2020
   "30852468": 7990,   // BMW 318 1995 (autoplius paslėptas)
   "31133012": 9900,   // Honda Valkyrie 2014 motociklas (autoplius paslėptas)
+  "33462534": 4800,   // Volvo V70 2009
 };
