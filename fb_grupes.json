@@ -1,0 +1,361 @@
+{
+ "_aprasas": "RastAuto Facebook grupės (įrašai RastAuto puslapio vardu) ir kasdienių įrašų žurnalas. Pildo kasdienė grupių užduotis.",
+ "bendros": [
+  {
+   "id": "983853092360966",
+   "pavadinimas": "Automobiliu Turgus",
+   "taisykles": "Tik elgesio taisyklės"
+  },
+  {
+   "id": "1516269795358892",
+   "pavadinimas": "Automobiliu turgus Perku/Parduodu/Keiciu",
+   "taisykles": ""
+  },
+  {
+   "id": "3659172757628173",
+   "pavadinimas": "Automobilių Skelbimų Garažas | Pirk-Parduok",
+   "taisykles": ""
+  },
+  {
+   "id": "1808367719411483",
+   "pavadinimas": "Automobilių Skelbimai Lietuvoje",
+   "taisykles": ""
+  },
+  {
+   "id": "1391127654543984",
+   "pavadinimas": "Automobilių Skelbimai (Pirk, parduok arba keisk)",
+   "taisykles": ""
+  },
+  {
+   "id": "naudoti.automobiliai.skelbimai",
+   "pavadinimas": "NAUDOTI AUTOMOBILIAI – Automobilių skelbimai",
+   "taisykles": "BE NUORODŲ; tas pats skelbimas tik vieną kartą (vėliau kelti komentaru)"
+  },
+  {
+   "id": "automobiliu",
+   "pavadinimas": "Automobilių TURGUS",
+   "taisykles": ""
+  },
+  {
+   "id": "auto.skelbimai.vilniuje",
+   "pavadinimas": "Automobilių skelbimai Vilniuje",
+   "taisykles": "Ne daugiau 5 skelbimų per dieną"
+  },
+  {
+   "id": "1862319140722590",
+   "pavadinimas": "Vilniaus AUTOMOBILIU Skelbimai",
+   "taisykles": ""
+  },
+  {
+   "id": "393465767700468",
+   "pavadinimas": "Perku - Parduodu Vilnius",
+   "taisykles": ""
+  }
+ ],
+ "markiu": [
+  {
+   "id": "470350210550048",
+   "pavadinimas": "VOLVO AUTO TURGUS",
+   "raktai": [
+    "volvo"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "3689477194629027",
+   "pavadinimas": "Volvo Lietuva (Forumas, Dalys...)",
+   "raktai": [
+    "volvo"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "159266974828499",
+   "pavadinimas": "Volvo V, S, C, XC ir CC klubas",
+   "raktai": [
+    "volvo"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "319001015258992",
+   "pavadinimas": "Lexus : Perku, parduodu, keičiu",
+   "raktai": [
+    "lexus"
+   ],
+   "taisykles": "Įrašus tvirtina administratorius"
+  },
+  {
+   "id": "831160504649311",
+   "pavadinimas": "Lexus RX klubas Lietuva",
+   "raktai": [
+    "lexus rx"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "633539960333301",
+   "pavadinimas": "Amerikietiški automobiliai. USA MUSCLE CARS",
+   "raktai": [
+    "ford f-150"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "bmwe70klubas",
+   "pavadinimas": "BMW X5 E70 klubas – perku/parduodu",
+   "raktai": [
+    "bmw x5"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "1034066246736370",
+   "pavadinimas": "E70 F15 G05 Bmw x5 Lietuva",
+   "raktai": [
+    "bmw x5"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "f3xgrupe",
+   "pavadinimas": "BMW F30/F31/F32/F34/F36 Diskusijos ir Pardavimai",
+   "raktai": [
+    "bmw 320"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "613696088823395",
+   "pavadinimas": "BMW F10/11 F30/31 F20/21 E70 F01 Perku.Parduodu",
+   "raktai": [
+    "bmw 320",
+    "bmw x5"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "e36skelbimai",
+   "pavadinimas": "BMW E36: Perku, parduodu, keičiu",
+   "raktai": [
+    "bmw 318"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "370765043045045",
+   "pavadinimas": "Lietuvos BMW Fanai",
+   "raktai": [
+    "bmw"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "toyotaklubasdalys",
+   "pavadinimas": "TOYOTA Klubas Lietuva – skelbimai",
+   "raktai": [
+    "toyota"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "toyotaautoskelbimai",
+   "pavadinimas": "Toyota skelbimai, dalys",
+   "raktai": [
+    "toyota"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "334809106869639",
+   "pavadinimas": "TOYOTA LT perku/parduodu/diskutuoju",
+   "raktai": [
+    "toyota"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "685127398884271",
+   "pavadinimas": "Toyota CH-R Lietuva",
+   "raktai": [
+    "toyota c-hr"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "682314858611902",
+   "pavadinimas": "Tik Japoniški auto",
+   "raktai": [
+    "toyota",
+    "nissan",
+    "mazda",
+    "lexus"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "392523801298062",
+   "pavadinimas": "Nissan Qashqai Lietuva",
+   "raktai": [
+    "nissan qashqai"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "1579920522292370",
+   "pavadinimas": "Nissan visureigiai Lietuva",
+   "raktai": [
+    "nissan x-trail",
+    "nissan qashqai"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "529249377273203",
+   "pavadinimas": "KIA klubas LIETUVA",
+   "raktai": [
+    "kia"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "1093571190765311",
+   "pavadinimas": "KIA Sportage klubas",
+   "raktai": [
+    "kia sportage"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "KiaSoulEvOwnersLithuania",
+   "pavadinimas": "Hyundai Ioniq/Kona & KIA EV/Soul/Niro Owners Lithuania",
+   "raktai": [
+    "kia niro"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "589099504570278",
+   "pavadinimas": "VAG skelbimai PIRK/PARDUOK/KEISK",
+   "raktai": [
+    "volkswagen",
+    "skoda"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "vwautoskelbimai",
+   "pavadinimas": "Volkswagen klubo skelbimai",
+   "raktai": [
+    "volkswagen"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "197221797652021",
+   "pavadinimas": "VW Golf 5/6/7/8 Klubas",
+   "raktai": [
+    "volkswagen golf"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "805407847133231",
+   "pavadinimas": "Škoda Octavia klubas",
+   "raktai": [
+    "skoda octavia"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "509066139455401",
+   "pavadinimas": "Opel Insignia Grupe",
+   "raktai": [
+    "opel insignia"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "opelautoskelbimai",
+   "pavadinimas": "Opel Klubas Lietuva | Skelbimai",
+   "raktai": [
+    "opel"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "OpelGarazas",
+   "pavadinimas": "OPEL Garažas",
+   "raktai": [
+    "opel"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "126626667374412",
+   "pavadinimas": "Lietuvos Renault klubas",
+   "raktai": [
+    "renault"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "Mazdaclub.LTU",
+   "pavadinimas": "Mazda klubas Lietuva",
+   "raktai": [
+    "mazda"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "1080100092020138",
+   "pavadinimas": "Motociklai, Motoroleriai, Krosiniai",
+   "raktai": [
+    "honda valkyrie"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "ATVketurraciai",
+   "pavadinimas": "MOTOCIKLAI, perku, parduodu, keičiu",
+   "raktai": [
+    "honda valkyrie"
+   ],
+   "taisykles": ""
+  },
+  {
+   "id": "1256892625901490",
+   "pavadinimas": "čioperiai",
+   "raktai": [
+    "honda valkyrie"
+   ],
+   "taisykles": ""
+  }
+ ],
+ "neskelbti": [
+  {
+   "id": "1676616742420496",
+   "pavadinimas": "Pigūs Automobiliai Lietuvoje",
+   "priezastis": "Taisyklės: perpardavėjų skelbimai nepageidaujami"
+  },
+  {
+   "id": "787220188037343",
+   "pavadinimas": "Volvo klubas",
+   "priezastis": "Narystė laukia – reikia atsakyti į administratorių klausimus"
+  },
+  {
+   "id": "parduodu.automobili",
+   "pavadinimas": "Parduodu automobilį | Autogidas.lt",
+   "priezastis": "Narystė laukia patvirtinimo – patikrinti vėliau"
+  }
+ ],
+ "zurnalas": [
+  {
+   "data": "2026-12-16",
+   "vin": "JTJBAMCAX02015057",
+   "automobilis": "Lexus RX 200t 2017",
+   "grupe": "319001015258992",
+   "busena": "laukia administratoriaus patvirtinimo"
+  }
+ ]
+}
