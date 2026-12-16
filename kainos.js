@@ -16,7 +16,7 @@ window.KAINOS={
   "33457126": 7900,   // Opel Insignia 2019
   "33457196": 11500,   // Opel Mokka X 2018
   "33457208": 17500,   // Renault Arkana 2022
-  "33457210": 7990,   // Skoda Octavia 2019
+  "33457210": 6900,   // Skoda Octavia 2019
   "33457214": 13990,   // Toyota Auris 2018
   "33457218": 14990,   // Toyota C-HR 2018
   "33457222": 13900,   // Toyota Corolla 2021
