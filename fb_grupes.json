@@ -94,14 +94,6 @@
    "taisykles": ""
   },
   {
-   "id": "633539960333301",
-   "pavadinimas": "Amerikietiški automobiliai. USA MUSCLE CARS",
-   "raktai": [
-    "ford f-150"
-   ],
-   "taisykles": ""
-  },
-  {
    "id": "bmwe70klubas",
    "pavadinimas": "BMW X5 E70 klubas – perku/parduodu",
    "raktai": [
@@ -347,6 +339,11 @@
    "id": "parduodu.automobili",
    "pavadinimas": "Parduodu automobilį | Autogidas.lt",
    "priezastis": "Narystė laukia patvirtinimo – patikrinti vėliau"
+  },
+  {
+   "id": "633539960333301",
+   "pavadinimas": "Amerikietiški automobiliai. USA MUSCLE CARS",
+   "priezastis": "Taisyklės: reklama ir įmonių skelbimai be administratoriaus leidimo draudžiami"
   }
  ],
  "zurnalas": [
@@ -367,6 +364,20 @@
   {
    "data": "2026-12-16",
    "pastabos": "Facebook įtarė įsilaužimą ir atjungė sesiją po 2 įrašų; vartotojas prisijungė iš naujo"
+  },
+  {
+   "data": "2026-12-17",
+   "vin": "Volvo V70 2009",
+   "automobilis": "Volvo V70 2009",
+   "grupe": "3689477194629027",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-17",
+   "vin": "1FTEW1E53JFC11450",
+   "automobilis": "Ford F-150 2018",
+   "grupe": "983853092360966",
+   "busena": "paskelbta"
   }
  ]
 }
