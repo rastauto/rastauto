@@ -370,7 +370,7 @@
    "vin": "Volvo V70 2009",
    "automobilis": "Volvo V70 2009",
    "grupe": "3689477194629027",
-   "busena": "laukia administratoriaus patvirtinimo"
+   "busena": "paskelbta"
   },
   {
    "data": "2026-12-17",
@@ -378,6 +378,20 @@
    "automobilis": "Ford F-150 2018",
    "grupe": "983853092360966",
    "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-18",
+   "vin": "NMTKY3BX20R041996",
+   "automobilis": "Toyota C-HR 2018",
+   "grupe": "685127398884271",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-18",
+   "vin": "5UXZW0C58D0B94524",
+   "automobilis": "BMW X5 2013",
+   "grupe": "1516269795358892",
+   "busena": "laukia administratoriaus patvirtinimo"
   }
  ]
 }
