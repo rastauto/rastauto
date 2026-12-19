@@ -14,7 +14,7 @@
   {
    "id": "3659172757628173",
    "pavadinimas": "Automobilių Skelbimų Garažas | Pirk-Parduok",
-   "taisykles": ""
+   "taisykles": "BE NUORODŲ (draudžiamos nuorodos į kitus tinklalapius ir komercinė reklama); privaloma kaina, modelis, metai, kuras, nuotrauka; įrašus tvirtina administratorius"
   },
   {
    "id": "1808367719411483",
@@ -391,6 +391,20 @@
    "vin": "5UXZW0C58D0B94524",
    "automobilis": "BMW X5 2013",
    "grupe": "1516269795358892",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-19",
+   "vin": "JN1TGAT32U0073745",
+   "automobilis": "Nissan X-Trail 2021",
+   "grupe": "1579920522292370",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-19",
+   "vin": "SB1ZA3BE90E021483",
+   "automobilis": "Toyota Corolla 2021",
+   "grupe": "3659172757628173",
    "busena": "laukia administratoriaus patvirtinimo"
   }
  ]
