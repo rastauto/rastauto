@@ -19,12 +19,7 @@
   {
    "id": "1808367719411483",
    "pavadinimas": "Automobilių Skelbimai Lietuvoje",
-   "taisykles": ""
-  },
-  {
-   "id": "1391127654543984",
-   "pavadinimas": "Automobilių Skelbimai (Pirk, parduok arba keisk)",
-   "taisykles": ""
+   "taisykles": "Prieš keliant reikia paspausti „Supratau“ (patvirtinti grupės taisykles) – laukia vartotojo leidimo"
   },
   {
    "id": "naudoti.automobiliai.skelbimai",
@@ -115,7 +110,7 @@
    "raktai": [
     "bmw 320"
    ],
-   "taisykles": ""
+   "taisykles": "Prieš keliant reikia paspausti „Supratau“ (patvirtinti grupės taisykles) – laukia vartotojo leidimo"
   },
   {
    "id": "613696088823395",
@@ -292,14 +287,6 @@
    "taisykles": ""
   },
   {
-   "id": "Mazdaclub.LTU",
-   "pavadinimas": "Mazda klubas Lietuva",
-   "raktai": [
-    "mazda"
-   ],
-   "taisykles": ""
-  },
-  {
    "id": "1080100092020138",
    "pavadinimas": "Motociklai, Motoroleriai, Krosiniai",
    "raktai": [
@@ -344,6 +331,16 @@
    "id": "633539960333301",
    "pavadinimas": "Amerikietiški automobiliai. USA MUSCLE CARS",
    "priezastis": "Taisyklės: reklama ir įmonių skelbimai be administratoriaus leidimo draudžiami"
+  },
+  {
+   "id": "Mazdaclub.LTU",
+   "pavadinimas": "Mazda klubas Lietuva",
+   "priezastis": "Taisyklės: griežtai draudžiamos komercinės reklamos"
+  },
+  {
+   "id": "1391127654543984",
+   "pavadinimas": "Automobilių Skelbimai (Pirk, parduok arba keisk)",
+   "priezastis": "2026-12-20 įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
   }
  ],
  "zurnalas": [
@@ -406,6 +403,34 @@
    "automobilis": "Toyota Corolla 2021",
    "grupe": "3659172757628173",
    "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-20",
+   "vin": "KNACC81GFN5119465",
+   "automobilis": "Kia Niro 2021",
+   "grupe": "529249377273203",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-20",
+   "vin": "VF1RJL009UC368511",
+   "automobilis": "Renault Arkana 2022",
+   "grupe": "126626667374412",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-20",
+   "vin": "SB1MS3JE40E394598",
+   "automobilis": "Toyota Auris 2018",
+   "grupe": "toyotaklubasdalys",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-20",
+   "vin": "WVGZZZA1ZLV008836",
+   "automobilis": "Volkswagen T-Roc 2020",
+   "grupe": "1391127654543984",
+   "busena": "pašalinta grupės iškart po paskelbimo"
   }
  ]
 }
