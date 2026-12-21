@@ -206,7 +206,7 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
    <div>A/s: <input id="i_acc1" value="LT357300010132435854" class="il"></div>
    <div>A/s: <input id="i_acc2" value="LT227300010195072092" class="il"></div>
    <div style="margin-top:8px">Tel.: <span id="i_stel">+37060141112</span></div>
-   <div>El. paštas: <input id="i_smail" value="uabinvest.in@gmail.com" class="il"></div>
+   <div>El. paštas: <input id="i_smail" value="info.rastauto@gmail.com" class="il"></div>
   </div>
   <div class="ip"><b>Pirkėjas:</b>
    <div><b id="i_bname"></b></div>
@@ -336,7 +336,7 @@ const fields=()=>[...document.querySelectorAll('#f input,#f textarea,#f select,#
 function collect(){const st={};fields().forEach(e=>{if(e.type==='radio'){if(e.checked)st['@'+e.name]=e.value;}else if(e.type==='checkbox')st[e.id]=e.checked;else st[e.id]=e.value;});st.__car=$('car').value;st.__noteTouched=$('i_note').dataset.touched||'';return st;}
 function restore(st){if(!st)return;fields().forEach(e=>{if(e.type==='radio'){if(st['@'+e.name]!=null)e.checked=(e.value===st['@'+e.name]);}else if(e.type==='checkbox'){if(e.id in st)e.checked=!!st[e.id];}else if(e.id in st)e.value=st[e.id];});
  if(st.__car!=null)$('car').value=st.__car;if(st.__noteTouched)$('i_note').dataset.touched=st.__noteTouched;else delete $('i_note').dataset.touched;
- if($('s_mail').value==='gintas.kareiva@gmail.com')$('s_mail').value='info.rastauto@gmail.com';
+ if($('s_mail').value==='gintas.kareiva@gmail.com')$('s_mail').value='info.rastauto@gmail.com';if($('i_smail').value==='uabinvest.in@gmail.com')$('i_smail').value='info.rastauto@gmail.com';
  syncInv();if(st.i_note!=null)$('i_note').value=st.i_note;syncInv();document.querySelectorAll('textarea').forEach(grow);}
 const getDocs=()=>{try{return JSON.parse(localStorage.getItem(DOCS)||'[]');}catch(e){return []}};
 const putDocs=a=>{try{localStorage.setItem(DOCS,JSON.stringify(a.slice(0,150)));}catch(e){}};
