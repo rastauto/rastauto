@@ -2,7 +2,6 @@
 // Keiskite tik skaičių po dvitaškio. 1 = kaina nerodoma ("Kaina sutartinė").
 // Pakeitę spauskite "Commit changes" – svetainėje atsinaujins per 1–2 min.
 window.KAINOS={
-  "33508410": 8700,   // BMW 320 2012
   "33508432": 8800,   // BMW X5 2013
   "33508442": 29900,   // Ford F-150 2018
   "33508458": 18900,   // Kia Niro 2021
@@ -20,7 +19,6 @@ window.KAINOS={
   "33508944": 13990,   // Toyota Auris 2018
   "33508950": 14990,   // Toyota C-HR 2018
   "33508978": 13900,   // Toyota Corolla 2021
-  "33457224": 6500,   // Volkswagen Golf 2017
   "33508986": 14700,   // Volkswagen T-Roc 2020
   "33509266": 27900,   // Volvo V90 Cross Country 2020
   "30852468": 7990,   // BMW 318 1995 (autoplius paslėptas)

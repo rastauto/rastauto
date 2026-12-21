@@ -1,6 +1,5 @@
 // Sugeneruota gen_pages.py – nekeisti ranka.
 window.PAGES={
-"33508410": "bmw-320-2012",
 "33508432": "bmw-x5-2013",
 "33508442": "ford-f-150-2018",
 "33508458": "kia-niro-2021",
@@ -18,7 +17,6 @@ window.PAGES={
 "33508944": "toyota-auris-2018",
 "33508950": "toyota-c-hr-2018",
 "33508978": "toyota-corolla-2021",
-"33457224": "volkswagen-golf-2017",
 "33508986": "volkswagen-t-roc-2020",
 "33509266": "volvo-v90-cross-country-2020",
 "30852468": "bmw-318-1995",

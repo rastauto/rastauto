@@ -119,7 +119,7 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
    <label><input id="s_code" value="302822353"><span class="cap">(asmens kodas / įmonės kodas / gimimo data)</span></label>
    <label><input id="s_name" value="UAB INVEST IN"><span class="cap">(vardas, pavardė arba juridinio asmens pavadinimas)</span></label>
    <label><input id="s_tel" value="+37060141112"><span class="cap">(telefono numeris)</span></label>
-   <label><input id="s_mail" value="gintas.kareiva@gmail.com"><span class="cap">(elektroninio pašto adresas)</span></label>
+   <label><input id="s_mail" value="info.rastauto@gmail.com"><span class="cap">(elektroninio pašto adresas)</span></label>
    <label><input id="s_addr" value="Vėtrungių g. 41-23, Vilnius"><span class="cap">(pardavėjo adresas)</span></label>
   </div>
   <div class="party buyer">
@@ -160,6 +160,7 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
   <div class="words"><input id="words"><span class="cap">(kaina žodžiais)</span></div>
   <p style="margin:10px 0 4px"><b>Atsiskaitymo būdas:</b></p>
   <label class="ck"><input type="checkbox" data-g="pay"> Grynaisiais pinigais</label><label class="ck"><input type="checkbox" data-g="pay" checked> Bankiniu pavedimu</label>
+  <div style="margin:6px 0 2px">Pardavėjo sąskaita atsiskaitymui: <input id="s_iban" value="LT357300010132435854" class="il" style="width:220px"> <input id="s_bank" value="AB „Swedbank“" class="il" style="width:150px"></div>
   <p style="margin:10px 0 4px"><b>Atsiskaitymo momentas:</b></p>
   <label class="ck"><input type="checkbox" data-g="when" checked> sutarties sudarymo metu</label><label class="ck"><input type="checkbox" data-g="when"> kitu metu (nurodyti)</label>
   <p style="margin:10px 0 4px"><b>Privalomojo civilinės atsakomybės draudimo dokumentų perdavimas Pirkėjui (transporto priemonės įgijėjui)*:</b></p>
@@ -335,6 +336,7 @@ const fields=()=>[...document.querySelectorAll('#f input,#f textarea,#f select,#
 function collect(){const st={};fields().forEach(e=>{if(e.type==='radio'){if(e.checked)st['@'+e.name]=e.value;}else if(e.type==='checkbox')st[e.id]=e.checked;else st[e.id]=e.value;});st.__car=$('car').value;st.__noteTouched=$('i_note').dataset.touched||'';return st;}
 function restore(st){if(!st)return;fields().forEach(e=>{if(e.type==='radio'){if(st['@'+e.name]!=null)e.checked=(e.value===st['@'+e.name]);}else if(e.type==='checkbox'){if(e.id in st)e.checked=!!st[e.id];}else if(e.id in st)e.value=st[e.id];});
  if(st.__car!=null)$('car').value=st.__car;if(st.__noteTouched)$('i_note').dataset.touched=st.__noteTouched;else delete $('i_note').dataset.touched;
+ if($('s_mail').value==='gintas.kareiva@gmail.com')$('s_mail').value='info.rastauto@gmail.com';
  syncInv();if(st.i_note!=null)$('i_note').value=st.i_note;syncInv();document.querySelectorAll('textarea').forEach(grow);}
 const getDocs=()=>{try{return JSON.parse(localStorage.getItem(DOCS)||'[]');}catch(e){return []}};
 const putDocs=a=>{try{localStorage.setItem(DOCS,JSON.stringify(a.slice(0,150)));}catch(e){}};
