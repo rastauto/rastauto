@@ -110,7 +110,7 @@
    "raktai": [
     "bmw 320"
    ],
-   "taisykles": "Grupė prašo patvirtinti taisykles („Kitas“ → „Supratau“) – vartotojas leido 2026-12-20"
+   "taisykles": "Grupė prašo patvirtinti taisykles („Kitas“ → „Supratau“) – vartotojas leido 2026-12-20; 2026-12-21 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti)"
   },
   {
    "id": "613696088823395",
@@ -186,7 +186,7 @@
    "raktai": [
     "nissan qashqai"
    ],
-   "taisykles": ""
+   "taisykles": "2026-12-21 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti)"
   },
   {
    "id": "1579920522292370",
@@ -431,6 +431,34 @@
    "automobilis": "Volkswagen T-Roc 2020",
    "grupe": "1391127654543984",
    "busena": "pašalinta grupės iškart po paskelbimo"
+  },
+  {
+   "data": "2026-12-21",
+   "vin": "WBA3B11020J402654",
+   "automobilis": "BMW 320 2012",
+   "grupe": "613696088823395",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-21",
+   "vin": "SJNFFAJ11U2670158",
+   "automobilis": "Nissan Qashqai 2020",
+   "grupe": "1579920522292370",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-21",
+   "vin": "W0VZT8EGXK1039426",
+   "automobilis": "Opel Insignia 2019",
+   "grupe": "509066139455401",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-21",
+   "vin": "WVWZZZAUZHP786058",
+   "automobilis": "Volkswagen Golf 2017",
+   "grupe": "1808367719411483",
+   "busena": "paskelbta"
   }
  ]
 }
