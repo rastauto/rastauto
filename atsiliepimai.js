@@ -1,7 +1,7 @@
 // ATSILIEPIMAI – tik tikri pirkėjų atsiliepimai.
 // Naujam atsiliepimui nukopijuokite eilutę ir pakeiskite duomenis.
 window.ATSILIEPIMAI=[
-  { vardas: "Denisa B.", ivertinimas: 5, data: "2026-12", saltinis: "Google", nuoroda: "https://g.page/r/CbO6M52fjZeJEAE/review",
+  { vardas: "Denisa B.", ivertinimas: 5, data: "2026-12", saltinis: "Google",
     tekstas: "Patikima įmonė, automobilis tvarkingas, gerai prižiūrėtas, atitiko visą aprašymą, net pranoko lūkesčius. Pardavėjas buvo mandagus, malonus, išsamiai viską paaiškino, labai rekomenduoju! :)" },
   { vardas: "Vilius", automobilis: "Volkswagen Passat", ivertinimas: 5, data: "2026-11", saltinis: "Google",
     tekstas: "Greitai, patogiai ir sklandziai. Automoblis vaziuoja puikiai, pries perkant pakonsultavo ir atsake maloniai i visus rupimus klausimus." },
