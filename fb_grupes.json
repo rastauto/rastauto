@@ -122,20 +122,12 @@
    "taisykles": ""
   },
   {
-   "id": "e36skelbimai",
-   "pavadinimas": "BMW E36: Perku, parduodu, keičiu",
-   "raktai": [
-    "bmw 318"
-   ],
-   "taisykles": ""
-  },
-  {
    "id": "370765043045045",
    "pavadinimas": "Lietuvos BMW Fanai",
    "raktai": [
     "bmw"
    ],
-   "taisykles": ""
+   "taisykles": "Taisyklių nėra; 2026-12-22 rodė pasisveikinimo langą („Tęsti“) – nepatvirtinta, laukia vartotojo leidimo"
   },
   {
    "id": "toyotaklubasdalys",
@@ -341,6 +333,11 @@
    "id": "1391127654543984",
    "pavadinimas": "Automobilių Skelbimai (Pirk, parduok arba keisk)",
    "priezastis": "2026-12-20 įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
+  },
+  {
+   "id": "e36skelbimai",
+   "pavadinimas": "BMW E36: Perku, parduodu, keičiu",
+   "priezastis": "Taisyklės (5 p.): komerciniai profiliai nepageidaujami, verslo plėtimui – kitos grupės"
   }
  ],
  "zurnalas": [
