@@ -12,7 +12,7 @@ window.KAINOS={
   "33508522": 11500,   // Nissan Qashqai 2020
   "33508840": 12500,   // Nissan X-Trail 2020
   "33508882": 13500,   // Nissan X-Trail 2021
-  "33508908": 7900,   // Opel Insignia 2019
+  "33508908": 8950,   // Opel Insignia 2019
   "33508918": 11500,   // Opel Mokka X 2018
   "33508926": 17500,   // Renault Arkana 2022
   "33508938": 6900,   // Skoda Octavia 2019
