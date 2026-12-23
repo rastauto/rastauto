@@ -85,6 +85,31 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
  input[type=checkbox]{-webkit-appearance:none;appearance:none;width:11px;height:11px;margin:0 3px 0 0;border:1px solid #000!important;border-radius:1px;background:#fff!important;position:relative;vertical-align:-1px;box-shadow:none}
  input[type=checkbox]:checked::after{content:"✓";position:absolute;left:0;right:0;top:-4px;text-align:center;font:bold 11px/1 Arial,sans-serif;color:#000}
 }
+
+.kpo{font-family:"Times New Roman",Times,serif;font-size:13px;color:#000}
+.kpo .kp{position:relative}
+.kpo .hd{text-align:center;border-bottom:1px solid #000;padding-bottom:1px}
+.kpo .cp{text-align:center;font-size:10px;margin:0 0 6px}
+.kpo .ttl{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 8px;font-family:Arial,sans-serif}
+.kpo .ttl b{font-size:15px;font-family:"Times New Roman",serif}
+.kpo .ttl span{font-size:15px;margin-left:22px}
+.kpo .dt{text-align:center;margin:6px 0 10px}
+.kpo .dt u{display:inline-block;min-width:34px;text-align:center;border-bottom:1px solid #000;text-decoration:none;margin:0 4px}
+.kpo .dt u.m{min-width:70px}
+.kpo table{width:100%;border-collapse:collapse;margin:6px 0 12px;text-align:center}
+.kpo td,.kpo th{border:1px solid #000;padding:3px 4px;font-weight:normal;font-size:12px}
+.kpo .ln{display:flex;gap:8px;align-items:flex-end;margin:10px 0 0}
+.kpo .ln>span{white-space:nowrap}
+.kpo .ln>div{flex:1;border-bottom:1px solid #000;min-height:18px;text-align:center}
+.kpo .ln>div.l{text-align:left;padding-left:4px}
+.kpo .cp2{text-align:center;font-size:10px;margin:1px 0 0}
+.kpo .g2{display:grid;grid-template-columns:200px 1fr;gap:10px;margin:12px 0 0}
+.kpo .g2>div:last-child{border-bottom:1px solid #000}
+.kpo input.il{border:0;border-bottom:1px dashed #9aa;background:transparent;font:inherit;text-align:center;width:auto}
+.kpo .cut{border-top:1px dashed #000;margin:22px -12mm 18px;text-align:center;line-height:0}
+.kpo .cut span{background:#fff;padding:0 8px;font-size:16px}
+body.p-kpo .sheet#f,body.p-kpo .sheet#inv,body.p-inv .sheet#kpo,body.p-con .sheet#kpo{display:none}
+@media print{.kpo input.il{border:0!important}}
 </style>
 </head>
 <body>
@@ -93,6 +118,7 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
  <select id="car" aria-label="Pasirinkite automobilį"><option value="">— Pasirinkite automobilį (užpildys duomenis) —</option></select>
  <button type="button" id="print">Sutartis PDF</button>
  <button type="button" id="printInv">PVM sąskaita PDF</button>
+ <button type="button" id="printKpo">KPO PDF</button>
  <button type="button" class="g" id="clear">Išvalyti pirkėją</button>
  <select id="docs" aria-label="Išsaugoti dokumentai"><option value="">📂 Išsaugoti dokumentai…</option></select>
  <button type="button" class="g" id="saveDoc">Išsaugoti</button>
@@ -230,6 +256,33 @@ body.p-inv .sheet#f,body.p-con .sheet#inv{display:none}
  </div>
 </section>
 
+<section class="sheet kpo" id="kpo" aria-label="Kasos pajamų orderis">
+ <div class="kp">
+  <div class="hd" id="k_org"></div><p class="cp">(ūkio subjekto pavadinimas, kodas)</p>
+  <div class="ttl"><b>KASOS PAJAMŲ ORDERIS</b><div><span>Serija <input id="k_ser" value="INV" class="il" size="4"></span><span>Nr. <input id="k_no" class="il" size="6"></span></div></div>
+  <div class="dt k_date"></div>
+  <table><tr><th rowspan="2">Korespondentinė sąskaita, subsąskaita</th><th rowspan="2">Analitinės apskaitos šifras</th><th colspan="2">Suma</th><th rowspan="2">Tikslinės paskirties šifras</th></tr>
+  <tr><th>EUR</th><th>ct</th></tr><tr><td>&nbsp;</td><td></td><td class="k_eur"></td><td class="k_ct"></td><td></td></tr></table>
+  <div class="ln"><span>Priimta iš</span><div class="k_from"></div></div><p class="cp2">(ūkio subjekto pavadinimas, pinigus mokančio asmens pareigos, vardas, pavardė, parašas)</p>
+  <div class="g2"><div>Ūkinės operacijos ar ūkinio įvykio turinys:</div><div class="k_what"></div></div>
+  <div class="ln"><div class="k_words"></div></div><p class="cp2">(suma žodžiais)</p>
+  <div class="ln"><span>Priedėlis</span><div><input id="k_att" class="il" style="width:95%;text-align:left"></div></div><p class="cp2">(nurodomi dokumentai, kurių pagrindu priimami į kasą pinigai)</p>
+  <div class="ln"><span>Vyr. buhalteris (buhalteris)</span><div></div></div><p class="cp2">(vardas, pavardė, parašas)</p>
+  <div class="ln"><span>Gavo kasininkas</span><div class="k_cash"></div></div><p class="cp2">(vardas, pavardė, parašas)</p>
+ </div>
+ <div class="cut"><span>✂</span></div>
+ <div class="kp">
+  <div class="hd k_org2"></div><p class="cp">(ūkio subjekto pavadinimas, kodas)</p>
+  <div class="ttl"><b>Kasos pajamų orderio<br>KVITAS</b><div><span>Serija <b class="k_ser2"></b></span><span>Nr. <b class="k_no2"></b></span></div></div>
+  <div class="ln"><span>Priimta iš</span><div class="k_from"></div></div><p class="cp2">(ūkio subjekto pavadinimas, pinigus mokančio asmens pareigos, vardas, pavardė, parašas)</p>
+  <div class="g2"><div>Ūkinės operacijos ar ūkinio įvykio turinys:</div><div class="k_what"></div></div>
+  <div class="ln"><div class="k_words"></div></div><p class="cp2">(suma žodžiais)</p>
+  <div class="dt k_date" style="margin-top:14px"></div>
+  <div class="ln"><span>Vyr. buhalteris (buhalteris)</span><div></div></div><p class="cp2">(vardas, pavardė, parašas)</p>
+  <div class="ln"><span>Kasininkas</span><div class="k_cash"></div></div><p class="cp2">(vardas, pavardė, parašas)</p>
+ </div>
+</section>
+
 <script src="cars.js"></script>
 <script src="kainos.js" onerror="window.KAINOS={}"></script>
 <script>(window.CARS||[]).forEach(function(c){var k=(window.KAINOS||{})[c.id];if(typeof k==="number"&&k>0)c.price=k;});</script>
@@ -297,7 +350,7 @@ function syncInv(){
   $('i_row').innerHTML=`<td>1.</td><td>${item}</td><td>1</td><td class="n">${F(tot)}</td><td class="n">${F(tot)}</td>`;
   $('i_foot').innerHTML=`<tr><td colspan="4" style="text-align:right"><b>Viso, EUR</b></td><td class="n"><b>${F(tot)}</b></td></tr>`;
  }
- const eur=Math.floor(tot),ct=Math.round((tot-eur)*100);
+ window.__tot=pr?tot:0;const eur=Math.floor(tot),ct=Math.round((tot-eur)*100);
  $('i_words').textContent=pr?words(eur)+' EUR, '+String(ct).padStart(2,'0')+' ct.':'';
  const nt=$('i_note');if(!nt.dataset.touched)nt.value=vat?'':'Maržos apmokestinimo schema. Naudotos prekės.';
  document.querySelectorAll('#inv .il').forEach(x=>{x.size=Math.max((x.value||x.placeholder||'').length+1,4);});
@@ -311,6 +364,33 @@ $('printInv').addEventListener('click',()=>{
  try{const n=+$('i_no').value;if(n>last){localStorage.setItem('ra-inv-last',n);last=n;}}catch(e){}
  setTimeout(()=>{document.title=old;document.body.className='';},1500);
 });
+
+/* ---- kasos pajamų orderis ---- */
+let kLast=283;try{kLast=+localStorage.getItem('ra-kpo-last')||283;}catch(e){}
+$('k_no').value=kLast+1;
+function syncKpo(){
+ const v=id=>$(id).value.trim(),Q=(c,f)=>document.querySelectorAll('#kpo .'+c).forEach(f);
+ const org=v('s_name')+', įm/k '+v('s_code');$('k_org').textContent=org;Q('k_org2',e=>e.textContent=org);
+ Q('k_date',e=>e.innerHTML=`20<u>${esc(String(v('yy')).slice(-2))}</u> m. <u class="m">${esc(MON[(+v('mm')||1)-1]||'')}</u> mėn. <u>${esc(String(v('dd')).padStart(2,'0'))}</u> d.`);
+ const tot=window.__tot||0,eur=Math.floor(tot),ct=Math.round((tot-eur)*100);
+ Q('k_eur',e=>e.textContent=tot?String(eur):'');Q('k_ct',e=>e.textContent=tot?String(ct).padStart(2,'0'):'');
+ const code=v('b_code');const from=v('b_name').toUpperCase()+(code?', '+(/^\d{9}$/.test(code)?'įmonės kodas: ':'asmens kodas: ')+code:'');
+ Q('k_from',e=>e.innerHTML=from?'<b>'+esc(from)+'</b>':'');
+ const what='Pagal sutartį už naudotą automobilį '+v('make').toUpperCase()+(v('vin')?', identifikavimo numeris: '+v('vin').toUpperCase():'');
+ Q('k_what',e=>e.textContent=v('make')?what:'');
+ const w=tot?words(eur):'';Q('k_words',e=>e.textContent=w?w.charAt(0).toUpperCase()+w.slice(1)+' EUR, '+String(ct).padStart(2,'0')+' ct.':'');
+ const cash=v('s_sign').replace(/^Direktor(ius|ė)\s+/i,'');Q('k_cash',e=>e.textContent=cash);
+ Q('k_ser2',e=>e.textContent=v('k_ser'));Q('k_no2',e=>e.textContent=v('k_no'));
+}
+['f','inv','kpo'].forEach(id=>{$(id).addEventListener('input',()=>{syncInv();syncKpo();});$(id).addEventListener('change',()=>{syncInv();syncKpo();});});
+$('car').addEventListener('change',()=>setTimeout(()=>{syncInv();syncKpo();},0));
+$('printKpo').addEventListener('click',()=>{
+ syncInv();syncKpo();document.body.className='p-kpo';const old=document.title;document.title='KPO '+$('k_ser').value+' '+$('k_no').value;
+ try{window.print();}catch(e){}
+ try{const n=+$('k_no').value;if(n>kLast){localStorage.setItem('ra-kpo-last',n);kLast=n;}}catch(e){}
+ setTimeout(()=>{document.title=old;document.body.className='';},1500);
+});
+setTimeout(syncKpo,0);
 /* prefill from URL: #<id> (from rastauto.lt) or #d=<data> (from the autoplius bookmark) */
 function fromHash(){
  const hs=decodeURIComponent(location.hash.slice(1));if(!hs)return;
@@ -332,12 +412,12 @@ $('print').addEventListener('click',()=>{
 
 /* ---- saving: autosave of the open document + list of saved documents (only in this browser) ---- */
 const DOCS='ra-docs',CUR='ra-doc-current';
-const fields=()=>[...document.querySelectorAll('#f input,#f textarea,#f select,#inv input,#inv textarea,#inv select')].filter(e=>e.id||e.type==='radio');
+const fields=()=>[...document.querySelectorAll('#f input,#f textarea,#f select,#inv input,#inv textarea,#inv select,#kpo input')].filter(e=>e.id||e.type==='radio');
 function collect(){const st={};fields().forEach(e=>{if(e.type==='radio'){if(e.checked)st['@'+e.name]=e.value;}else if(e.type==='checkbox')st[e.id]=e.checked;else st[e.id]=e.value;});st.__car=$('car').value;st.__noteTouched=$('i_note').dataset.touched||'';return st;}
 function restore(st){if(!st)return;fields().forEach(e=>{if(e.type==='radio'){if(st['@'+e.name]!=null)e.checked=(e.value===st['@'+e.name]);}else if(e.type==='checkbox'){if(e.id in st)e.checked=!!st[e.id];}else if(e.id in st)e.value=st[e.id];});
  if(st.__car!=null)$('car').value=st.__car;if(st.__noteTouched)$('i_note').dataset.touched=st.__noteTouched;else delete $('i_note').dataset.touched;
  if($('s_mail').value==='gintas.kareiva@gmail.com')$('s_mail').value='info.rastauto@gmail.com';if($('i_smail').value==='uabinvest.in@gmail.com')$('i_smail').value='info.rastauto@gmail.com';
- syncInv();if(st.i_note!=null)$('i_note').value=st.i_note;syncInv();document.querySelectorAll('textarea').forEach(grow);}
+ syncInv();if(st.i_note!=null)$('i_note').value=st.i_note;syncInv();if(typeof syncKpo==='function')syncKpo();document.querySelectorAll('textarea').forEach(grow);}
 const getDocs=()=>{try{return JSON.parse(localStorage.getItem(DOCS)||'[]');}catch(e){return []}};
 const putDocs=a=>{try{localStorage.setItem(DOCS,JSON.stringify(a.slice(0,150)));}catch(e){}};
 let curKey=null;
