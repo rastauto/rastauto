@@ -37,11 +37,6 @@
    "taisykles": "Ne daugiau 5 skelbimų per dieną"
   },
   {
-   "id": "1862319140722590",
-   "pavadinimas": "Vilniaus AUTOMOBILIU Skelbimai",
-   "taisykles": ""
-  },
-  {
    "id": "393465767700468",
    "pavadinimas": "Perku - Parduodu Vilnius",
    "taisykles": ""
@@ -162,17 +157,6 @@
    "taisykles": ""
   },
   {
-   "id": "682314858611902",
-   "pavadinimas": "Tik Japoniški auto",
-   "raktai": [
-    "toyota",
-    "nissan",
-    "mazda",
-    "lexus"
-   ],
-   "taisykles": ""
-  },
-  {
    "id": "392523801298062",
    "pavadinimas": "Nissan Qashqai Lietuva",
    "raktai": [
@@ -194,14 +178,6 @@
    "pavadinimas": "KIA klubas LIETUVA",
    "raktai": [
     "kia"
-   ],
-   "taisykles": ""
-  },
-  {
-   "id": "1093571190765311",
-   "pavadinimas": "KIA Sportage klubas",
-   "raktai": [
-    "kia sportage"
    ],
    "taisykles": ""
   },
@@ -338,6 +314,21 @@
    "id": "e36skelbimai",
    "pavadinimas": "BMW E36: Perku, parduodu, keičiu",
    "priezastis": "Taisyklės (5 p.): komerciniai profiliai nepageidaujami, verslo plėtimui – kitos grupės"
+  },
+  {
+   "id": "1862319140722590",
+   "pavadinimas": "Vilniaus AUTOMOBILIU Skelbimai",
+   "priezastis": "2026-12-23 įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
+  },
+  {
+   "id": "682314858611902",
+   "pavadinimas": "Tik Japoniški auto",
+   "priezastis": "2026-12-23 įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
+  },
+  {
+   "id": "1093571190765311",
+   "pavadinimas": "KIA Sportage klubas",
+   "priezastis": "Taisyklės: savireklama be atskiro suderinimo su administratoriumi neleidžiama"
   }
  ],
  "zurnalas": [
@@ -456,6 +447,48 @@
    "automobilis": "Volkswagen Golf 2017",
    "grupe": "1808367719411483",
    "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-23",
+   "vin": "U5YPG815AGL149663",
+   "automobilis": "Kia Sportage 2016",
+   "grupe": "529249377273203",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-23",
+   "vin": "JM1BN1V77H1101578",
+   "automobilis": "Mazda 3 2017",
+   "grupe": "682314858611902",
+   "busena": "pašalinta grupės iškart po paskelbimo"
+  },
+  {
+   "data": "2026-12-23",
+   "vin": "JN1TGAT32U0061222",
+   "automobilis": "Nissan X-Trail 2020",
+   "grupe": "1579920522292370",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-23",
+   "vin": "W0VJD7E85JB530864",
+   "automobilis": "Opel Mokka X 2018",
+   "grupe": "opelautoskelbimai",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-23",
+   "vin": "TMBAG7NE2K0172465",
+   "automobilis": "Skoda Octavia 2019",
+   "grupe": "805407847133231",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-23",
+   "vin": "KNAB351AJPT999951",
+   "automobilis": "Kia Picanto 2022",
+   "grupe": "1862319140722590",
+   "busena": "pašalinta grupės iškart po paskelbimo"
   }
  ]
 }
