@@ -453,7 +453,8 @@ Automobilis LABAI GEROS BUKLĖS ir su visa aiškia kilmės, eksploatacijos ir pr
      <label>Rida, km *<input name="Rida km" type="number" inputmode="numeric" min="0" required></label>
      <label>Kuras<select name="Kuras"><option>Benzinas</option><option>Dyzelinas</option><option>Benzinas / elektra</option><option>Elektra</option><option>Benzinas / dujos</option><option>Kita</option></select></label>
      <label>Pavarų dėžė<select name="Pavaru deze"><option>Automatinė</option><option>Mechaninė</option></select></label>
-     <label>Valst. numeris arba VIN<input name="Valst nr arba VIN"></label>
+     <label>Valstybinis numeris *<input name="Valst nr" required autocapitalize="characters" maxlength="10" placeholder="ABC123"></label>
+     <label>VIN (kėbulo numeris) *<input name="VIN" required autocapitalize="characters" minlength="17" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}" title="VIN – 17 simbolių (raidės ir skaičiai, be I, O, Q)" placeholder="17 simbolių"></label>
      <label>Domina automobilis<select name="Domina automobilis" id="ti-car"><option value="">Dar nežinau</option></select></label>
      <label class="wide">Būklė, defektai, papildoma informacija<textarea name="Bukle ir komentarai" placeholder="Pvz.: vienas savininkas, serviso knygelė, žieminės padangos, nedidelis įbrėžimas…"></textarea></label>
      <label>Vardas *<input name="vardas" required autocomplete="name"></label>
