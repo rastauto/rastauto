@@ -92,6 +92,13 @@ def main():
             {"@type": "ListItem", "position": 2, "name": "Automobiliai", "item": SITE + "/#automobiliai"},
             {"@type": "ListItem", "position": 3, "name": name_y, "item": url}]}
 
+        dr = (p.get('Varantieji ratai') or '').lower()
+        drv = '4x4' if ('4' in dr or 'visi' in dr) else (f"{dr} varantieji ratai" if dr else '')
+        moto = 'motocikl' in body.lower()
+        sbits = [x for x in [liters and f"{liters} {fuel.lower()}".strip(), gear and f"{gear.lower()} pavarų dėžė", drv, km and f"rida {fmt(int(km))} km", p.get('Tech. apžiūra iki') and f"TA iki {p['Tech. apžiūra iki']}"] if x]
+        summary = (f"RastAuto parduoda {name_y}" + (": " + ", ".join(sbits) + "." if sbits else ".") +
+                   f" {'Motociklą' if moto else 'Automobilį'} galite apžiūrėti mūsų aikštelėje Sudervės g. 2G, Bukiškyje (Vilniaus r.), galimas lizingas per bet kurį Lietuvos banką ir jūsų {'transporto priemonės' if moto else 'automobilio'} keitimas." +
+                   (" Šiam automobiliui galima įsigyti Mango Insurance garantiją." if warr else ""))
         h = tpl
         h = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', h, count=1, flags=re.S)
         h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', h, count=1)
@@ -111,7 +118,7 @@ def main():
         feats = ''.join(f'<div><h3>{esc(k)}</h3><ul>' + ''.join(f'<li>{esc(x)}</li>' for x in arr) + '</ul></div>' for k, arr in (c.get('features') or {}).items())
         static = (f'<a class="back" href="/#automobiliai">‹ Visi automobiliai</a>'
                   f'<div class="dgrid"><div class="gwrap">' + (f'<img src="{esc(photo(c, 0, 3))}" alt="{esc(name_y)}" style="width:100%;border-radius:12px">' if img else '') +
-                  f'</div><div class="rest"><div class="sec"><h2>Aprašymas</h2><div class="desc">{esc(c.get("description", ""))}</div></div>'
+                  f'</div><div class="rest"><div class="sec"><h2>Aprašymas</h2><p class="sumline">{esc(summary)}</p><div class="desc">{esc(c.get("description", ""))}</div></div>'
                   f'<div class="sec"><h2>Įranga</h2><div class="feat">{feats}</div></div>'
                   f'<div class="sec"><h2>Techniniai duomenys</h2><table class="params"><tbody>{rows}</tbody></table></div></div>'
                   f'<aside class="panel"><div class="top"><h1>{esc(c["name"])}</h1><p class="sub">{esc(year)} · {esc(body)} · {esc(p.get("Spalva", ""))}</p></div>'
