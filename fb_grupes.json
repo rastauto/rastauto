@@ -122,15 +122,7 @@
    "raktai": [
     "toyota"
    ],
-   "taisykles": ""
-  },
-  {
-   "id": "334809106869639",
-   "pavadinimas": "TOYOTA LT perku/parduodu/diskutuoju",
-   "raktai": [
-    "toyota"
-   ],
-   "taisykles": ""
+   "taisykles": "2026-12-25 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti)"
   },
   {
    "id": "685127398884271",
@@ -323,6 +315,11 @@
    "id": "831160504649311",
    "pavadinimas": "Lexus RX klubas Lietuva",
    "priezastis": "Taisyklės: reklaminiai įrašai tik iš anksto apmokėjus per grupify.lt"
+  },
+  {
+   "id": "334809106869639",
+   "pavadinimas": "TOYOTA LT perku/parduodu/diskutuoju",
+   "priezastis": "2026-12-25 įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
   }
  ],
  "zurnalas": [
@@ -497,6 +494,52 @@
    "automobilis": "BMW X5 2013",
    "grupe": "bmwe70klubas",
    "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "WBABH31010EH19651",
+   "automobilis": "BMW 318 1995",
+   "grupe": "370765043045045",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "JH2SC6804EK001436",
+   "automobilis": "Honda Valkyrie 2014",
+   "grupe": "1256892625901490",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "YV1PZL1UCM1134537",
+   "automobilis": "Volvo V90 Cross Country 2020",
+   "grupe": "159266974828499",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "1FTEW1E53JFC11450",
+   "automobilis": "Ford F-150 2018",
+   "grupe": "naudoti.automobiliai.skelbimai",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "Volvo V70 2009",
+   "automobilis": "Volvo V70 2009",
+   "grupe": "470350210550048",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "NMTKY3BX20R041996",
+   "automobilis": "Toyota C-HR 2018",
+   "grupe": "334809106869639",
+   "busena": "pašalinta grupės iškart po paskelbimo"
+  },
+  {
+   "data": "2026-12-25",
+   "pastabos": "Tą pačią dieną užduotis paleista du kartus (14:10 ir vėliau) – iš viso 8 įrašai, Volvo V70 dviejose grupėse, 2 RastAuto įrašai grupėje 159266974828499; Facebook neatjungė"
   }
  ]
 }
