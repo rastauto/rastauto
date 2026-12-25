@@ -52,14 +52,6 @@
    "taisykles": ""
   },
   {
-   "id": "3689477194629027",
-   "pavadinimas": "Volvo Lietuva (Forumas, Dalys...)",
-   "raktai": [
-    "volvo"
-   ],
-   "taisykles": ""
-  },
-  {
    "id": "159266974828499",
    "pavadinimas": "Volvo V, S, C, XC ir CC klubas",
    "raktai": [
@@ -74,14 +66,6 @@
     "lexus"
    ],
    "taisykles": "Įrašus tvirtina administratorius"
-  },
-  {
-   "id": "831160504649311",
-   "pavadinimas": "Lexus RX klubas Lietuva",
-   "raktai": [
-    "lexus rx"
-   ],
-   "taisykles": ""
   },
   {
    "id": "bmwe70klubas",
@@ -329,6 +313,16 @@
    "id": "1093571190765311",
    "pavadinimas": "KIA Sportage klubas",
    "priezastis": "Taisyklės: savireklama be atskiro suderinimo su administratoriumi neleidžiama"
+  },
+  {
+   "id": "3689477194629027",
+   "pavadinimas": "Volvo Lietuva (Forumas, Dalys...)",
+   "priezastis": "Taisyklės: griežtai draudžiamos reklamos (2026-12-25)"
+  },
+  {
+   "id": "831160504649311",
+   "pavadinimas": "Lexus RX klubas Lietuva",
+   "priezastis": "Taisyklės: reklaminiai įrašai tik iš anksto apmokėjus per grupify.lt"
   }
  ],
  "zurnalas": [
@@ -489,6 +483,20 @@
    "automobilis": "Kia Picanto 2022",
    "grupe": "1862319140722590",
    "busena": "pašalinta grupės iškart po paskelbimo"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "Volvo V70 2009",
+   "automobilis": "Volvo V70 2009",
+   "grupe": "159266974828499",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-25",
+   "vin": "5UXZW0C58D0B94524",
+   "automobilis": "BMW X5 2013",
+   "grupe": "bmwe70klubas",
+   "busena": "laukia administratoriaus patvirtinimo"
   }
  ]
 }
