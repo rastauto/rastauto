@@ -34,12 +34,7 @@
   {
    "id": "auto.skelbimai.vilniuje",
    "pavadinimas": "Automobilių skelbimai Vilniuje",
-   "taisykles": "Ne daugiau 5 skelbimų per dieną"
-  },
-  {
-   "id": "393465767700468",
-   "pavadinimas": "Perku - Parduodu Vilnius",
-   "taisykles": ""
+   "taisykles": "Ne daugiau 5 skelbimų per dieną; 2026-12-27 rodė pasisveikinimo langą („Kitas“) – reikia vartotojo leidimo jį patvirtinti"
   }
  ],
  "markiu": [
@@ -138,7 +133,7 @@
    "raktai": [
     "nissan qashqai"
    ],
-   "taisykles": "2026-12-21 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti)"
+   "taisykles": "2026-12-21 ir 2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti)"
   },
   {
    "id": "1579920522292370",
@@ -172,7 +167,7 @@
     "volkswagen",
     "skoda"
    ],
-   "taisykles": ""
+   "taisykles": "2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti)"
   },
   {
    "id": "vwautoskelbimai",
@@ -209,14 +204,6 @@
   {
    "id": "opelautoskelbimai",
    "pavadinimas": "Opel Klubas Lietuva | Skelbimai",
-   "raktai": [
-    "opel"
-   ],
-   "taisykles": ""
-  },
-  {
-   "id": "OpelGarazas",
-   "pavadinimas": "OPEL Garažas",
    "raktai": [
     "opel"
    ],
@@ -320,6 +307,16 @@
    "id": "334809106869639",
    "pavadinimas": "TOYOTA LT perku/parduodu/diskutuoju",
    "priezastis": "2026-12-25 įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
+  },
+  {
+   "id": "OpelGarazas",
+   "pavadinimas": "OPEL Garažas",
+   "priezastis": "Grupės aprašymas: „Reklama nepageidaujama!“ (2026-12-27)"
+  },
+  {
+   "id": "393465767700468",
+   "pavadinimas": "Perku - Parduodu Vilnius",
+   "priezastis": "Taisyklės: savireklama ir šlamštas neleidžiami (2026-12-27)"
   }
  ],
  "zurnalas": [
@@ -582,6 +579,34 @@
    "automobilis": "Kia Picanto 2022",
    "grupe": "529249377273203",
    "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-27",
+   "vin": "NMTKY3BX20R041996",
+   "automobilis": "Toyota C-HR 2018",
+   "grupe": "toyotaklubasdalys",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-27",
+   "vin": "5UXZW0C58D0B94524",
+   "automobilis": "BMW X5 2013",
+   "grupe": "1034066246736370",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2026-12-27",
+   "vin": "JH2SC6804EK001436",
+   "automobilis": "Honda Valkyrie 2014",
+   "grupe": "1080100092020138",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-27",
+   "vin": "JTJBAMCAX02015057",
+   "automobilis": "Lexus RX 200t 2017",
+   "grupe": "983853092360966",
+   "busena": "paskelbta"
   }
  ]
 }
