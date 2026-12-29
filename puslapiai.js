@@ -10,7 +10,6 @@ window.PAGES={
 "33508522": "nissan-qashqai-2020",
 "33508840": "nissan-x-trail-2020",
 "33508882": "nissan-x-trail-2021",
-"33508908": "opel-insignia-2019",
 "33508918": "opel-mokka-x-2018",
 "33508926": "renault-arkana-2022",
 "33508938": "skoda-octavia-2019",
