@@ -544,7 +544,7 @@ const cars=(window.CARS||[]).map(c=>{
   fuel:p['Kuro tipas']||'',gear:p['Pavarų dėžė']||'',body:p['Kėbulo tipas']||''};
 });
 
-const warr=c=>!c.sold&&(new Date().getFullYear()-c.year)<15&&c.km<300000;
+const warr=c=>!c.sold&&!/motocikl/i.test(c.body||'')&&(new Date().getFullYear()-c.year)<15&&c.km<300000;
 /* hero */
 const avail=cars.filter(c=>!c.sold);const prices=avail.map(c=>c.price).filter(x=>x>1);
 $('facts').innerHTML=`<div><strong>${avail.length}</strong>automobilių</div><div><strong>Lizingas</strong>per bet kurį banką</div>`;
