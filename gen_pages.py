@@ -68,7 +68,7 @@ def main():
         url = f"{SITE}/automobiliai/{slug}/"
         title = f"{name_y} – {price_txt} | RastAuto, Vilnius"
         bits = [x for x in [liters and f"{liters} {fuel.lower()}", km and f"rida {fmt(int(km))} km", gear.lower() and f"{gear.lower()} pavarų dėžė", body.lower()] if x]
-        warr = year.isdigit() and datetime.date.today().year - int(year) < 10 and (int(km) if km else 0) < 300000
+        warr = year.isdigit() and datetime.date.today().year - int(year) < 15 and (int(km) if km else 0) < 300000
         desc = (f"Parduodamas {name_y}: {', '.join(bits)}. Kaina {price_txt}. "
                 f"Apžiūra Bukiškyje (Vilniaus r.), lizingas, keitimas" + (", garantija su Mango Insurance." if warr else "."))
         img = photo(c, 0, 2)
