@@ -7,6 +7,7 @@ window.PAGES={
 "33632326": "kia-sportage-2016",
 "33632346": "lexus-rx-200t-2017",
 "33508508": "mazda-3-2017",
+"30526479": "mercedes-benz-clk200-1999",
 "33632358": "nissan-qashqai-2020",
 "33632484": "nissan-x-trail-2020",
 "33632602": "nissan-x-trail-2021",

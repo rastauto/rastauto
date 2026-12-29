@@ -23,4 +23,5 @@ window.KAINOS={
   "30852468": 7990,   // BMW 318 1995 (autoplius paslėptas)
   "31133012": 9900,   // Honda Valkyrie 2014 motociklas (autoplius paslėptas)
   "33462534": 4800,   // Volvo V70 2009
+  "30526479": 6900,   // Mercedes-Benz CLK200 1999
 };
