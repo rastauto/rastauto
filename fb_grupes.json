@@ -7,11 +7,6 @@
    "taisykles": "Tik elgesio taisyklės"
   },
   {
-   "id": "1516269795358892",
-   "pavadinimas": "Automobiliu turgus Perku/Parduodu/Keiciu",
-   "taisykles": ""
-  },
-  {
    "id": "3659172757628173",
    "pavadinimas": "Automobilių Skelbimų Garažas | Pirk-Parduok",
    "taisykles": "BE NUORODŲ (draudžiamos nuorodos į kitus tinklalapius ir komercinė reklama); privaloma kaina, modelis, metai, kuras, nuotrauka; įrašus tvirtina administratorius"
@@ -53,14 +48,6 @@
     "volvo"
    ],
    "taisykles": ""
-  },
-  {
-   "id": "319001015258992",
-   "pavadinimas": "Lexus : Perku, parduodu, keičiu",
-   "raktai": [
-    "lexus"
-   ],
-   "taisykles": "Įrašus tvirtina administratorius"
   },
   {
    "id": "bmwe70klubas",
@@ -117,7 +104,7 @@
    "raktai": [
     "toyota"
    ],
-   "taisykles": "2026-12-25 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
+   "taisykles": "2026-12-25 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2026-12-30 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
   },
   {
    "id": "685127398884271",
@@ -133,7 +120,7 @@
    "raktai": [
     "nissan qashqai"
    ],
-   "taisykles": "2026-12-21 ir 2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
+   "taisykles": "2026-12-21 ir 2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2026-12-30 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
   },
   {
    "id": "1579920522292370",
@@ -167,7 +154,7 @@
     "volkswagen",
     "skoda"
    ],
-   "taisykles": "2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
+   "taisykles": "2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2026-12-30 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
   },
   {
    "id": "vwautoskelbimai",
@@ -322,6 +309,16 @@
    "id": "ATVketurraciai",
    "pavadinimas": "MOTOCIKLAI, perku, parduodu, keičiu",
    "priezastis": "2026-12-29 įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
+  },
+  {
+   "id": "319001015258992",
+   "pavadinimas": "Lexus : Perku, parduodu, keičiu",
+   "priezastis": "Taisyklės: „KOMERCINIAI POST'ai MOKAMI!“ (2026-12-30)"
+  },
+  {
+   "id": "1516269795358892",
+   "pavadinimas": "Automobiliu turgus Perku/Parduodu/Keiciu",
+   "priezastis": "2026-12-30 (ir 2026-12-18) įrašas automatiškai pašalintas iškart po paskelbimo (priežastis nenurodyta)"
   }
  ],
  "zurnalas": [
@@ -651,6 +648,24 @@
   {
    "data": "2026-12-29",
    "pastabos": "Opel Insignia parduota – vartotojo prašymu ištrinti įrašai grupėse 509066139455401 (grupė buvo pašalinusi) ir opelautoskelbimai. Facebook neatjungė, įspėjimų nebuvo."
+  },
+  {
+   "data": "2026-12-30",
+   "vin": "VF1RJL009UC368511",
+   "automobilis": "Renault Arkana 2022",
+   "grupe": "1516269795358892",
+   "busena": "pašalinta grupės iškart po paskelbimo"
+  },
+  {
+   "data": "2026-12-30",
+   "vin": "VF1RJL009UC368511",
+   "automobilis": "Renault Arkana 2022",
+   "grupe": "3659172757628173",
+   "busena": "laukia administratoriaus patvirtinimo"
+  },
+  {
+   "data": "2026-12-30",
+   "pastabos": "Markės grupių įrašų nebuvo: Lexus grupės 319001015258992 taisyklės – komerciniai įrašai mokami (perkelta į neskelbti); toyotaautoskelbimai, 392523801298062 ir 589099504570278 vėl nėra įrašo kūrimo lauko RastAuto vardu; kitose markės grupėse automobiliai skelbti mažiau nei prieš 14 d. Facebook neatjungė, įspėjimų nebuvo."
   }
  ]
 }
