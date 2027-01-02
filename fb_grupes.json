@@ -149,7 +149,7 @@
     "volkswagen",
     "skoda"
    ],
-   "taisykles": "2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2026-12-30 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2026-12-31 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
+   "taisykles": "2026-12-27 nebuvo įrašo kūrimo lauko RastAuto vardu (galbūt puslapiai negali kelti); 2026-12-29 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2026-12-30 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2026-12-31 vėl nebuvo įrašo kūrimo lauko RastAuto vardu; 2027-01-02 vėl nebuvo įrašo kūrimo lauko RastAuto vardu"
   },
   {
    "id": "vwautoskelbimai",
@@ -695,6 +695,24 @@
   {
    "data": "2027-01-01",
    "pastabos": "Tik 1 markės įrašas: kitose tinkamose markės grupėse automobiliai skelbti mažiau nei prieš 14 d.; 392523801298062, 589099504570278 ir toyotaautoskelbimai šiandien nebandytos (4 dienas iš eilės nebuvo įrašo kūrimo lauko RastAuto vardu). Facebook neatjungė, įspėjimų nebuvo."
+  },
+  {
+   "data": "2027-01-02",
+   "vin": "JN1TGAT32U0073745",
+   "automobilis": "Nissan X-Trail 2021",
+   "grupe": "1579920522292370",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2027-01-02",
+   "vin": "JM1BN1V77H1101578",
+   "automobilis": "Mazda 3 2017",
+   "grupe": "automobiliu",
+   "busena": "paskelbta"
+  },
+  {
+   "data": "2027-01-02",
+   "pastabos": "Tik 1 markės įrašas: 589099504570278 (VAG) vėl nėra įrašo kūrimo lauko RastAuto vardu; kitose tinkamose markės grupėse automobiliai skelbti mažiau nei prieš 14 d.; 392523801298062 ir toyotaautoskelbimai nebandytos. Facebook neatjungė, įspėjimų nebuvo."
   }
  ]
 }
